@@ -1,0 +1,129 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Minus, Plus, ShoppingBag, MessageCircle } from "lucide-react";
+import { PRODUCTS, SAFETY, bestValueIndex, getProduct, inr, perMl, savingVsSmallest, waLink, NEEDS } from "@/data/catalog";
+import { useCart } from "@/lib/cart";
+import { ProductImage } from "@/components/ProductImage";
+import { ProductCard, SectionTitle } from "@/components/ProductCard";
+
+export const Route = createFileRoute("/product/$slug")({
+  loader: ({ params }) => {
+    const p = getProduct(params.slug);
+    if (!p) throw notFound();
+    return { slug: p.slug };
+  },
+  head: ({ loaderData, params }) => {
+    const p = loaderData ? getProduct(loaderData.slug) : undefined;
+    if (!p) return { meta: [{ title: "Product unavailable — Neeraj Essential Oils" }, { name: "robots", content: "noindex" }] };
+    const title = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""} — Neeraj Essential Oils`;
+    const prices = p.sizes.map((s) => s.price).filter((x): x is number => x != null);
+    return {
+      meta: [
+        { title }, { name: "description", content: p.description },
+        { property: "og:title", content: title }, { property: "og:description", content: p.description }, { property: "og:type", content: "product" },
+      ],
+      links: [{ rel: "canonical", href: `/product/${params.slug}` }],
+      scripts: prices.length ? [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, brand: { "@type": "Brand", name: "Neeraj Essential Oils" },
+        offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: "https://schema.org/InStock" },
+      }) }] : [],
+    };
+  },
+  component: ProductPage,
+  notFoundComponent: () => <div className="container-x py-20 text-center"><h1 className="text-2xl">Product not found</h1><Link to="/shop" className="btn btn-primary mt-4">Back to shop</Link></div>,
+});
+
+const TABS = ["Description", "Uses", "How to Use", "Safety"] as const;
+
+function ProductPage() {
+  const { slug } = Route.useLoaderData();
+  const p = getProduct(slug)!;
+  const { add } = useCart();
+  const [si, setSi] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Description");
+  const size = p.sizes[si];
+  const best = bestValueIndex(p);
+  const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category && x.needs.some((n) => p.needs.includes(n))).slice(0, 4);
+  const acc = PRODUCTS.filter((x) => (x.oilSlug === p.slug || x.slug === "essential-oil-diffuser") && x.slug !== p.slug);
+  const msg = `Hello, I would like to order:\n${p.name} (${size.label}) × ${qty}${size.price != null ? ` — ${inr(size.price * qty)}` : ""}`;
+
+  return (
+    <div className="container-x py-6 sm:py-10">
+      <nav className="mb-4 text-xs text-muted-foreground"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / {p.name}</nav>
+      <div className="grid gap-6 md:grid-cols-2 lg:gap-12">
+        <ProductImage p={p} eager className="rounded-2xl shadow-soft" />
+        <div className="min-w-0">
+          {p.mood && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{p.mood}</p>}
+          <h1 className="mt-1 text-3xl sm:text-4xl">{p.name}</h1>
+          {p.subtitle && <p className="text-muted-foreground">{p.subtitle}</p>}
+          <p className="mt-4 text-foreground/80">{p.description}</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {p.needs.map((n) => { const l = NEEDS.find((x) => x.id === n)?.label; return l ? <span key={n} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-forest">{l}</span> : null; })}
+          </div>
+
+          {p.sizes.length > 1 && (
+            <div className="mt-6">
+              <p className="mb-2 text-sm font-semibold text-forest">Choose size</p>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                {p.sizes.map((s, i) => (
+                  <button key={s.label} onClick={() => setSi(i)} data-active={i === si} className="relative rounded-xl border bg-card p-2 text-center text-sm transition data-[active=true]:border-forest data-[active=true]:ring-2 data-[active=true]:ring-forest/30">
+                    {i === best && <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-1.5 text-[9px] font-bold uppercase text-forest-deep">Best value</span>}
+                    <span className="block font-semibold">{s.label}</span>
+                    <span className="block text-xs text-muted-foreground">{s.price != null ? inr(s.price) : "—"}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-5 rounded-xl bg-secondary/70 p-4">
+            <p className="text-2xl font-semibold text-forest">{size.price != null ? inr(size.price * qty) : "Price on WhatsApp"}</p>
+            {perMl(size) != null && (
+              <p className="text-sm text-muted-foreground">₹{perMl(size)!.toFixed(2)}/ml{si > 0 && savingVsSmallest(p, si) > 0 && <span className="ml-2 font-semibold text-gold">Save {savingVsSmallest(p, si)}% per ml vs {p.sizes[0].label}</span>}</p>
+            )}
+          </div>
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <div className="flex h-12 w-fit items-center rounded-full border bg-card">
+              <button aria-label="Decrease quantity" className="grid h-12 w-12 place-items-center" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></button>
+              <span className="w-8 text-center font-semibold">{qty}</span>
+              <button aria-label="Increase quantity" className="grid h-12 w-12 place-items-center" onClick={() => setQty((q) => Math.min(99, q + 1))}><Plus className="h-4 w-4" /></button>
+            </div>
+            {size.price != null && (
+              <button className="btn btn-primary flex-1" onClick={() => { add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.backdrop, kind: "product" }, qty); toast.success(`${p.name} ${size.label} × ${qty} added`); }}>
+                <ShoppingBag className="h-4 w-4" />Add to Cart
+              </button>
+            )}
+            <a className="btn btn-wa flex-1" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />Order on WhatsApp</a>
+          </div>
+
+          {p.sizes.length > 1 && p.sizes[0].ml > 0 && (
+            <table className="mt-6 w-full text-sm">
+              <thead><tr className="border-b text-left text-muted-foreground"><th className="py-2 font-medium">Size</th><th className="font-medium">Price</th><th className="font-medium">Per ml</th><th className="font-medium">Saving</th></tr></thead>
+              <tbody>{p.sizes.map((s, i) => (
+                <tr key={s.label} className="border-b"><td className="py-2">{s.label}</td><td>{s.price != null ? inr(s.price) : "—"}</td><td>{perMl(s) != null ? `₹${perMl(s)!.toFixed(2)}` : "—"}</td><td className="text-gold">{i > 0 && savingVsSmallest(p, i) > 0 ? `${savingVsSmallest(p, i)}%` : "—"}</td></tr>
+              ))}</tbody>
+            </table>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-10">
+        <div className="-mx-4 flex gap-1 overflow-x-auto border-b px-4 no-scrollbar sm:mx-0 sm:px-0">
+          {TABS.map((t) => <button key={t} onClick={() => setTab(t)} className={`shrink-0 border-b-2 px-4 py-3 text-sm font-medium ${tab === t ? "border-gold text-forest" : "border-transparent text-muted-foreground"}`}>{t}</button>)}
+        </div>
+        <div className="max-w-3xl py-5 text-sm leading-relaxed text-foreground/85">
+          {tab === "Description" && <p>{p.description}</p>}
+          {tab === "Uses" && <><p className="mb-2 font-semibold text-forest">Traditionally used for</p><ul className="list-disc space-y-1 pl-5">{p.uses.map((u) => <li key={u}>{u}</li>)}</ul></>}
+          {tab === "How to Use" && <p>{p.howTo}</p>}
+          {tab === "Safety" && <ul className="list-disc space-y-1 pl-5">{SAFETY.map((u) => <li key={u}>{u}</li>)}<li>Not a substitute for medical advice.</li></ul>}
+        </div>
+      </div>
+
+      {acc.length > 0 && (<section className="mt-6"><SectionTitle title="Accessories" /><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{acc.map((x) => <ProductCard key={x.slug} p={x} />)}</div></section>)}
+      {related.length > 0 && (<section className="mt-10"><SectionTitle title="You May Also Like" /><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{related.map((x) => <ProductCard key={x.slug} p={x} />)}</div></section>)}
+    </div>
+  );
+}
