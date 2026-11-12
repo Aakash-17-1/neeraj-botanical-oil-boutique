@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/Layout";
 type S = { q?: string; cat?: string; need?: string };
 
 export const Route = createFileRoute("/shop")({
-  validateSearch: (s: Record<string, unknown>): S => ({
+  validateSearch: (s: { [k: string]: unknown } & { q?: unknown; cat?: unknown; need?: unknown }): S => ({
     q: typeof s.q === "string" && s.q ? s.q : undefined,
     cat: typeof s.cat === "string" && s.cat ? s.cat : undefined,
     need: typeof s.need === "string" && s.need ? s.need : undefined,

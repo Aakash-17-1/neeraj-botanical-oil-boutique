@@ -8,7 +8,7 @@ import { upiUri } from "@/lib/order";
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/pay")({
-  validateSearch: (s: Record<string, unknown>): { order?: string; amount?: string } => ({
+  validateSearch: (s: { order?: unknown; amount?: unknown }): { order?: string; amount?: string } => ({
     order: typeof s.order === "string" ? s.order : undefined,
     amount: typeof s.amount === "string" || typeof s.amount === "number" ? String(s.amount) : undefined,
   }),
