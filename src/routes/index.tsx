@@ -36,8 +36,8 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-transparent sm:via-forest-deep/50" />
         <div className="container-x relative flex min-h-[340px] items-center py-10 sm:min-h-[420px] lg:min-h-[480px]">
           <div className="max-w-xl">
-            <p className="flex items-center gap-3 text-xs font-medium tracking-[0.25em] text-gold sm:text-sm"><span className="h-px w-8 bg-gold" />PURE • NATURAL • TIMELESS<span className="hidden h-px w-8 bg-gold sm:block" /></p>
-            <h1 className="mt-4 text-4xl font-medium leading-[1.05] !text-cream sm:text-5xl lg:text-6xl">The Natural Goodness of Essential Oils</h1>
+            <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] text-gold sm:text-sm sm:tracking-[0.25em]"><span className="h-px w-6 shrink-0 bg-gold sm:w-8" />PURE • NATURAL • TIMELESS<span className="hidden h-px w-8 bg-gold sm:block" /></p>
+            <h1 className="mt-4 text-[2rem] font-medium leading-[1.08] !text-cream sm:text-5xl lg:text-6xl">The Natural Goodness of Essential Oils</h1>
             <p className="mt-4 font-display text-lg italic text-cream/90 sm:text-2xl">Trusted for decades, now at your fingertips.</p>
             <Link to="/shop" className="btn btn-hero mt-7">Explore Our Collection <ArrowRight className="h-4 w-4" /></Link>
           </div>
