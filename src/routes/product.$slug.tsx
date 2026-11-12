@@ -66,7 +66,7 @@ function ProductPage() {
           {p.sizes.length > 1 && (
             <div className="mt-6">
               <p className="mb-2 text-sm font-semibold text-forest">Choose size</p>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-3 lg:grid-cols-5">
                 {p.sizes.map((s, i) => (
                   <button key={s.label} onClick={() => setSi(i)} data-active={i === si} className="relative rounded-xl border bg-card p-2 text-center text-sm transition data-[active=true]:border-forest data-[active=true]:ring-2 data-[active=true]:ring-forest/30">
                     {i === best && <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-1.5 text-[9px] font-bold uppercase text-forest-deep">Best value</span>}
@@ -100,12 +100,12 @@ function ProductPage() {
           </div>
 
           {p.sizes.length > 1 && p.sizes[0].ml > 0 && (
-            <table className="mt-6 w-full text-sm">
+            <div className="mt-6 overflow-x-auto"><table className="w-full text-sm">
               <thead><tr className="border-b text-left text-muted-foreground"><th className="py-2 font-medium">Size</th><th className="font-medium">Price</th><th className="font-medium">Per ml</th><th className="font-medium">Saving</th></tr></thead>
               <tbody>{p.sizes.map((s, i) => (
                 <tr key={s.label} className="border-b"><td className="py-2">{s.label}</td><td>{s.price != null ? inr(s.price) : "—"}</td><td>{perMl(s) != null ? `₹${perMl(s)!.toFixed(2)}` : "—"}</td><td className="text-gold">{i > 0 && savingVsSmallest(p, i) > 0 ? `${savingVsSmallest(p, i)}%` : "—"}</td></tr>
               ))}</tbody>
-            </table>
+            </table></div>
           )}
         </div>
       </div>
