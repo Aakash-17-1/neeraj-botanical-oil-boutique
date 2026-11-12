@@ -1,0 +1,63 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Minus, Plus, Trash2, Gift, AlertTriangle } from "lucide-react";
+import { DISCOUNT_RULES, FIRST_ORDER_CODE, inr } from "@/data/catalog";
+import { useCart } from "@/lib/cart";
+import { PageHeader } from "@/components/Layout";
+
+export const Route = createFileRoute("/cart")({
+  head: () => ({ meta: [{ title: "Your Cart — Neeraj Essential Oils" }, { name: "description", content: "Review the oils in your cart before checkout." }, { property: "og:title", content: "Cart — Neeraj Essential Oils" }, { property: "og:description", content: "Your shopping cart." }, { name: "robots", content: "noindex" }] }),
+  component: CartPage,
+});
+
+function CartPage() {
+  const { items, setQty, remove, subtotal, hasUnpriced, gift, setGift, code, setCode } = useCart();
+  const rule = DISCOUNT_RULES[code.trim().toUpperCase()];
+  if (!items.length)
+    return (<><PageHeader title="Your Cart" /><div className="container-x py-16 text-center"><p className="text-muted-foreground">Your cart is empty.</p><Link to="/shop" className="btn btn-primary mt-4">Explore Our Collection</Link></div></>);
+  return (
+    <>
+      <PageHeader title="Your Cart" />
+      <div className="container-x grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:py-10">
+        <ul className="space-y-3">
+          {items.map((i) => (
+            <li key={i.key} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-2xl border bg-card p-3 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:items-center">
+              <img src={i.image} alt={i.name} className="h-18 w-18 rounded-xl object-cover sm:h-24 sm:w-24" />
+              <div className="min-w-0">
+                <p className="font-semibold text-forest">{i.name}</p>
+                <p className="text-xs text-muted-foreground">{i.kind === "combo" ? "Combo" : "Product"} · {i.variant}</p>
+                {i.contents && <p className="text-xs text-muted-foreground">{i.contents.join(", ")}</p>}
+                <p className="mt-1 text-sm">{i.unitPrice != null ? `${inr(i.unitPrice)} each` : "Price to confirm"}</p>
+              </div>
+              <div className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:flex-col sm:items-end">
+                <div className="flex items-center rounded-full border">
+                  <button aria-label="Decrease" className="grid h-10 w-10 place-items-center" onClick={() => setQty(i.key, i.qty - 1)}><Minus className="h-4 w-4" /></button>
+                  <span className="w-7 text-center text-sm font-semibold">{i.qty}</span>
+                  <button aria-label="Increase" className="grid h-10 w-10 place-items-center" onClick={() => setQty(i.key, i.qty + 1)}><Plus className="h-4 w-4" /></button>
+                </div>
+                <p className="font-semibold">{i.unitPrice != null ? inr(i.unitPrice * i.qty) : "—"}</p>
+                <button onClick={() => remove(i.key)} className="flex items-center gap-1 text-xs text-destructive"><Trash2 className="h-3.5 w-3.5" />Remove</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <aside className="h-fit space-y-4 rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
+          <div>
+            <label className="text-sm font-semibold text-forest" htmlFor="code">Discount code</label>
+            <input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder={`e.g. ${FIRST_ORDER_CODE}`} className="field mt-1" />
+            {code && <p className="mt-1 text-xs text-muted-foreground">{rule ? `${rule.label} code noted. ` : "Code not recognised. "}Discounts are confirmed by us on WhatsApp.</p>}
+          </div>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={gift.on} onChange={(e) => setGift({ ...gift, on: e.target.checked })} className="h-5 w-5 accent-[var(--forest)]" /><Gift className="h-4 w-4 text-gold" />This is a gift</label>
+          {gift.on && <textarea value={gift.message} onChange={(e) => setGift({ ...gift, message: e.target.value.slice(0, 300) })} placeholder="Your gift message" className="field min-h-20" />}
+          <div className="space-y-1 border-t pt-3 text-sm">
+            <div className="flex justify-between"><span>Subtotal</span><span className="font-semibold">{inr(subtotal)}</span></div>
+            <div className="flex justify-between text-muted-foreground"><span>Discount</span><span>Confirmed on WhatsApp</span></div>
+            {hasUnpriced && <p className="text-xs text-muted-foreground">Some items are priced on confirmation.</p>}
+          </div>
+          <p className="flex gap-2 rounded-lg bg-secondary p-3 text-xs"><AlertTriangle className="h-4 w-4 shrink-0 text-gold" />Essential and aromatherapy oils cannot be returned or exchanged.</p>
+          <Link to="/checkout" className="btn btn-primary w-full">Proceed to Checkout</Link>
+          <Link to="/shop" className="block text-center text-sm text-forest underline">Continue shopping</Link>
+        </aside>
+      </div>
+    </>
+  );
+}
