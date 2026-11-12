@@ -85,7 +85,7 @@ function ProductPage() {
             )}
           </div>
 
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:flex-col lg:flex-row">
             <div className="flex h-12 w-fit items-center rounded-full border bg-card">
               <button aria-label="Decrease quantity" className="grid h-12 w-12 place-items-center" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></button>
               <span className="w-8 text-center font-semibold">{qty}</span>
