@@ -1,23 +1,205 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ShieldCheck, IndianRupee, Truck, Handshake, Star, PenLine, MapPin, FlaskConical, PackageCheck, Leaf, Wind } from "lucide-react";
+import hero from "@/assets/hero.jpg";
+import nilgiris from "@/assets/nilgiris.jpg";
+import eucalyptus from "@/assets/ing-eucalyptus.jpg";
+import lavender from "@/assets/ing-lavender.jpg";
+import almond from "@/assets/ing-almond.jpg";
+import herbs from "@/assets/ing-herbs.jpg";
+import { BUSINESS, COMBOS, NEEDS, PRODUCTS, getProduct, waLink } from "@/data/catalog";
+import { ProductCard, SectionTitle } from "@/components/ProductCard";
+import { ComboCard } from "@/components/ComboCard";
+import { FAQS } from "@/data/faqs";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Neeraj Essential Oils — Pure Oils from the Nilgiris, Coonoor" },
+      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Pay after delivery, dispatch in 2–16 hours, pan-India shipping." },
+      { property: "og:title", content: "Neeraj Essential Oils — Pure Oils from the Nilgiris" },
+      { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const pick = (s: string[]) => s.map((x) => getProduct(x)!);
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* C. Hero */}
+      <section className="relative overflow-hidden bg-forest-deep">
+        <img src={hero} alt="Amber essential-oil bottles with fresh leaves and white flowers in warm light" width={1920} height={800} className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-transparent sm:via-forest-deep/50" />
+        <div className="container-x relative flex min-h-[340px] items-center py-10 sm:min-h-[420px] lg:min-h-[480px]">
+          <div className="max-w-xl">
+            <p className="flex items-center gap-3 text-xs font-medium tracking-[0.25em] text-gold sm:text-sm"><span className="h-px w-8 bg-gold" />PURE • NATURAL • TIMELESS<span className="hidden h-px w-8 bg-gold sm:block" /></p>
+            <h1 className="mt-4 text-4xl font-medium leading-[1.05] !text-cream sm:text-5xl lg:text-6xl">The Natural Goodness of Essential Oils</h1>
+            <p className="mt-4 font-display text-lg italic text-cream/90 sm:text-2xl">Trusted for decades, now at your fingertips.</p>
+            <Link to="/shop" className="btn btn-hero mt-7">Explore Our Collection <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* D. Trust highlights */}
+      <section className="border-b bg-card">
+        <div className="container-x grid grid-cols-2 gap-4 py-5 lg:grid-cols-4 lg:divide-x lg:divide-gold/40">
+          {[
+            [ShieldCheck, "Quality Assured", "with Certificates"],
+            [IndianRupee, "Best Price Guarantee", "Compare & Save"],
+            [Truck, "Fast Dispatch", "Within 2–16 Hours"],
+            [Handshake, "Order with Trust", "Pay After Delivery"],
+          ].map(([Icon, t, s]: any) => (
+            <div key={t} className="flex min-w-0 items-center gap-3 lg:justify-center">
+              <Icon className="h-7 w-7 shrink-0 text-forest" strokeWidth={1.5} />
+              <div className="min-w-0 text-sm leading-tight"><p className="font-semibold text-forest">{t}</p><p className="text-muted-foreground">{s}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* E. Categories */}
+      <section className="container-x py-10 sm:py-14">
+        <SectionTitle title="Our Products" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {[
+            ["Essential Oils", "Pure & Traditional", eucalyptus, "essential"],
+            ["Aroma Oils", "For a Calming Ambience", lavender, "aroma"],
+            ["Carrier Oils", "For Gentle Care", almond, "carrier"],
+            ["Herbal & Wellness Oils", "Nature's Touch", herbs, "wellness"],
+          ].map(([t, s, img, cat]) => (
+            <Link key={t} to="/shop" search={{ cat }} className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-soft">
+              <img src={img} alt={`${t} category`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
+                <div className="min-w-0"><h3 className="text-base leading-tight !text-cream sm:text-xl">{t}</h3><p className="text-xs text-cream/80 sm:text-sm">{s}</p></div>
+                <ArrowRight className="h-7 w-7 shrink-0 rounded-full border border-cream/70 p-1 text-cream" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* F. Popular */}
+      <section className="container-x pb-10 sm:pb-14">
+        <SectionTitle title="Popular Essential Oils" />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+          {pick(["eucalyptus", "lemon-grass", "citriodora", "almond", "camphor"]).map((p) => <ProductCard key={p.slug} p={p} />)}
+        </div>
+      </section>
+
+      {/* G. Combos */}
+      <section className="bg-secondary/60 py-10 sm:py-14">
+        <div className="container-x">
+          <SectionTitle title="Gift Boxes & Combos" sub="Thoughtful sets of three, with an optional gift message." />
+          <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-3 xl:grid-cols-5">
+            {COMBOS.map((c) => <ComboCard key={c.slug} c={c} />)}
+          </div>
+          <div className="mt-6 flex flex-col items-center gap-2 text-center">
+            <Link to="/combos" className="btn btn-gold">Build Your Own Box <ArrowRight className="h-4 w-4" /></Link>
+            <p className="text-xs text-muted-foreground">Choose any three oils · add a gift message at checkout</p>
+          </div>
+        </div>
+      </section>
+
+      {/* H. Shop by need */}
+      <section className="container-x py-10 sm:py-14">
+        <SectionTitle title="Shop by Need" sub="Oils traditionally used for everyday comfort." />
+        <div className="flex flex-wrap justify-center gap-2">
+          {NEEDS.map((n) => (
+            <Link key={n.id} to="/shop" search={{ need: n.id }} className="rounded-full border border-forest/30 bg-card px-4 py-2.5 text-sm font-medium text-forest transition hover:bg-forest hover:text-cream">{n.label}</Link>
+          ))}
+        </div>
+      </section>
+
+      {/* I. Bestsellers */}
+      <section className="container-x pb-10 sm:pb-14">
+        <SectionTitle title="Bestsellers" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {pick(["eucalyptus", "lavender", "tea-tree", "rosemary"]).map((p) => <ProductCard key={p.slug} p={p} />)}
+        </div>
+      </section>
+
+      {/* J. Purity of place */}
+      <section className="bg-card">
+        <div className="grid lg:grid-cols-2">
+          <img src={nilgiris} alt="Tea estates and misty hills of Coonoor in the Nilgiris" loading="lazy" width={1280} height={768} className="h-56 w-full object-cover sm:h-72 lg:h-full" />
+          <div className="container-x py-10 lg:max-w-xl lg:px-12 lg:py-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Purity of Place</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl">From the hills of Coonoor</h2>
+            <p className="mt-4 text-muted-foreground">{BUSINESS.quote2}</p>
+            <blockquote className="mt-4 border-l-2 border-gold pl-4 font-display italic text-forest">“{BUSINESS.quote1}”</blockquote>
+            <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
+              {["Decades of experience", "Steam-distilled oils", "Quality tested, with certificates", "Trusted across India"].map((x) => <li key={x} className="flex items-center gap-2"><Leaf className="h-4 w-4 shrink-0 text-gold" />{x}</li>)}
+            </ul>
+            <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest" />{BUSINESS.address}</p>
+            <Link to="/about" className="btn btn-primary mt-6">Know More <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* K. Home fragrance */}
+      <section className="container-x py-10 sm:py-14">
+        <SectionTitle title="Fragrance for Your Home" sub="Diffuse, spray and freshen every room." />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-4">
+          {pick(["lavender", "sandalwood", "java-citronella", "lemon-grass", "peppermint", "tea-tree", "essential-oil-diffuser", "lavender-spray-pen"]).map((p) => <ProductCard key={p.slug} p={p} />)}
+        </div>
+        <div className="mt-6 text-center"><Link to="/spray-pens" className="btn btn-outline"><Wind className="h-4 w-4" />All Spray Pens & Accessories</Link></div>
+      </section>
+
+      {/* L. Trust */}
+      <section className="bg-forest py-10 text-cream sm:py-14">
+        <div className="container-x">
+          <h2 className="gold-rule text-center text-2xl !text-cream sm:text-3xl">Why Customers Trust Us</h2>
+          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {[
+              [Leaf, "Decades of experience"], [FlaskConical, "Quality testing"], [Handshake, "Pay after delivery"],
+              [Truck, "Pan-India shipping"], [PackageCheck, "No minimum order"], [ShieldCheck, "Dispatch in 2–16 hrs"],
+            ].map(([Icon, t]: any) => (
+              <div key={t} className="flex flex-col items-center gap-2 rounded-xl border border-cream/15 p-4 text-center text-sm">
+                <Icon className="h-7 w-7 text-gold" strokeWidth={1.5} />{t}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* M. Reviews */}
+      <section className="container-x py-10 text-center sm:py-14">
+        <SectionTitle title="What Our Customers Say" sub="Read genuine reviews from our customers on Google, or share your own experience." />
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-primary"><Star className="h-4 w-4 fill-gold text-gold" />Read Google Reviews</a>
+          <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-outline"><PenLine className="h-4 w-4" />Write a Review</a>
+        </div>
+      </section>
+
+      {/* N. Bulk */}
+      <section className="container-x pb-10 sm:pb-14">
+        <div className="flex flex-col items-start gap-4 rounded-2xl bg-gradient-to-r from-forest to-forest-deep p-6 text-cream shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-2xl !text-cream">Bulk & Wholesale Orders</h2>
+            <p className="mt-1 text-cream/80">5 kg, 10 kg, 30 kg or more. Prices on enquiry.</p>
+          </div>
+          <Link to="/bulk-orders" className="btn btn-gold shrink-0">Send Bulk Enquiry <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </section>
+
+      {/* O. FAQ preview */}
+      <section className="container-x max-w-3xl pb-12 sm:pb-16">
+        <SectionTitle title="Frequently Asked Questions" />
+        <div className="divide-y rounded-2xl border bg-card">
+          {FAQS.slice(0, 4).map((f) => (
+            <details key={f.q} className="group p-4">
+              <summary className="cursor-pointer list-none font-medium text-forest">{f.q}</summary>
+              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <div className="mt-4 text-center"><Link to="/faq" className="text-sm font-semibold text-forest underline">View all FAQs</Link> · <a className="text-sm font-semibold text-forest underline" href={waLink("Hello, I have a question.")} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div>
+      </section>
+    </>
   );
 }
