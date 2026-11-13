@@ -79,7 +79,8 @@ function ProductPage() {
           )}
 
           <div className="mt-5 rounded-xl bg-secondary/70 p-4">
-            <p className="text-2xl font-semibold text-forest">{size.price != null ? inr(size.price * qty) : "Price on WhatsApp"}</p>
+            <p className="text-2xl font-semibold text-forest">{size.price != null ? inr(size.price * qty) : "Price on WhatsApp"}{size.compareAt && <s className="ml-2 text-base font-normal text-muted-foreground">{inr(size.compareAt * qty)}</s>}</p>
+            {size.compareAt && size.price != null && <p className="text-sm font-semibold text-gold">Offer: you save {inr((size.compareAt - size.price) * qty)}</p>}
             {perMl(size) != null && (
               <p className="text-sm text-muted-foreground">₹{perMl(size)!.toFixed(2)}/ml{si > 0 && savingVsSmallest(p, si) > 0 && <span className="ml-2 font-semibold text-gold">Save {savingVsSmallest(p, si)}% per ml vs {p.sizes[0].label}</span>}</p>
             )}
@@ -92,7 +93,7 @@ function ProductPage() {
               <button aria-label="Increase quantity" className="grid h-12 w-12 place-items-center" onClick={() => setQty((q) => Math.min(99, q + 1))}><Plus className="h-4 w-4" /></button>
             </div>
             {size.price != null && (
-              <button className="btn btn-primary flex-1" onClick={() => { add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.backdrop, kind: "product" }, qty); toast.success(`${p.name} ${size.label} × ${qty} added`); }}>
+              <button className="btn btn-primary flex-1" onClick={() => { add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.image ?? p.backdrop, kind: "product" }, qty); toast.success(`${p.name} ${size.label} × ${qty} added`); }}>
                 <ShoppingBag className="h-4 w-4" />Add to Cart
               </button>
             )}

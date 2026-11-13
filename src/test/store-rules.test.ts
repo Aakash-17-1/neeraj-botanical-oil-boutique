@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getProduct, perMl, savingVsSmallest, bestValueIndex, minPrice } from "@/data/catalog";
+import { cartSubtotal } from "@/lib/cart";
 import { makeOrderId, isValidMobile, isValidPin, upiUri } from "@/lib/order";
 
 describe("store rules", () => {
@@ -17,9 +18,37 @@ describe("store rules", () => {
     expect(savingVsSmallest(p, 4)).toBe(31);
     expect(bestValueIndex(p)).toBe(4);
   });
-  it("diffuser is ₹120 and spray pens are unpriced", () => {
-    expect(minPrice(getProduct("essential-oil-diffuser")!)).toBe(120);
-    expect(minPrice(getProduct("eucalyptus-spray-pen")!)).toBeNull();
+  it("diffuser is ₹150", () => {
+    expect(minPrice(getProduct("essential-oil-diffuser")!)).toBe(150);
+  });
+  it("spray pen prices", () => {
+    const pr = (s: string) => getProduct(`${s}-spray-pen`)!.sizes[0];
+    expect(pr("camphor")).toMatchObject({ ml: 10, price: 80 });
+    expect(pr("citriodora").price).toBe(110);
+    expect(pr("java-citronella").price).toBe(110);
+    expect(pr("eucalyptus").price).toBe(80);
+    expect(pr("gaultheria").price).toBe(80);
+    expect(pr("heena").price).toBe(110);
+    expect(pr("lavender").price).toBe(170);
+    expect(pr("lemon-grass").price).toBe(110);
+    expect(pr("peppermint").price).toBe(170);
+    expect(pr("rosemary").price).toBe(170);
+    expect(pr("tea-tree").price).toBe(170);
+  });
+  it("droppers are ₹80", () => {
+    expect(minPrice(getProduct("eucalyptus-oil-dropper")!)).toBe(80);
+    expect(minPrice(getProduct("gaultheria-oil-dropper")!)).toBe(80);
+  });
+  it("roll-on: single ₹80, five for ₹350 saving ₹50, no double discount", () => {
+    const [one, five] = getProduct("eucalyptus-oil-roll-on")!.sizes;
+    expect(one.price).toBe(80);
+    expect(five.price).toBe(350);
+    expect(five.compareAt! - five.price!).toBe(50);
+    const items = [
+      { key: "a", slug: "r", name: "r", variant: one.label, unitPrice: one.price, qty: 2, image: "", kind: "product" as const },
+      { key: "b", slug: "r", name: "r", variant: five.label, unitPrice: five.price, qty: 1, image: "", kind: "product" as const },
+    ];
+    expect(cartSubtotal(items)).toBe(510);
   });
   it("order id format NE-YYYYMMDD-4 digits", () => {
     expect(makeOrderId(new Date(2026, 10, 12), () => 0.4821)).toBe("NE-20261112-4821");

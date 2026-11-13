@@ -26,7 +26,7 @@ export function ProductCard({ p }: { p: Product }) {
           <div className="flex flex-wrap gap-1">
             {p.sizes.map((s, i) => (
               <button key={s.label} onClick={() => setSi(i)} data-active={i === si} className="chip !px-2 !py-0.5 !text-[11px]">
-                {s.ml}ml
+                {s.compareAt ? `Pack of ${Math.round(s.ml / (p.sizes[0].ml || 1))}` : `${s.ml}ml`}
               </button>
             ))}
           </div>
@@ -34,9 +34,11 @@ export function ProductCard({ p }: { p: Product }) {
         <div className="mt-auto pt-1">
           {size.price != null ? (
             <p className="font-semibold text-forest">
-              {inr(size.price)} <span className="text-xs font-normal text-muted-foreground">{p.sizes.length > 1 ? `· ${size.label} · from ${inr(from!)}` : ""}</span>
+              {inr(size.price)} {size.compareAt && <s className="text-xs font-normal text-muted-foreground">{inr(size.compareAt)}</s>} <span className="text-xs font-normal text-muted-foreground">{p.sizes.length > 1 ? `· ${size.label} · from ${inr(from!)}` : ""}</span>
             </p>
-          ) : (
+          ) : null}
+          {size.compareAt && size.price != null && <p className="text-xs font-semibold text-gold">Save {inr(size.compareAt - size.price)}</p>}
+          {size.price == null && (
             <p className="text-sm text-muted-foreground">Price on WhatsApp</p>
           )}
         </div>
@@ -44,7 +46,7 @@ export function ProductCard({ p }: { p: Product }) {
           <button
             className="btn btn-primary w-full !py-2 !text-sm"
             onClick={() => {
-              add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.backdrop, kind: "product" });
+              add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.image ?? p.backdrop, kind: "product" });
               toast.success(`${p.name} ${size.label} added to cart`);
             }}
           >
