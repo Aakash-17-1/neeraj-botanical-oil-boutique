@@ -4,7 +4,16 @@ import lavender from "@/assets/ing-lavender.jpg";
 import lemongrass from "@/assets/ing-lemongrass.jpg";
 import almond from "@/assets/ing-almond.jpg";
 import camphor from "@/assets/ing-camphor.jpg";
-import herbs from "@/assets/ing-herbs.jpg";
+import gaultheria from "@/assets/ing-gaultheria.jpg";
+import citriodora from "@/assets/ing-citriodora.jpg";
+import citronella from "@/assets/ing-citronella.jpg";
+import clove from "@/assets/ing-clove.jpg";
+import heena from "@/assets/ing-heena.jpg";
+import olive from "@/assets/ing-olive.jpg";
+import teatree from "@/assets/ing-teatree.jpg";
+import peppermint from "@/assets/ing-peppermint.jpg";
+import sandalwood from "@/assets/ing-sandalwood.jpg";
+import rosemary from "@/assets/ing-rosemary.jpg";
 
 export const BUSINESS = {
   name: "Neeraj Essential Oils",
@@ -88,7 +97,7 @@ export const PRODUCTS: Product[] = [
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
     uses: ["Massage for tired muscles", "Comforting rubs after exertion"], howTo: "Dilute a few drops in a carrier oil and massage gently on the affected area.",
-    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: herbs, comboEligible: true },
+    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, comboEligible: true },
   { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: ["Diffusing to freshen rooms", "Uplifting aromatherapy"], howTo: "Add 4–6 drops to a diffuser with water.",
@@ -96,7 +105,7 @@ export const PRODUCTS: Product[] = [
   { slug: "citriodora", name: "Citriodora", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: ["Adding to hair oils", "Scalp massage blends"], howTo: "Mix a few drops into your regular hair oil and massage into the scalp.",
-    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: eucalyptus, comboEligible: true },
+    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, comboEligible: true },
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: ["Moisturising skin", "Carrier for essential oils", "Hair conditioning"], howTo: "Apply a small amount to clean skin, or use as a base to dilute essential oils.",
@@ -104,35 +113,35 @@ export const PRODUCTS: Product[] = [
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: ["Keeping insects away", "Room freshening"], howTo: "Diffuse, or add a few drops to water and wipe surfaces; dilute well before skin use.",
-    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, comboEligible: true },
+    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, comboEligible: true },
   { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: ["Traditional dental care", "Warming aromatherapy"], howTo: "Use only a tiny, diluted amount; do not swallow. Consult a dentist for tooth pain.",
-    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: camphor, comboEligible: true },
+    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, comboEligible: true },
   { slug: "heena", name: "Migraine Relief Oil", subtitle: "Heena", category: "essential", mood: "Cool and Calming",
     description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, traditionally applied for a soothing feel during headaches.",
     uses: ["Applying a little to the temples and forehead", "Cooling inhalation"], howTo: "Rub a drop gently on the temples, keeping well away from the eyes.",
-    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: herbs, comboEligible: true },
+    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, comboEligible: true },
   { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: ["Body massage", "Moisturising", "Carrier for essential oils"], howTo: "Warm slightly and massage into skin.",
-    needs: ["skin", "joint"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: almond, comboEligible: true },
+    needs: ["skin", "joint"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: olive, comboEligible: true },
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: ["Diluted rubs", "Room freshening", "Steam inhalation"], howTo: "Dilute well before applying to skin; a few drops can be added to hot water for steam.",
     needs: ["cold", "joint"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil.", uses: ["Skin-care blends", "Purifying aromatherapy"], howTo: "Dilute 1–2 drops in a carrier oil or add to a diffuser.",
-    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: herbs, comboEligible: true },
+    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, comboEligible: true },
   { slug: "peppermint", name: "Peppermint", category: "aroma", mood: "Cool and Energising",
     description: "From a hybrid mint, with a cooling, fresh character.", uses: ["Refreshing aromatherapy", "Cooling massage blends"], howTo: "Add a few drops to a diffuser, or dilute well for massage.",
-    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: herbs, comboEligible: true },
+    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, comboEligible: true },
   { slug: "sandalwood", name: "Sandalwood", category: "aroma", mood: "Calm and Grounding",
     description: "Steam-distilled from sandalwood chips and used in perfumery and cosmetics.", uses: ["Perfumery", "Calming aromatherapy", "Cosmetic blends"], howTo: "Diffuse, or dilute in a carrier oil for skin.",
-    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: camphor, comboEligible: true },
+    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, comboEligible: true },
   { slug: "rosemary", name: "Rosemary", category: "aroma", mood: "Focused and Awakening",
     description: "Derived from the flowering tops, with a stimulating herbal and woody aroma.", uses: ["Hair-care blends", "Focusing aromatherapy"], howTo: "Add a few drops to hair oil, or diffuse while working.",
-    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: herbs, comboEligible: true },
+    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, comboEligible: true },
   { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.", uses: ["Restful aromatherapy before sleep", "Perfumery", "Skin-care blends"], howTo: "Diffuse in the evening, or add a drop to your pillow.",
     needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, comboEligible: true },
@@ -154,7 +163,7 @@ for (const [n, oil] of penOils) {
 }
 PRODUCTS.push(
   { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: eucalyptus },
-  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: herbs },
+  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: gaultheria },
   { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", subtitle: "Offer price", category: "accessories", description: "A simple diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 120 }], backdrop: lavender },
 );
 
