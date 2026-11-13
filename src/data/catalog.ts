@@ -14,6 +14,21 @@ import teatree from "@/assets/ing-teatree.jpg";
 import peppermint from "@/assets/ing-peppermint.jpg";
 import sandalwood from "@/assets/ing-sandalwood.jpg";
 import rosemary from "@/assets/ing-rosemary.jpg";
+import img_camphor_pen from "@/assets/products/camphor-pen.webp";
+import img_citriodora_pen from "@/assets/products/citriodora-pen.webp";
+import img_citronella_pen from "@/assets/products/citronella-pen.webp";
+import img_eucalyptus_pen from "@/assets/products/eucalyptus-pen.webp";
+import img_gaultheria_pen from "@/assets/products/gaultheria-pen.webp";
+import img_henna_pen from "@/assets/products/henna-pen.webp";
+import img_lavender_pen from "@/assets/products/lavender-pen.webp";
+import img_lemongrass_pen from "@/assets/products/lemongrass-pen.webp";
+import img_peppermint_pen from "@/assets/products/peppermint-pen.webp";
+import img_rosemary_pen from "@/assets/products/rosemary-pen.webp";
+import img_teatree_pen from "@/assets/products/teatree-pen.webp";
+import img_eucalyptus_dropper from "@/assets/products/eucalyptus-dropper.webp";
+import img_gaultheria_dropper from "@/assets/products/gaultheria-dropper.webp";
+import img_diffuser from "@/assets/products/diffuser.webp";
+import img_eucalyptus_roll_on from "@/assets/products/eucalyptus-roll-on.webp";
 
 export const BUSINESS = {
   name: "Neeraj Essential Oils",
@@ -56,7 +71,8 @@ export const NEEDS: { id: Need; label: string }[] = [
   { id: "relax", label: "Relaxation" },
 ];
 
-export type Size = { label: string; ml: number; price: number | null };
+/** compareAt: regular price before an offer (shows the saving). */
+export type Size = { label: string; ml: number; price: number | null; compareAt?: number };
 export type Product = {
   slug: string;
   name: string;
@@ -147,24 +163,30 @@ export const PRODUCTS: Product[] = [
     needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, comboEligible: true },
 ];
 
-// Spray pens — set PEN_PRICE when confirmed; null shows "Ask on WhatsApp".
-export const PEN_PRICE: number | null = null;
-export const DROPPER_PRICE: number | null = null;
-const penOils: [string, string][] = [
-  ["Camphor", "camphor"], ["Citriodora", "citriodora"], ["Citronella", "java-citronella"], ["Eucalyptus", "eucalyptus"],
-  ["Gaultheria", "gaultheria"], ["Henna", "heena"], ["Lavender", "lavender"], ["Lemongrass", "lemon-grass"],
-  ["Peppermint", "peppermint"], ["Rosemary", "rosemary"], ["Tea Tree", "tea-tree"],
+// Spray pens — all 10 ml. Edit prices here.
+const penOils: [string, string, number, string][] = [
+  ["Camphor", "camphor", 80, img_camphor_pen], ["Citriodora", "citriodora", 110, img_citriodora_pen], ["Citronella", "java-citronella", 110, img_citronella_pen],
+  ["Eucalyptus", "eucalyptus", 80, img_eucalyptus_pen], ["Gaultheria", "gaultheria", 80, img_gaultheria_pen], ["Henna", "heena", 110, img_henna_pen],
+  ["Lavender", "lavender", 170, img_lavender_pen], ["Lemon Grass", "lemon-grass", 110, img_lemongrass_pen], ["Peppermint", "peppermint", 170, img_peppermint_pen],
+  ["Rosemary", "rosemary", 170, img_rosemary_pen], ["Tea Tree", "tea-tree", 170, img_teatree_pen],
 ];
-for (const [n, oil] of penOils) {
+for (const [n, oil, price, image] of penOils) {
   const base = PRODUCTS.find((p) => p.slug === oil)!;
-  PRODUCTS.push({ slug: `${oil}-spray-pen`, name: `${n} Spray Pen`, category: "pens", oilSlug: oil, mood: base.mood,
-    description: `A pocket-size spray pen of ${n} oil. Pocket-size relief. Spray and go.`, uses: base.uses, howTo: "Spray lightly on a handkerchief or pulse points away from the eyes.",
-    needs: base.needs, sizes: [{ label: "Pen", ml: 0, price: PEN_PRICE }], backdrop: base.backdrop });
+  PRODUCTS.push({ slug: `${oil}-spray-pen`, name: `${n} Spray Pen`, subtitle: "10 ml", category: "pens", oilSlug: oil, mood: base.mood,
+    description: `A pocket-size 10 ml spray pen of ${n} oil. Pocket-size relief. Spray and go.`, uses: base.uses, howTo: "Spray lightly on a handkerchief or pulse points away from the eyes.",
+    needs: base.needs, sizes: [{ label: "10 ml", ml: 10, price }], backdrop: base.backdrop, image });
 }
+// Eucalyptus roll-on: single ₹80, or the 5-piece offer at ₹350 (regular ₹400).
+export const ROLLON_UNIT = 80;
+export const ROLLON_PACK = { qty: 5, price: 350 };
 PRODUCTS.push(
-  { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: eucalyptus },
-  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: gaultheria },
-  { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", subtitle: "Offer price", category: "accessories", description: "A simple diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 120 }], backdrop: lavender },
+  { slug: "eucalyptus-oil-roll-on", name: "Eucalyptus Oil Roll-On", subtitle: "10 ml", category: "accessories", oilSlug: "eucalyptus", mood: "Fresh and Clearing",
+    description: "Eucalyptus oil in a handy 10 ml roll-on for easy application on the go.", uses: ["Rolling a little on the temples or chest", "Carrying in a bag for travel"], howTo: "Roll gently on the skin, keeping away from the eyes. Close the cap after use.",
+    needs: ["cold"], sizes: [{ label: "Single (10 ml)", ml: 10, price: ROLLON_UNIT }, { label: `Pack of ${ROLLON_PACK.qty} (10 ml each)`, ml: 10 * ROLLON_PACK.qty, price: ROLLON_PACK.price, compareAt: ROLLON_UNIT * ROLLON_PACK.qty }],
+    backdrop: eucalyptus, image: img_eucalyptus_roll_on },
+  { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: eucalyptus, image: img_eucalyptus_dropper },
+  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: gaultheria, image: img_gaultheria_dropper },
+  { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", category: "accessories", description: "A ceramic diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 150 }], backdrop: lavender, image: img_diffuser },
 );
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
