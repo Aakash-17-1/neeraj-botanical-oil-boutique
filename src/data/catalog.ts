@@ -29,7 +29,7 @@ export const BUSINESS = {
   email: "neerajessentialoil@rediffmail.com",
   facebook: "https://facebook.com/neerajessentailoils",
   // Replace with the verified Google review link when available.
-  googleReviewUrl: "https://www.google.com/search?q=Neeraj+Essential+Oils+Coonoor+reviews",
+  googleReviewUrl: "https://share.google/edmICxOfJvDRivvFF",
   // UPI details supplied by the owner (Google Pay QR, ICICI).
   upiId: "neerajessentialoil4433@okicici",
   upiPayee: "Neeraj Essential Oils",
