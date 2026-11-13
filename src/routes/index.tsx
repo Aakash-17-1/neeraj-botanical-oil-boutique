@@ -5,7 +5,7 @@ import nilgiris from "@/assets/nilgiris.jpg";
 import eucalyptus from "@/assets/ing-eucalyptus.jpg";
 import lavender from "@/assets/ing-lavender.jpg";
 import almond from "@/assets/ing-almond.jpg";
-import herbs from "@/assets/ing-herbs.jpg";
+import herbs from "@/assets/ing-heena.jpg";
 import { BUSINESS, COMBOS, NEEDS, PRODUCTS, getProduct, waLink } from "@/data/catalog";
 import { ProductCard, SectionTitle } from "@/components/ProductCard";
 import { ComboCard } from "@/components/ComboCard";

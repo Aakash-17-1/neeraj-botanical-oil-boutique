@@ -1,3 +1,5 @@
+import mist from "@/assets/nilgiris-mist.webp";
+import mistSm from "@/assets/nilgiris-mist-sm.webp";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MapPin, Phone, Mail, Facebook, Star, Search, ShoppingCart, Menu, X, MessageCircle, Store } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -150,7 +152,8 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <TopBar />
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="nilgiri-mist flex-1">{children}</main>
+      <HillsBand />
       <Footer />
       <BottomNav />
       <a href={waLink("Hello Neeraj Essential Oils, I have a query.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="btn btn-wa fixed bottom-6 right-6 z-40 hidden !h-14 !w-14 !p-0 shadow-soft lg:inline-flex"><MessageCircle className="h-6 w-6" /></a>
@@ -160,11 +163,29 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export function PageHeader({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="border-b bg-secondary/60">
-      <div className="container-x py-8 sm:py-10">
+    <div className="relative overflow-hidden border-b">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={mistSm} />
+        <img src={mist} alt="" aria-hidden width={1920} height={640} className="absolute inset-0 h-full w-full object-cover object-[50%_70%] opacity-45" />
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-cream/30" />
+      <div className="container-x relative py-8 sm:py-12">
         <h1 className="text-3xl sm:text-4xl">{title}</h1>
-        {sub && <p className="mt-2 max-w-2xl text-muted-foreground">{sub}</p>}
+        {sub && <p className="mt-2 max-w-2xl text-foreground/75">{sub}</p>}
       </div>
+    </div>
+  );
+}
+
+/** Soft misty-hills strip that leads into the footer on every page. */
+function HillsBand() {
+  return (
+    <div aria-hidden className="pointer-events-none relative h-28 overflow-hidden sm:h-40 lg:h-52">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={mistSm} />
+        <img src={mist} alt="" loading="lazy" width={1920} height={640} className="h-full w-full object-cover object-[50%_75%] opacity-70" />
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/30 to-forest-deep/60" />
     </div>
   );
 }

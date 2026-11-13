@@ -163,7 +163,7 @@ for (const [n, oil] of penOils) {
 }
 PRODUCTS.push(
   { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: eucalyptus },
-  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: herbs },
+  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "Dropper", ml: 0, price: DROPPER_PRICE }], backdrop: gaultheria },
   { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", subtitle: "Offer price", category: "accessories", description: "A simple diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 120 }], backdrop: lavender },
 );
 
