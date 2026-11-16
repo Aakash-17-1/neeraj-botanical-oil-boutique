@@ -60,8 +60,20 @@ describe("store rules", () => {
     expect(isValidPin("04310")).toBe(false);
   });
   it("UPI link uses owner UPI id and order", () => {
-    expect(upiUri("a@okicici", "Neeraj Essential Oils", "350", "NE-1")).toBe(
-      "upi://pay?pa=a%40okicici&pn=Neeraj%20Essential%20Oils&am=350&tn=NE-1&cu=INR",
+    expect(upiUri("a@okicici", "Neeraj Essential Oil", "350", "NE-1")).toBe(
+      "upi://pay?pa=a%40okicici&pn=Neeraj%20Essential%20Oil&am=350&tn=NE-1&cu=INR",
     );
+  });
+});
+
+import { orderTotals } from "@/lib/order";
+import { PRODUCTS as P2 } from "@/data/catalog";
+describe("checkout pricing", () => {
+  it("10% off subtotal plus ₹100 shipping", () => {
+    expect(orderTotals(1000)).toEqual({ subtotal: 1000, discount: 100, shipping: 100, payable: 1000 });
+  });
+  it("almond has no 30ml", () => {
+    const a = P2.find((p) => p.slug === "almond")!;
+    expect(a.sizes.map((s) => s.price)).toEqual([160, 210, 400, 700]);
   });
 });

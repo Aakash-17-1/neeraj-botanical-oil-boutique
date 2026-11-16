@@ -19,7 +19,7 @@ export function buildOrderMessage(o: {
 }) {
   const { c } = o;
   const lines = [
-    `*New Order — Neeraj Essential Oils*`,
+    `*New Order — Neeraj Essential Oil*`,
     `Order ID: ${o.id}`,
     ``,
     `*Customer*`,
@@ -39,8 +39,9 @@ export function buildOrderMessage(o: {
     ),
     ``,
     `Subtotal: ${inr(o.subtotal)}${o.hasUnpriced ? " + items priced on confirmation" : ""}`,
-    `Discount: ${o.discountNote}${o.code ? ` (code ${o.code})` : ""}`,
-    `Total: ${inr(o.subtotal)} (final amount to be confirmed by Neeraj Essential Oils)`,
+    `Discount (10%): -${inr(orderTotals(o.subtotal).discount)}${o.code ? ` (code ${o.code})` : ""}`,
+    `Shipping: ${inr(SHIPPING_FEE)}`,
+    `Final payable: ${inr(orderTotals(o.subtotal).payable)}`,
     c.giftMessage ? `\nGift message: ${c.giftMessage}` : "",
     c.notes ? `Order notes: ${c.notes}` : "",
     ``,
@@ -51,3 +52,10 @@ export function buildOrderMessage(o: {
 
 export const upiUri = (upi: string, payee: string, amount: string, orderId: string) =>
   `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payee)}${amount ? `&am=${encodeURIComponent(amount)}` : ""}${orderId ? `&tn=${encodeURIComponent(orderId)}` : ""}&cu=INR`;
+
+export const SHIPPING_FEE = 100;
+export function orderTotals(subtotal: number) {
+  const discount = Math.round(subtotal * 0.1);
+  const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
+  return { subtotal, discount, shipping, payable: subtotal - discount + shipping };
+}

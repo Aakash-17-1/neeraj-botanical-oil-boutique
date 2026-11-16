@@ -5,7 +5,7 @@ import { useCart } from "@/lib/cart";
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Your Cart — Neeraj Essential Oils" }, { name: "description", content: "Review the oils in your cart before checkout." }, { property: "og:title", content: "Cart — Neeraj Essential Oils" }, { property: "og:description", content: "Your shopping cart." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Your Cart — Neeraj Essential Oil" }, { name: "description", content: "Review the oils in your cart before checkout." }, { property: "og:title", content: "Cart — Neeraj Essential Oil" }, { property: "og:description", content: "Your shopping cart." }, { name: "robots", content: "noindex" }] }),
   component: CartPage,
 });
 

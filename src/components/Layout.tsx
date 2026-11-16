@@ -49,7 +49,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
       <div className="container-x grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5 lg:flex lg:justify-between">
-        <Link to="/" aria-label="Neeraj Essential Oils home"><Logo /></Link>
+        <Link to="/" aria-label="Neeraj Essential Oil home"><Logo /></Link>
         <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="border-b-2 border-transparent py-1 text-sm font-medium text-forest hover:border-gold data-[status=active]:border-gold">{n.label}</Link>
@@ -141,7 +141,7 @@ function BottomNav() {
     <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-background/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <Link to="/shop" className={item}><Store className="h-5 w-5" />Shop</Link>
       <Link to="/cart" className={`${item} relative`}><ShoppingCart className="h-5 w-5" />Cart{count > 0 && <span className="absolute left-1/2 top-1 ml-2 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[9px] font-bold text-forest-deep">{count}</span>}</Link>
-      <a href={waLink("Hello Neeraj Essential Oils, I have a query.")} target="_blank" rel="noreferrer" className={item}><MessageCircle className="h-5 w-5 text-whatsapp" />WhatsApp</a>
+      <a href={waLink("Hello Neeraj Essential Oil, I have a query.")} target="_blank" rel="noreferrer" className={item}><MessageCircle className="h-5 w-5 text-whatsapp" />WhatsApp</a>
       <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className={item}><Star className="h-5 w-5 text-gold" />Reviews</a>
     </nav>
   );
@@ -156,7 +156,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <HillsBand />
       <Footer />
       <BottomNav />
-      <a href={waLink("Hello Neeraj Essential Oils, I have a query.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="btn btn-wa fixed bottom-6 right-6 z-40 hidden !h-14 !w-14 !p-0 shadow-soft lg:inline-flex"><MessageCircle className="h-6 w-6" /></a>
+      <a href={waLink("Hello Neeraj Essential Oil, I have a query.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="btn btn-wa fixed bottom-6 right-6 z-40 hidden !h-14 !w-14 !p-0 shadow-soft lg:inline-flex"><MessageCircle className="h-6 w-6" /></a>
     </div>
   );
 }

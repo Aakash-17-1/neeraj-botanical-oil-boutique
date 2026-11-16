@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/Layout";
 import { metaFor } from "@/components/InfoPage";
 
 export const Route = createFileRoute("/track")({
-  head: () => metaFor("/track", "Track My Parcel — India Post | Neeraj Essential Oils", "Track your Neeraj Essential Oils parcel using your India Post tracking number."),
+  head: () => metaFor("/track", "Track My Parcel — India Post | Neeraj Essential Oil", "Track your Neeraj Essential Oil parcel using your India Post tracking number."),
   component: () => {
     const [n, setN] = useState("");
     return (

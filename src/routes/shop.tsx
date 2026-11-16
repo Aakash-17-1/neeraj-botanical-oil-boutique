@@ -14,9 +14,9 @@ export const Route = createFileRoute("/shop")({
   }),
   head: () => ({
     meta: [
-      { title: "Shop Essential, Aroma & Carrier Oils — Neeraj Essential Oils" },
+      { title: "Shop Essential, Aroma & Carrier Oils — Neeraj Essential Oil" },
       { name: "description", content: "Browse all Neeraj essential oils, aroma oils, spray pens and accessories with sizes from 10 ml to 500 ml and prices in INR." },
-      { property: "og:title", content: "Shop — Neeraj Essential Oils" },
+      { property: "og:title", content: "Shop — Neeraj Essential Oil" },
       { property: "og:description", content: "Essential, aroma and carrier oils from Coonoor." },
     ],
     links: [{ rel: "canonical", href: "/shop" }],

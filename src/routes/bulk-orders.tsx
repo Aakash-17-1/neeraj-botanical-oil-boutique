@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/Layout";
 import { metaFor } from "@/components/InfoPage";
 
 export const Route = createFileRoute("/bulk-orders")({
-  head: () => metaFor("/bulk-orders", "Bulk Essential Oil Orders — 5 kg to 30 kg+ | Neeraj Essential Oils", "Wholesale and bulk supply of eucalyptus and other essential oils from Coonoor. Prices on enquiry."),
+  head: () => metaFor("/bulk-orders", "Bulk Essential Oil Orders — 5 kg to 30 kg+ | Neeraj Essential Oil", "Wholesale and bulk supply of eucalyptus and other essential oils from Coonoor. Prices on enquiry."),
   component: Bulk,
 });
 
