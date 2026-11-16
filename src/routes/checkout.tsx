@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Copy, MessageCircle, Pencil, QrCode } from "lucide-react";
 import { BUSINESS, DISCOUNT_RULES, inr, waLink } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
-import { buildOrderMessage, isValidMobile, isValidPin, makeOrderId, type Customer } from "@/lib/order";
+import { buildOrderMessage, orderTotals, isValidMobile, isValidPin, makeOrderId, type Customer } from "@/lib/order";
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/checkout")({
