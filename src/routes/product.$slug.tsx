@@ -15,8 +15,8 @@ export const Route = createFileRoute("/product/$slug")({
   },
   head: ({ loaderData, params }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
-    if (!p) return { meta: [{ title: "Product unavailable — Neeraj Essential Oils" }, { name: "robots", content: "noindex" }] };
-    const title = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""} — Neeraj Essential Oils`;
+    if (!p) return { meta: [{ title: "Product unavailable — Neeraj Essential Oil" }, { name: "robots", content: "noindex" }] };
+    const title = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""} — Neeraj Essential Oil`;
     const prices = p.sizes.map((s) => s.price).filter((x): x is number => x != null);
     return {
       meta: [
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/product/$slug")({
       ],
       links: [{ rel: "canonical", href: `/product/${params.slug}` }],
       scripts: prices.length ? [{ type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, brand: { "@type": "Brand", name: "Neeraj Essential Oils" },
+        "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, brand: { "@type": "Brand", name: "Neeraj Essential Oil" },
         offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: "https://schema.org/InStock" },
       }) }] : [],
     };

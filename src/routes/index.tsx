@@ -14,9 +14,9 @@ import { FAQS } from "@/data/faqs";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Neeraj Essential Oils — Pure Oils from the Nilgiris, Coonoor" },
-      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Pay after delivery, dispatch in 2–16 hours, pan-India shipping." },
-      { property: "og:title", content: "Neeraj Essential Oils — Pure Oils from the Nilgiris" },
+      { title: "Neeraj Essential Oil — Pure Oils from the Nilgiris, Coonoor" },
+      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Pay after delivery, dispatch in 2–3 days, pan-India shipping." },
+      { property: "og:title", content: "Neeraj Essential Oil — Pure Oils from the Nilgiris" },
       { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
       { property: "og:type", content: "website" },
     ],
@@ -50,7 +50,7 @@ function Home() {
           {[
             [ShieldCheck, "Quality Assured", "with Certificates"],
             [IndianRupee, "Best Price Guarantee", "Compare & Save"],
-            [Truck, "Fast Dispatch", "Within 2–16 Hours"],
+            [Truck, "Fast Dispatch", "Within 2–3 Days"],
             [Handshake, "Order with Trust", "Pay After Delivery"],
           ].map(([Icon, t, s]: any) => (
             <div key={t} className="flex min-w-0 items-center gap-3 lg:justify-center">
@@ -157,7 +157,7 @@ function Home() {
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {[
               [Leaf, "Decades of experience"], [FlaskConical, "Quality testing"], [Handshake, "Pay after delivery"],
-              [Truck, "Pan-India shipping"], [PackageCheck, "No minimum order"], [ShieldCheck, "Dispatch in 2–16 hrs"],
+              [Truck, "Pan-India shipping"], [PackageCheck, "No minimum order"], [ShieldCheck, "Dispatch in 2–3 days"],
             ].map(([Icon, t]: any) => (
               <div key={t} className="flex flex-col items-center gap-2 rounded-xl border border-cream/15 p-4 text-center text-sm">
                 <Icon className="h-7 w-7 text-gold" strokeWidth={1.5} />{t}

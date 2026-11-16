@@ -19,7 +19,7 @@ export function buildOrderMessage(o: {
 }) {
   const { c } = o;
   const lines = [
-    `*New Order — Neeraj Essential Oils*`,
+    `*New Order — Neeraj Essential Oil*`,
     `Order ID: ${o.id}`,
     ``,
     `*Customer*`,
@@ -40,7 +40,7 @@ export function buildOrderMessage(o: {
     ``,
     `Subtotal: ${inr(o.subtotal)}${o.hasUnpriced ? " + items priced on confirmation" : ""}`,
     `Discount: ${o.discountNote}${o.code ? ` (code ${o.code})` : ""}`,
-    `Total: ${inr(o.subtotal)} (final amount to be confirmed by Neeraj Essential Oils)`,
+    `Total: ${inr(o.subtotal)} (final amount to be confirmed by Neeraj Essential Oil)`,
     c.giftMessage ? `\nGift message: ${c.giftMessage}` : "",
     c.notes ? `Order notes: ${c.notes}` : "",
     ``,

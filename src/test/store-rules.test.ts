@@ -60,7 +60,7 @@ describe("store rules", () => {
     expect(isValidPin("04310")).toBe(false);
   });
   it("UPI link uses owner UPI id and order", () => {
-    expect(upiUri("a@okicici", "Neeraj Essential Oils", "350", "NE-1")).toBe(
+    expect(upiUri("a@okicici", "Neeraj Essential Oil", "350", "NE-1")).toBe(
       "upi://pay?pa=a%40okicici&pn=Neeraj%20Essential%20Oils&am=350&tn=NE-1&cu=INR",
     );
   });

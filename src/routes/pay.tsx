@@ -12,7 +12,7 @@ export const Route = createFileRoute("/pay")({
     order: typeof s.order === "string" ? s.order : undefined,
     amount: typeof s.amount === "string" || typeof s.amount === "number" ? String(s.amount) : undefined,
   }),
-  head: () => ({ meta: [{ title: "Pay by UPI — Neeraj Essential Oils" }, { name: "description", content: "Pay for your confirmed Neeraj Essential Oils order by UPI, or pay after delivery." }, { property: "og:title", content: "Pay by UPI — Neeraj Essential Oils" }, { property: "og:description", content: "UPI payment and pay-after-delivery information." }], links: [{ rel: "canonical", href: "/pay" }] }),
+  head: () => ({ meta: [{ title: "Pay by UPI — Neeraj Essential Oil" }, { name: "description", content: "Pay for your confirmed Neeraj Essential Oil order by UPI, or pay after delivery." }, { property: "og:title", content: "Pay by UPI — Neeraj Essential Oil" }, { property: "og:description", content: "UPI payment and pay-after-delivery information." }], links: [{ rel: "canonical", href: "/pay" }] }),
   component: Pay,
 });
 
@@ -32,7 +32,7 @@ function Pay() {
         <div className="space-y-4 rounded-2xl border bg-card p-5">
           <label className="block text-sm"><span className="font-medium text-forest">Order ID</span><input value={order} onChange={(e) => setOrder(e.target.value.slice(0, 30))} placeholder="NE-20261112-4821" className="field mt-1" /></label>
           <label className="block text-sm"><span className="font-medium text-forest">Confirmed amount (₹)</span><input value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" placeholder="Amount confirmed by us" className="field mt-1" /></label>
-          <div className="mx-auto w-fit rounded-2xl border bg-card p-3">{qr && <img src={qr} alt="UPI payment QR code for Neeraj Essential Oils" width={240} height={240} className="h-60 w-60" />}</div>
+          <div className="mx-auto w-fit rounded-2xl border bg-card p-3">{qr && <img src={qr} alt="UPI payment QR code for Neeraj Essential Oil" width={240} height={240} className="h-60 w-60" />}</div>
           <p className="text-center text-sm">UPI ID: <b className="break-all">{BUSINESS.upiId}</b></p>
           <div className="grid gap-2 sm:grid-cols-2">
             <button className="btn btn-outline" onClick={async () => { await navigator.clipboard.writeText(BUSINESS.upiId).catch(() => {}); toast.success("UPI ID copied"); }}><Copy className="h-4 w-4" />Copy UPI ID</button>
@@ -49,7 +49,7 @@ function Pay() {
               <li>Scan the QR with any UPI app, or tap "Pay with UPI App" on your phone.</li>
               <li>Send us the payment screenshot on WhatsApp.</li>
             </ol>
-            <p className="mt-3 text-muted-foreground">Payments are verified manually by Neeraj Essential Oils. This page does not confirm that a payment has been received.</p>
+            <p className="mt-3 text-muted-foreground">Payments are verified manually by Neeraj Essential Oil. This page does not confirm that a payment has been received.</p>
           </div>
           <div className="rounded-2xl border bg-card p-5">
             <h2 className="text-lg">Pay After Delivery</h2>

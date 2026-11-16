@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/Layout";
 import { metaFor } from "@/components/InfoPage";
 
 export const Route = createFileRoute("/contact")({
-  head: () => metaFor("/contact", "Contact Neeraj Essential Oils — Coonoor, The Nilgiris", "Call, WhatsApp or email Neeraj Essential Oils at 51 Mount Pleasant Road, Coonoor 643 102."),
+  head: () => metaFor("/contact", "Contact Neeraj Essential Oil — Coonoor, The Nilgiris", "Call, WhatsApp or email Neeraj Essential Oil at 51 Mount Pleasant Road, Coonoor 643 102."),
   component: () => (
     <>
       <PageHeader title="Contact Us" sub="We're happy to help with orders and questions." />
@@ -17,12 +17,12 @@ export const Route = createFileRoute("/contact")({
           <a href="tel:04232206868" className="flex gap-2"><Phone className="h-4 w-4 text-gold" />Office: {BUSINESS.office}</a>
           <a href={`mailto:${BUSINESS.email}`} className="flex gap-2 break-all"><Mail className="h-4 w-4 shrink-0 text-gold" />{BUSINESS.email}</a>
           <div className="flex flex-wrap gap-2 pt-2">
-            <a className="btn btn-wa" href={waLink("Hello Neeraj Essential Oils")} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />WhatsApp {BUSINESS.whatsappDisplay}</a>
+            <a className="btn btn-wa" href={waLink("Hello Neeraj Essential Oil")} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />WhatsApp {BUSINESS.whatsappDisplay}</a>
             <a className="btn btn-outline" href={BUSINESS.facebook} target="_blank" rel="noreferrer"><Facebook className="h-4 w-4" />Facebook</a>
             <a className="btn btn-outline" href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer"><Star className="h-4 w-4" />Google Reviews</a>
           </div>
         </div>
-        <iframe title="Map of Neeraj Essential Oils, Coonoor" loading="lazy" className="h-72 w-full rounded-2xl border lg:h-full" src="https://www.google.com/maps?q=51+Mount+Pleasant+Road,+Coonoor,+Tamil+Nadu+643102&output=embed" />
+        <iframe title="Map of Neeraj Essential Oil, Coonoor" loading="lazy" className="h-72 w-full rounded-2xl border lg:h-full" src="https://www.google.com/maps?q=51+Mount+Pleasant+Road,+Coonoor,+Tamil+Nadu+643102&output=embed" />
       </div>
     </>
   ),

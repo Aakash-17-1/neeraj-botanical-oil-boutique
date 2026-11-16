@@ -84,9 +84,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Neeraj Essential Oils — Pure Oils from the Nilgiris" },
+      { title: "Neeraj Essential Oil — Pure Oils from the Nilgiris" },
       { name: "description", content: "Steam-distilled essential oils from Coonoor, The Nilgiris. Trusted for decades." },
-      { property: "og:site_name", content: "Neeraj Essential Oils" },
+      { property: "og:site_name", content: "Neeraj Essential Oil" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#1F3D2B" },
@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "Neeraj Essential Oils",
+          name: "Neeraj Essential Oil",
           legalName: "M/s. Neeraj Essential Oil",
           telephone: "+91 98422 94831",
           email: "neerajessentialoil@rediffmail.com",

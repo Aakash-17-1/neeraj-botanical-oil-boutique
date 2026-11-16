@@ -31,7 +31,7 @@ import img_diffuser from "@/assets/products/diffuser.webp";
 import img_eucalyptus_roll_on from "@/assets/products/eucalyptus-roll-on.webp";
 
 export const BUSINESS = {
-  name: "Neeraj Essential Oils",
+  name: "Neeraj Essential Oil",
   legalName: "M/s. Neeraj Essential Oil",
   tagline: "Pure Oils from the Nilgiris.",
   supporting: "Steam-distilled in Coonoor. Trusted for decades.",
@@ -47,7 +47,7 @@ export const BUSINESS = {
   googleReviewUrl: "https://share.google/edmICxOfJvDRivvFF",
   // UPI details supplied by the owner (Google Pay QR, ICICI).
   upiId: "neerajessentialoil4433@okicici",
-  upiPayee: "Neeraj Essential Oils",
+  upiPayee: "Neeraj Essential Oil",
   // Set to a verified founding year to show the years-in-business counter; null hides it.
   foundedYear: null as number | null,
   quote1:

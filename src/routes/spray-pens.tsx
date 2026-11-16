@@ -5,7 +5,7 @@ import { ProductCard, SectionTitle } from "@/components/ProductCard";
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/spray-pens")({
-  head: () => ({ meta: [{ title: "Spray Pens & Accessories — Neeraj Essential Oils" }, { name: "description", content: "Pocket-size relief. Spray and go. 11 essential-oil spray pens, oil droppers, a Eucalyptus roll-on and a ₹150 diffuser." }, { property: "og:title", content: "Spray Pens & Accessories — Neeraj Essential Oils" }, { property: "og:description", content: "Pocket-size relief. Spray and go." }], links: [{ rel: "canonical", href: "/spray-pens" }] }),
+  head: () => ({ meta: [{ title: "Spray Pens & Accessories — Neeraj Essential Oil" }, { name: "description", content: "Pocket-size relief. Spray and go. 11 essential-oil spray pens, oil droppers, a Eucalyptus roll-on and a ₹150 diffuser." }, { property: "og:title", content: "Spray Pens & Accessories — Neeraj Essential Oil" }, { property: "og:description", content: "Pocket-size relief. Spray and go." }], links: [{ rel: "canonical", href: "/spray-pens" }] }),
   component: Pens,
 });
 
