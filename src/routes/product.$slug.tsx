@@ -118,7 +118,10 @@ function ProductPage() {
         <div className="max-w-3xl py-5 text-sm leading-relaxed text-foreground/85">
           {tab === "Description" && <p>{p.description}</p>}
           {tab === "Uses" && <><p className="mb-2 font-semibold text-forest">Traditionally used for</p><ul className="list-disc space-y-1 pl-5">{p.uses.map((u) => <li key={u}>{u}</li>)}</ul></>}
-          {tab === "How to Use" && <p>{p.howTo}</p>}
+          {tab === "How to Use" && <>
+            <p>{p.howTo}</p>
+            {p.howToImage && <img src={p.howToImage} alt={`How to use ${p.name}`} loading="lazy" className="mt-4 h-auto max-h-[420px] max-w-full rounded-xl object-contain" />}
+          </>}
           {tab === "Safety" && <ul className="list-disc space-y-1 pl-5">{SAFETY.map((u) => <li key={u}>{u}</li>)}<li>Not a substitute for medical advice.</li></ul>}
         </div>
       </div>

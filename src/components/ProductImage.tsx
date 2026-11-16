@@ -2,6 +2,13 @@ import type { Product } from "@/data/catalog";
 
 /** Bottle-first image: owner photo centred over the ingredient backdrop; placeholder until supplied. */
 export function ProductImage({ p, className = "", eager = false }: { p: Product; className?: string; eager?: boolean }) {
+  if (p.imagePresentation === "full-artwork" && p.image) {
+    return (
+      <div className={`relative aspect-square overflow-hidden bg-secondary ${className}`}>
+        <img src={p.image} alt={`${p.name} original product artwork`} loading={eager ? "eager" : "lazy"} width={816} height={816} className="absolute inset-0 h-full w-full object-contain" />
+      </div>
+    );
+  }
   return (
     <div className={`relative aspect-square overflow-hidden bg-secondary ${className}`}>
       <img src={p.backdrop} alt={`${p.name} ingredients with golden oil droplets`} loading={eager ? "eager" : "lazy"} width={816} height={816} className="absolute inset-0 h-full w-full object-cover" />
