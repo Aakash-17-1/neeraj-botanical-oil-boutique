@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: ["Diluted rubs", "Room freshening", "Steam inhalation"], howTo: "Dilute well before applying to skin; a few drops can be added to hot water for steam.",
-    needs: ["cold", "joint"], sizes: sz(ES, [160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil.", uses: ["Skin-care blends", "Purifying aromatherapy"], howTo: "Dilute 1–2 drops in a carrier oil or add to a diffuser.",
     needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, comboEligible: true },

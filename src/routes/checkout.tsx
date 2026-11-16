@@ -72,9 +72,10 @@ function Checkout() {
               <div className="flex items-center justify-between"><h2 className="text-lg">Items</h2><Link to="/cart" className="flex items-center gap-1 text-sm text-forest underline"><Pencil className="h-3.5 w-3.5" />Edit cart</Link></div>
               <ul className="mt-2 divide-y text-sm">{items.map((i) => <li key={i.key} className="flex justify-between gap-3 py-2"><span className="min-w-0">{i.name} ({i.variant}) × {i.qty}</span><span className="shrink-0">{i.unitPrice != null ? inr(i.unitPrice * i.qty) : "TBC"}</span></li>)}</ul>
               <div className="mt-2 space-y-1 border-t pt-2 text-sm">
-                <div className="flex justify-between"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
-                <div className="flex justify-between"><span>Discount</span><span>{discountNote}</span></div>
-                <div className="flex justify-between text-base font-semibold text-forest"><span>Total</span><span>{inr(subtotal)}{hasUnpriced && " + TBC"}</span></div>
+                <div className="flex justify-between"><span>Product subtotal</span><span>{inr(subtotal)}</span></div>
+                <div className="flex justify-between"><span>Discount (10%)</span><span>-{inr(orderTotals(subtotal).discount)}</span></div>
+                <div className="flex justify-between"><span>Shipping</span><span>{inr(orderTotals(subtotal).shipping)}</span></div>
+                <div className="flex justify-between text-base font-semibold text-forest"><span>Final payable</span><span>{inr(orderTotals(subtotal).payable)}{hasUnpriced && " + TBC"}</span></div>
               </div>
             </div>
           </div>
@@ -131,8 +132,11 @@ function Checkout() {
         <aside className="h-fit space-y-3 rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
           <h2 className="text-lg">Summary</h2>
           <ul className="divide-y text-sm">{items.map((i) => <li key={i.key} className="flex justify-between gap-2 py-1.5"><span className="min-w-0 truncate">{i.name} {i.variant} × {i.qty}</span><span className="shrink-0">{i.unitPrice != null ? inr(i.unitPrice * i.qty) : "TBC"}</span></li>)}</ul>
-          <div className="flex justify-between border-t pt-2 font-semibold"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
-          <p className="text-xs text-muted-foreground">No returns or exchanges on essential and aromatherapy oils. Delivery by India Post in about 7–10 days.</p>
+          <div className="space-y-1 border-t pt-2 text-sm"><div className="flex justify-between"><span>Product subtotal</span><span>{inr(subtotal)}</span></div>
+                <div className="flex justify-between"><span>Discount (10%)</span><span>-{inr(orderTotals(subtotal).discount)}</span></div>
+                <div className="flex justify-between"><span>Shipping</span><span>{inr(orderTotals(subtotal).shipping)}</span></div>
+                <div className="flex justify-between text-base font-semibold text-forest"><span>Final payable</span><span>{inr(orderTotals(subtotal).payable)}{hasUnpriced && " + TBC"}</span></div></div>
+          <p className="text-xs text-muted-foreground">No returns or exchanges on essential and aromatherapy oils. Dispatched in 2–3 days via India Post or professional courier.</p>
           <button className="btn btn-primary w-full">Review Order</button>
           <p className="text-center text-xs text-muted-foreground">Questions? WhatsApp {BUSINESS.whatsappDisplay}</p>
         </aside>
