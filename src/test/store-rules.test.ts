@@ -21,6 +21,13 @@ describe("store rules", () => {
   it("diffuser is ₹150", () => {
     expect(minPrice(getProduct("essential-oil-diffuser")!)).toBe(150);
   });
+  it("Natural Rose Water is listed as 120 ml for ₹200", () => {
+    expect(getProduct("rose-water")).toMatchObject({
+      name: "Natural Rose Water",
+      sizes: [{ label: "120 ml", ml: 120, price: 200 }],
+      imagePresentation: "full-artwork",
+    });
+  });
   it("spray pen prices", () => {
     const pr = (s: string) => getProduct(`${s}-spray-pen`)!.sizes[0];
     expect(pr("camphor")).toMatchObject({ ml: 10, price: 80 });

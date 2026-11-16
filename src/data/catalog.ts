@@ -29,6 +29,8 @@ import img_eucalyptus_dropper from "@/assets/products/eucalyptus-dropper.webp";
 import img_gaultheria_dropper from "@/assets/products/gaultheria-dropper.webp";
 import img_diffuser from "@/assets/products/diffuser.webp";
 import img_eucalyptus_roll_on from "@/assets/products/eucalyptus-roll-on.webp";
+import roseWaterArtwork from "@/assets/natural-rose-water-artwork.jpg.asset.json";
+import roseWaterHowTo from "@/assets/rose-water-how-to.jpg.asset.json";
 
 export const BUSINESS = {
   name: "Neeraj Essential Oil",
@@ -88,6 +90,8 @@ export type Product = {
   backdrop: string;
   /** Owner-supplied bottle photograph. Leave undefined to show the placeholder. */
   image?: string;
+  imagePresentation?: "full-artwork";
+  howToImage?: string;
   oilSlug?: string;
   comboEligible?: boolean;
 };
@@ -161,6 +165,12 @@ export const PRODUCTS: Product[] = [
   { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.", uses: ["Restful aromatherapy before sleep", "Perfumery", "Skin-care blends"], howTo: "Diffuse in the evening, or add a drop to your pillow.",
     needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, comboEligible: true },
+  { slug: "rose-water", name: "Natural Rose Water", subtitle: "120 ml", category: "wellness", mood: "Fresh and Hydrating",
+    description: "A refreshing rose water for a soothing feel on skin, a gentle fragrance, and everyday skin and hair care.",
+    uses: ["Refreshing the face and neck", "Everyday skin cleansing and hydration", "Natural skin and hair conditioning"],
+    howTo: "Spray onto a clean face and neck. Allow it to absorb or gently pat dry. Use morning and night.",
+    needs: ["skin"], sizes: [{ label: "120 ml", ml: 120, price: 200 }], backdrop: roseWaterArtwork.url,
+    image: roseWaterArtwork.url, imagePresentation: "full-artwork", howToImage: roseWaterHowTo.url },
 ];
 
 // Spray pens — all 10 ml. Edit prices here.

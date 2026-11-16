@@ -36,7 +36,7 @@ const CATS = [
 const matchCat = (p: Product, c?: string) => {
   if (!c) return true;
   if (c === "carrier") return !!p.carrier;
-  if (c === "wellness") return ["gaultheria", "heena", "clove", "camphor", "eucalyptus"].includes(p.slug);
+  if (c === "wellness") return p.category === "wellness" || ["gaultheria", "heena", "clove", "camphor", "eucalyptus"].includes(p.slug);
   if (c === "pens") return p.category === "pens" || p.category === "accessories";
   return p.category === c;
 };
