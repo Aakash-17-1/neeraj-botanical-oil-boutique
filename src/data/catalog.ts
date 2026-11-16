@@ -92,7 +92,7 @@ export type Product = {
   comboEligible?: boolean;
 };
 
-const ES = [30, 60, 100, 200, 500];
+const ES = [60, 100, 200, 500];
 const AR = [10, 30, 60, 100, 200];
 const sz = (mls: number[], prices: number[]): Size[] => mls.map((ml, i) => ({ label: `${ml} ml`, ml, price: prices[i] }));
 
@@ -125,7 +125,7 @@ export const PRODUCTS: Product[] = [
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: ["Moisturising skin", "Carrier for essential oils", "Hair conditioning"], howTo: "Apply a small amount to clean skin, or use as a base to dilute essential oils.",
-    needs: ["skin", "hair"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: almond, comboEligible: true },
+    needs: ["skin", "hair"], sizes: sz(ES, [160, 210, 400, 700]), backdrop: almond, comboEligible: true },
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: ["Keeping insects away", "Room freshening"], howTo: "Diffuse, or add a few drops to water and wipe surfaces; dilute well before skin use.",
@@ -141,11 +141,11 @@ export const PRODUCTS: Product[] = [
   { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: ["Body massage", "Moisturising", "Carrier for essential oils"], howTo: "Warm slightly and massage into skin.",
-    needs: ["skin", "joint"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: olive, comboEligible: true },
+    needs: ["skin", "joint"], sizes: sz(ES, [160, 210, 400, 700]), backdrop: olive, comboEligible: true },
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: ["Diluted rubs", "Room freshening", "Steam inhalation"], howTo: "Dilute well before applying to skin; a few drops can be added to hot water for steam.",
-    needs: ["cold", "joint"], sizes: sz(ES, [100, 160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz(ES, [160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil.", uses: ["Skin-care blends", "Purifying aromatherapy"], howTo: "Dilute 1–2 drops in a carrier oil or add to a diffuser.",
     needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, comboEligible: true },
