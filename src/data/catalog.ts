@@ -60,7 +60,7 @@ export const BUSINESS = {
 
 export const waLink = (text: string) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export type Category = "essential" | "aroma" | "pens" | "accessories";
+export type Category = "essential" | "aroma" | "wellness" | "pens" | "accessories";
 export type Need = "cold" | "joint" | "hair" | "skin" | "insect" | "dental" | "relax" | "home";
 
 export const NEEDS: { id: Need; label: string }[] = [

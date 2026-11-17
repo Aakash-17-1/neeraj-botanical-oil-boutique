@@ -24,6 +24,7 @@ describe("store rules", () => {
   it("Natural Rose Water is listed as 120 ml for ₹200", () => {
     expect(getProduct("rose-water")).toMatchObject({
       name: "Natural Rose Water",
+      category: "wellness",
       sizes: [{ label: "120 ml", ml: 120, price: 200 }],
       imagePresentation: "full-artwork",
     });
