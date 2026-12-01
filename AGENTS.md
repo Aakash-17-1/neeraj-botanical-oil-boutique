@@ -31,5 +31,6 @@ use the editor.
 
 - All catalogue, prices, combos, discounts and contact details live in src/data/catalog.ts so the owner's data is edited in one place.
 - Product-specific artwork presentation and instruction images are defined on catalogue records and rendered by shared product views, keeping product imagery consistent across shopping and detail pages.
+- Variant bottle photos are CDN pointer assets keyed by size on catalogue records; shared product views select the active cutout while preserving each ingredient backdrop.
 - Cart is client-only (localStorage) and orders are sent via a prefilled WhatsApp message; no backend is required.
 - tsconfig has noUncheckedIndexedAccess and exactOptionalPropertyTypes off to keep catalogue code simple.

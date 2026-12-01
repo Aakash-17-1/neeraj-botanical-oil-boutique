@@ -12,7 +12,7 @@ export const Route = createFileRoute("/pay")({
     order: typeof s.order === "string" ? s.order : undefined,
     amount: typeof s.amount === "string" || typeof s.amount === "number" ? String(s.amount) : undefined,
   }),
-  head: () => ({ meta: [{ title: "Pay by UPI — Neeraj Essential Oil" }, { name: "description", content: "Pay for your confirmed Neeraj Essential Oil order by UPI, or pay after delivery." }, { property: "og:title", content: "Pay by UPI — Neeraj Essential Oil" }, { property: "og:description", content: "UPI payment and pay-after-delivery information." }], links: [{ rel: "canonical", href: "/pay" }] }),
+  head: () => ({ meta: [{ title: "Pay by UPI — Neeraj Essential Oil" }, { name: "description", content: "Pay for your confirmed Neeraj Essential Oil order by UPI, or pay after delivery." }, { property: "og:title", content: "Pay by UPI — Neeraj Essential Oil" }, { property: "og:description", content: "UPI payment and pay-after-delivery information." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/pay" }] }),
   component: Pay,
 });
 

@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/Layout";
 import { SectionTitle } from "@/components/ProductCard";
 
 export const Route = createFileRoute("/combos")({
-  head: () => ({ meta: [{ title: "Gift Boxes & Combos — Neeraj Essential Oil" }, { name: "description", content: "Curated essential-oil gift boxes and a Build Your Own Box of any three oils, with gift messages." }, { property: "og:title", content: "Gift Boxes & Combos — Neeraj Essential Oil" }, { property: "og:description", content: "Curated oil sets and build-your-own gift boxes." }], links: [{ rel: "canonical", href: "/combos" }] }),
+  head: () => ({ meta: [{ title: "Gift Boxes & Combos — Neeraj Essential Oil" }, { name: "description", content: "Curated essential-oil gift boxes and a Build Your Own Box of any three oils, with gift messages." }, { property: "og:title", content: "Gift Boxes & Combos — Neeraj Essential Oil" }, { property: "og:description", content: "Curated oil sets and build-your-own gift boxes." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/combos" }] }),
   component: Combos,
 });
 

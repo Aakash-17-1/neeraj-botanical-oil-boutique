@@ -8,7 +8,7 @@ import { buildOrderMessage, orderTotals, isValidMobile, isValidPin, makeOrderId,
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — Neeraj Essential Oil" }, { name: "description", content: "Enter your delivery address and send your order on WhatsApp." }, { property: "og:title", content: "Checkout — Neeraj Essential Oil" }, { property: "og:description", content: "Complete your order." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Checkout — Neeraj Essential Oil" }, { name: "description", content: "Enter your delivery address and send your order on WhatsApp." }, { property: "og:title", content: "Checkout — Neeraj Essential Oil" }, { property: "og:description", content: "Complete your order." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "robots", content: "noindex" }] }),
   component: Checkout,
 });
 

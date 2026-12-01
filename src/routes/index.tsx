@@ -19,6 +19,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Neeraj Essential Oil — Pure Oils from the Nilgiris" },
       { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -120,6 +121,29 @@ function Home() {
         <SectionTitle title="Bestsellers" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {pick(["eucalyptus", "lavender", "tea-tree", "rosemary"]).map((p) => <ProductCard key={p.slug} p={p} />)}
+        </div>
+      </section>
+
+      <section className="border-y bg-card py-10 sm:py-14">
+        <div className="container-x grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-10">
+          <div className="max-w-md">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">From Coonoor, The Nilgiris</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl">Neeraj Essential Oil on YouTube</h2>
+            <p className="mt-3 text-sm text-muted-foreground">Watch our latest video from the Neeraj Essential Oil channel.</p>
+          </div>
+          <div className="overflow-hidden rounded-lg bg-forest-deep shadow-soft">
+            <div className="aspect-video">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/89CKRqj3ykk?rel=0"
+                title="Neeraj Essential Oil YouTube video"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </div>
       </section>
 

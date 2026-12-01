@@ -21,7 +21,7 @@ export const Route = createFileRoute("/product/$slug")({
     return {
       meta: [
         { title }, { name: "description", content: p.description },
-        { property: "og:title", content: title }, { property: "og:description", content: p.description }, { property: "og:type", content: "product" },
+        { property: "og:title", content: title }, { property: "og:description", content: p.description }, { property: "og:type", content: "product" }, { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/product/${params.slug}` }],
       scripts: prices.length ? [{ type: "application/ld+json", children: JSON.stringify({

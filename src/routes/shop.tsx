@@ -18,6 +18,8 @@ export const Route = createFileRoute("/shop")({
       { name: "description", content: "Browse all Neeraj essential oils, aroma oils, spray pens and accessories with sizes from 10 ml to 500 ml and prices in INR." },
       { property: "og:title", content: "Shop — Neeraj Essential Oil" },
       { property: "og:description", content: "Essential, aroma and carrier oils from Coonoor." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/shop" }],
   }),
