@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingBag, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { inr, minPrice, waLink, type Product } from "@/data/catalog";
+import { bottleImageForSize, inr, minPrice, waLink, type Product } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "./ProductImage";
 
@@ -14,7 +14,7 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <div className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-soft transition hover:-translate-y-0.5">
       <Link to="/product/$slug" params={{ slug: p.slug }} className="block">
-        <ProductImage p={p} className="transition duration-500 group-hover:scale-[1.02]" />
+        <ProductImage p={p} sizeMl={size.ml} className="transition duration-500 group-hover:scale-[1.02]" />
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <Link to="/product/$slug" params={{ slug: p.slug }} className="min-w-0">
@@ -46,7 +46,7 @@ export function ProductCard({ p }: { p: Product }) {
           <button
             className="btn btn-primary w-full !py-2 !text-sm"
             onClick={() => {
-              add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.image ?? p.backdrop, kind: "product" });
+              add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: bottleImageForSize(p, size.ml) ?? p.backdrop, kind: "product" });
               toast.success(`${p.name} ${size.label} added to cart`);
             }}
           >

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Minus, Plus, ShoppingBag, MessageCircle } from "lucide-react";
-import { PRODUCTS, SAFETY, bestValueIndex, getProduct, inr, perMl, savingVsSmallest, waLink, NEEDS } from "@/data/catalog";
+import { PRODUCTS, SAFETY, bestValueIndex, bottleImageForSize, getProduct, inr, perMl, savingVsSmallest, waLink, NEEDS } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductCard, SectionTitle } from "@/components/ProductCard";
@@ -53,7 +53,7 @@ function ProductPage() {
     <div className="container-x py-6 sm:py-10">
       <nav className="mb-4 text-xs text-muted-foreground"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / {p.name}</nav>
       <div className="grid gap-6 md:grid-cols-2 lg:gap-12">
-        <ProductImage p={p} eager className="rounded-2xl shadow-soft" />
+        <ProductImage p={p} sizeMl={size.ml} eager className="rounded-2xl shadow-soft" />
         <div className="min-w-0">
           {p.mood && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{p.mood}</p>}
           <h1 className="mt-1 text-3xl sm:text-4xl">{p.name}</h1>
@@ -93,7 +93,7 @@ function ProductPage() {
               <button aria-label="Increase quantity" className="grid h-12 w-12 place-items-center" onClick={() => setQty((q) => Math.min(99, q + 1))}><Plus className="h-4 w-4" /></button>
             </div>
             {size.price != null && (
-              <button className="btn btn-primary flex-1" onClick={() => { add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: p.image ?? p.backdrop, kind: "product" }, qty); toast.success(`${p.name} ${size.label} × ${qty} added`); }}>
+              <button className="btn btn-primary flex-1" onClick={() => { add({ key: `${p.slug}|${size.label}`, slug: p.slug, name: p.name, variant: size.label, unitPrice: size.price, image: bottleImageForSize(p, size.ml) ?? p.backdrop, kind: "product" }, qty); toast.success(`${p.name} ${size.label} × ${qty} added`); }}>
                 <ShoppingBag className="h-4 w-4" />Add to Cart
               </button>
             )}

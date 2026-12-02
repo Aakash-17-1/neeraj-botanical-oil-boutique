@@ -29,6 +29,21 @@ describe("store rules", () => {
       imagePresentation: "full-artwork",
     });
   });
+  it("maps supplied 50 ml cutouts to the existing 60 ml variants", () => {
+    const matches = [
+      ["camphor", "camphor_60ml.png"],
+      ["citriodora", "citriodora_60ml.png"],
+      ["java-citronella", "citronella_60ml.png"],
+      ["clove", "clove_60ml.png"],
+      ["eucalyptus", "eucalyptus_60ml.png"],
+      ["gaultheria", "gaultheria_60ml.png"],
+      ["heena", "heena_60ml.png"],
+      ["lemon-grass", "lemon-grass_60ml.png"],
+    ] as const;
+    for (const [slug, filename] of matches) {
+      expect(getProduct(slug)?.variantImages?.[60]?.endsWith(filename)).toBe(true);
+    }
+  });
   it("spray pen prices", () => {
     const pr = (s: string) => getProduct(`${s}-spray-pen`)!.sizes[0];
     expect(pr("camphor")).toMatchObject({ ml: 10, price: 80 });

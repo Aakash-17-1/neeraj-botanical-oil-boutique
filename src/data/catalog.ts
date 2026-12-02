@@ -31,6 +31,67 @@ import img_diffuser from "@/assets/products/diffuser.webp";
 import img_eucalyptus_roll_on from "@/assets/products/eucalyptus-roll-on.webp";
 import roseWaterArtwork from "@/assets/natural-rose-water-artwork.jpg.asset.json";
 import roseWaterHowTo from "@/assets/rose-water-how-to.jpg.asset.json";
+import camphor30 from "@/assets/bottles/camphor_30ml.png.asset.json";
+import camphor60 from "@/assets/bottles/camphor_60ml.png.asset.json";
+import camphor100 from "@/assets/bottles/camphor_100ml.png.asset.json";
+import camphor200 from "@/assets/bottles/camphor_200ml.png.asset.json";
+import camphor500 from "@/assets/bottles/camphor_500ml.png.asset.json";
+import citriodora30 from "@/assets/bottles/citriodora_30ml.png.asset.json";
+import citriodora60 from "@/assets/bottles/citriodora_60ml.png.asset.json";
+import citriodora100 from "@/assets/bottles/citriodora_100ml.png.asset.json";
+import citriodora200 from "@/assets/bottles/citriodora_200ml.png.asset.json";
+import citriodora500 from "@/assets/bottles/citriodora_500ml.png.asset.json";
+import citronella30 from "@/assets/bottles/citronella_30ml.png.asset.json";
+import citronella60 from "@/assets/bottles/citronella_60ml.png.asset.json";
+import citronella100 from "@/assets/bottles/citronella_100ml.png.asset.json";
+import citronella200 from "@/assets/bottles/citronella_200ml.png.asset.json";
+import citronella500 from "@/assets/bottles/citronella_500ml.png.asset.json";
+import clove30 from "@/assets/bottles/clove_30ml.png.asset.json";
+import clove60 from "@/assets/bottles/clove_60ml.png.asset.json";
+import clove100 from "@/assets/bottles/clove_100ml.png.asset.json";
+import clove200 from "@/assets/bottles/clove_200ml.png.asset.json";
+import clove500 from "@/assets/bottles/clove_500ml.png.asset.json";
+import eucalyptus30 from "@/assets/bottles/eucalyptus_30ml.png.asset.json";
+import eucalyptus60 from "@/assets/bottles/eucalyptus_60ml.png.asset.json";
+import eucalyptus100 from "@/assets/bottles/eucalyptus_100ml.png.asset.json";
+import eucalyptus200 from "@/assets/bottles/eucalyptus_200ml.png.asset.json";
+import eucalyptus500 from "@/assets/bottles/eucalyptus_500ml.png.asset.json";
+import gaultheria30 from "@/assets/bottles/gaultheria_30ml.png.asset.json";
+import gaultheria60 from "@/assets/bottles/gaultheria_60ml.png.asset.json";
+import gaultheria100 from "@/assets/bottles/gaultheria_100ml.png.asset.json";
+import gaultheria200 from "@/assets/bottles/gaultheria_200ml.png.asset.json";
+import gaultheria500 from "@/assets/bottles/gaultheria_500ml.png.asset.json";
+import heena30 from "@/assets/bottles/heena_30ml.png.asset.json";
+import heena60 from "@/assets/bottles/heena_60ml.png.asset.json";
+import heena100 from "@/assets/bottles/heena_100ml.png.asset.json";
+import heena200 from "@/assets/bottles/heena_200ml.png.asset.json";
+import heena500 from "@/assets/bottles/heena_500ml.png.asset.json";
+import lemonGrass30 from "@/assets/bottles/lemon-grass_30ml.png.asset.json";
+import lemonGrass60 from "@/assets/bottles/lemon-grass_60ml.png.asset.json";
+import lemonGrass100 from "@/assets/bottles/lemon-grass_100ml.png.asset.json";
+import lemonGrass500 from "@/assets/bottles/lemon-grass_500ml.png.asset.json";
+import lavender10 from "@/assets/bottles/lavender_10ml.png.asset.json";
+import lavender30 from "@/assets/bottles/lavender_30ml.png.asset.json";
+import lavender60 from "@/assets/bottles/lavender_60ml.png.asset.json";
+import lavender100 from "@/assets/bottles/lavender_100ml.png.asset.json";
+import lavender200 from "@/assets/bottles/lavender_200ml.png.asset.json";
+import peppermint10 from "@/assets/bottles/peppermint_10ml.png.asset.json";
+import peppermint30 from "@/assets/bottles/peppermint_30ml.png.asset.json";
+import peppermint60 from "@/assets/bottles/peppermint_60ml.png.asset.json";
+import peppermint100 from "@/assets/bottles/peppermint_100ml.png.asset.json";
+import peppermint200 from "@/assets/bottles/peppermint_200ml.png.asset.json";
+import rosemary10 from "@/assets/bottles/rosemary_10ml.png.asset.json";
+import rosemary30 from "@/assets/bottles/rosemary_30ml.png.asset.json";
+import sandalwood10 from "@/assets/bottles/sandalwood_10ml.png.asset.json";
+import sandalwood30 from "@/assets/bottles/sandalwood_30ml.png.asset.json";
+import sandalwood60 from "@/assets/bottles/sandalwood_60ml.png.asset.json";
+import sandalwood100 from "@/assets/bottles/sandalwood_100ml.png.asset.json";
+import sandalwood200 from "@/assets/bottles/sandalwood_200ml.png.asset.json";
+import teaTree10 from "@/assets/bottles/tea-tree_10ml.png.asset.json";
+import teaTree30 from "@/assets/bottles/tea-tree_30ml.png.asset.json";
+import teaTree60 from "@/assets/bottles/tea-tree_60ml.png.asset.json";
+import teaTree100 from "@/assets/bottles/tea-tree_100ml.png.asset.json";
+import teaTree200 from "@/assets/bottles/tea-tree_200ml.png.asset.json";
 
 export const BUSINESS = {
   name: "Neeraj Essential Oil",
@@ -90,11 +151,29 @@ export type Product = {
   backdrop: string;
   /** Owner-supplied bottle photograph. Leave undefined to show the placeholder. */
   image?: string;
+  /** Owner-supplied transparent bottle cutouts keyed by catalogue size in ml. */
+  variantImages?: Partial<Record<number, string>>;
   imagePresentation?: "full-artwork";
   howToImage?: string;
   oilSlug?: string;
   comboEligible?: boolean;
 };
+
+const bottleImages = {
+  camphor: { 30: camphor30.url, 60: camphor60.url, 100: camphor100.url, 200: camphor200.url, 500: camphor500.url },
+  citriodora: { 30: citriodora30.url, 60: citriodora60.url, 100: citriodora100.url, 200: citriodora200.url, 500: citriodora500.url },
+  "java-citronella": { 30: citronella30.url, 60: citronella60.url, 100: citronella100.url, 200: citronella200.url, 500: citronella500.url },
+  clove: { 30: clove30.url, 60: clove60.url, 100: clove100.url, 200: clove200.url, 500: clove500.url },
+  eucalyptus: { 30: eucalyptus30.url, 60: eucalyptus60.url, 100: eucalyptus100.url, 200: eucalyptus200.url, 500: eucalyptus500.url },
+  gaultheria: { 30: gaultheria30.url, 60: gaultheria60.url, 100: gaultheria100.url, 200: gaultheria200.url, 500: gaultheria500.url },
+  heena: { 30: heena30.url, 60: heena60.url, 100: heena100.url, 200: heena200.url, 500: heena500.url },
+  "lemon-grass": { 30: lemonGrass30.url, 60: lemonGrass60.url, 100: lemonGrass100.url, 500: lemonGrass500.url },
+  lavender: { 10: lavender10.url, 30: lavender30.url, 60: lavender60.url, 100: lavender100.url, 200: lavender200.url },
+  peppermint: { 10: peppermint10.url, 30: peppermint30.url, 60: peppermint60.url, 100: peppermint100.url, 200: peppermint200.url },
+  rosemary: { 10: rosemary10.url, 30: rosemary30.url },
+  sandalwood: { 10: sandalwood10.url, 30: sandalwood30.url, 60: sandalwood60.url, 100: sandalwood100.url, 200: sandalwood200.url },
+  "tea-tree": { 10: teaTree10.url, 30: teaTree30.url, 60: teaTree60.url, 100: teaTree100.url, 200: teaTree200.url },
+} satisfies Record<string, Partial<Record<number, string>>>;
 
 const ES = [30, 60, 100, 200, 500];
 const AR = [10, 30, 60, 100, 200];
@@ -113,19 +192,19 @@ export const PRODUCTS: Product[] = [
   { slug: "eucalyptus", name: "Eucalyptus", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
     uses: ["Steam inhalation during seasonal colds", "Diluted chest and back rubs", "Room freshening"], howTo: "Add 2–3 drops to hot water for steam inhalation, or dilute a few drops in a carrier oil for massage.",
-    needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, variantImages: bottleImages.eucalyptus, comboEligible: true },
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
     uses: ["Massage for tired muscles", "Comforting rubs after exertion"], howTo: "Dilute a few drops in a carrier oil and massage gently on the affected area.",
-    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, comboEligible: true },
+    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, variantImages: bottleImages.gaultheria, comboEligible: true },
   { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: ["Diffusing to freshen rooms", "Uplifting aromatherapy"], howTo: "Add 4–6 drops to a diffuser with water.",
-    needs: ["home", "relax"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, comboEligible: true },
+    needs: ["home", "relax"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, variantImages: bottleImages["lemon-grass"], comboEligible: true },
   { slug: "citriodora", name: "Citriodora", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: ["Adding to hair oils", "Scalp massage blends"], howTo: "Mix a few drops into your regular hair oil and massage into the scalp.",
-    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, comboEligible: true },
+    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, variantImages: bottleImages.citriodora, comboEligible: true },
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: ["Moisturising skin", "Carrier for essential oils", "Hair conditioning"], howTo: "Apply a small amount to clean skin, or use as a base to dilute essential oils.",
@@ -133,15 +212,15 @@ export const PRODUCTS: Product[] = [
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: ["Keeping insects away", "Room freshening"], howTo: "Diffuse, or add a few drops to water and wipe surfaces; dilute well before skin use.",
-    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, comboEligible: true },
+    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, variantImages: bottleImages["java-citronella"], comboEligible: true },
   { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: ["Traditional dental care", "Warming aromatherapy"], howTo: "Use only a tiny, diluted amount; do not swallow. Consult a dentist for tooth pain.",
-    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, comboEligible: true },
+    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, variantImages: bottleImages.clove, comboEligible: true },
   { slug: "heena", name: "Migraine Relief Oil", subtitle: "Heena", category: "essential", mood: "Cool and Calming",
     description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, traditionally applied for a soothing feel during headaches.",
     uses: ["Applying a little to the temples and forehead", "Cooling inhalation"], howTo: "Rub a drop gently on the temples, keeping well away from the eyes.",
-    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, comboEligible: true },
+    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, variantImages: bottleImages.heena, comboEligible: true },
   { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: ["Body massage", "Moisturising", "Carrier for essential oils"], howTo: "Warm slightly and massage into skin.",
@@ -149,19 +228,19 @@ export const PRODUCTS: Product[] = [
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: ["Diluted rubs", "Room freshening", "Steam inhalation"], howTo: "Dilute well before applying to skin; a few drops can be added to hot water for steam.",
-    needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, variantImages: bottleImages.camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil.", uses: ["Skin-care blends", "Purifying aromatherapy"], howTo: "Dilute 1–2 drops in a carrier oil or add to a diffuser.",
-    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, comboEligible: true },
+    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, variantImages: bottleImages["tea-tree"], comboEligible: true },
   { slug: "peppermint", name: "Peppermint", category: "aroma", mood: "Cool and Energising",
     description: "From a hybrid mint, with a cooling, fresh character.", uses: ["Refreshing aromatherapy", "Cooling massage blends"], howTo: "Add a few drops to a diffuser, or dilute well for massage.",
-    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, comboEligible: true },
+    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, variantImages: bottleImages.peppermint, comboEligible: true },
   { slug: "sandalwood", name: "Sandalwood", category: "aroma", mood: "Calm and Grounding",
     description: "Steam-distilled from sandalwood chips and used in perfumery and cosmetics.", uses: ["Perfumery", "Calming aromatherapy", "Cosmetic blends"], howTo: "Diffuse, or dilute in a carrier oil for skin.",
-    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, comboEligible: true },
+    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, variantImages: bottleImages.sandalwood, comboEligible: true },
   { slug: "rosemary", name: "Rosemary", category: "aroma", mood: "Focused and Awakening",
     description: "Derived from the flowering tops, with a stimulating herbal and woody aroma.", uses: ["Hair-care blends", "Focusing aromatherapy"], howTo: "Add a few drops to hair oil, or diffuse while working.",
-    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, comboEligible: true },
+    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, variantImages: bottleImages.rosemary, comboEligible: true },
   { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.", uses: ["Restful aromatherapy before sleep", "Perfumery", "Skin-care blends"], howTo: "Diffuse in the evening, or add a drop to your pillow.",
     needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, comboEligible: true },
@@ -200,6 +279,10 @@ PRODUCTS.push(
 );
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+export const bottleImageForSize = (p: Product, sizeMl?: number) => {
+  const ml = sizeMl ?? p.sizes[0]?.ml;
+  return (ml == null ? undefined : p.variantImages?.[ml]) ?? p.image;
+};
 export const minPrice = (p: Product) => {
   const prices = p.sizes.map((s) => s.price).filter((x): x is number => x != null);
   return prices.length ? Math.min(...prices) : null;

@@ -1,7 +1,7 @@
 # Roadmap
 
-- [x] Add Natural Rose Water (120 ml, ₹200) to the catalogue and customer shopping flow using supplied product artwork.
-- [x] Verify Rose Water search, 120 ml / ₹200 product page, supplied artwork and add-to-cart flow on mobile and desktop.
-- [ ] Build password-protected `/admin/images` studio; requires owner-selected admin password.
-- [ ] Review the newly uploaded Rose Water PDF and use its supplied benefits/how-to graphics where applicable.
-- [ ] Verify studio access and responsive studio views after the studio is built.
+- [x] Add Natural Rose Water (120 ml, ₹200) and verify its shopping flow.
+- [x] Add the homepage YouTube video and desktop-only product hover zoom.
+- [ ] Connect saved transparent bottle photos to their matching catalogue sizes, mapping uploaded 50 ml photos to the existing 60 ml variants.
+- [ ] Add the official emblem to the store branding.
+- [ ] Verify image selection across catalogue cards and product pages, then check the preview build.
