@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { NEEDS, PRODUCTS, minPrice, type Product } from "@/data/catalog";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCard, UsesHintBanner } from "@/components/ProductCard";
 import { PageHeader } from "@/components/Layout";
 
 type S = { q?: string; cat?: string; need?: string };
@@ -84,8 +84,11 @@ function Shop() {
           </div>
           <p className="text-sm text-muted-foreground">{list.length} products</p>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-          {list.map((p) => <ProductCard key={p.slug} p={p} />)}
+        <div className="mt-4">
+          <UsesHintBanner />
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+          {list.map((p) => <ProductCard key={p.slug} p={p} pulseHint />)}
         </div>
         {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products found. Try a different search.</p>}
       </div>

@@ -95,8 +95,9 @@ describe("store rules", () => {
   });
 });
 
-import { orderTotals } from "@/lib/order";
-import { PRODUCTS as P2 } from "@/data/catalog";
+import { buildOrderMessage, orderTotals } from "@/lib/order";
+import { BUSINESS, INSTAGRAM_POSTS, PRODUCTS as P2 } from "@/data/catalog";
+import { FAQS } from "@/data/faqs";
 describe("checkout pricing", () => {
   it("10% off subtotal plus ₹100 shipping", () => {
     expect(orderTotals(1000)).toEqual({ subtotal: 1000, discount: 100, shipping: 100, payable: 1000 });
@@ -104,5 +105,48 @@ describe("checkout pricing", () => {
   it("almond has no 30ml", () => {
     const a = P2.find((p) => p.slug === "almond")!;
     expect(a.sizes.map((s) => s.price)).toEqual([160, 210, 400, 700]);
+  });
+});
+
+describe("store updates", () => {
+  it("places Eucalyptus Double Distilled Oil right after Eucalyptus Oil with placeholder prices", () => {
+    const eucIdx = P2.findIndex((p) => p.slug === "eucalyptus");
+    const ddIdx = P2.findIndex((p) => p.slug === "eucalyptus-double-distilled");
+    expect(ddIdx).toBe(eucIdx + 1);
+    const euc = P2[eucIdx];
+    const dd = P2[ddIdx];
+    expect(dd).toMatchObject({
+      name: "Eucalyptus Double Distilled Oil",
+      category: "essential",
+      badge: "Double Distilled",
+      note: "Distilled twice for a finer, cleaner oil.",
+      uses: euc.uses,
+      howTo: euc.howTo,
+      placeholderIcon: "leaf",
+    });
+    expect(dd.sizes.map((s) => s.ml)).toEqual([30, 60, 100, 200, 500]);
+    expect(dd.sizes.every((s) => s.price === null)).toBe(true);
+  });
+
+  it("updates payment FAQ and removes Pay after delivery from order message", () => {
+    const payFaq = FAQS.find((f) => f.q === "How do I pay?");
+    expect(payFaq?.a).toBe("Order on WhatsApp. We confirm your total and any discount, then you pay by UPI (scan the QR on our website).");
+    expect(FAQS.some((f) => /pay after/i.test(`${f.q} ${f.a}`))).toBe(false);
+    const msg = buildOrderMessage({
+      id: "NE-20261203-1234",
+      c: { name: "Test", mobile: "9842294831", house: "1", street: "Main", area: "Coonoor", city: "Coonoor", state: "Tamil Nadu", pin: "643102" },
+      items: [{ key: "eucalyptus|30 ml", slug: "eucalyptus", name: "Eucalyptus", variant: "30 ml", unitPrice: 130, qty: 1, image: "", kind: "product" }],
+      subtotal: 130,
+      discountNote: "None",
+      hasUnpriced: false,
+    });
+    expect(msg).not.toMatch(/pay after delivery/i);
+  });
+
+  it("configures Instagram link and 6 gallery posts while keeping existing Google review & UPI details", () => {
+    expect(BUSINESS.instagram).toBe("https://www.instagram.com/neerajessentialoil");
+    expect(INSTAGRAM_POSTS).toHaveLength(6);
+    expect(BUSINESS.googleReviewUrl).toBe("https://share.google/edmICxOfJvDRivvFF");
+    expect(BUSINESS.upiId).toBe("neerajessentialoil4433@okicici");
   });
 });

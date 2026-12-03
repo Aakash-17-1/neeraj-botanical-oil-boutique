@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-brand: "Cinzel", Georgia, serif;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -123,13 +124,35 @@
     transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
   }
 
-  .product-image-zoom:hover {
+  .product-image-zoom:hover,
+  .group:hover .product-image-zoom {
     transform: scale(1.05);
+  }
+
+  .group:hover .uses-pill-default {
+    display: none;
+  }
+
+  .group:hover .uses-pill-hover {
+    display: inline;
+  }
+}
+
+@keyframes uses-pill-pulse-once {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (hover: none) {
+  .uses-pill-pulse {
+    animation: uses-pill-pulse-once 900ms ease-in-out 350ms 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-image-zoom {
+  .product-image-zoom,
+  .uses-pill-pulse {
     transition: none;
+    animation: none;
   }
 }

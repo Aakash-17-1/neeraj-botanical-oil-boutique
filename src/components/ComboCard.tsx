@@ -24,7 +24,7 @@ export function ComboCard({ c }: { c: Combo }) {
           {price != null ? (
             <p><span className="text-lg font-semibold text-forest">{inr(price)}</span> <s className="text-sm text-muted-foreground">{inr(orig)}</s> <span className="text-sm font-semibold text-gold">Save {inr(orig - price)}</span></p>
           ) : (
-            <p className="text-sm"><span className="font-semibold text-forest">{inr(orig)}</span> <span className="text-muted-foreground">items total · bundle offer on WhatsApp</span></p>
+            <p className="text-sm text-muted-foreground">Bundle price confirmed on WhatsApp</p>
           )}
         </div>
         <button className="btn btn-primary w-full !text-sm" onClick={() => {

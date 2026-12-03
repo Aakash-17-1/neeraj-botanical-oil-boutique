@@ -55,9 +55,15 @@ function ProductPage() {
       <div className="grid gap-6 md:grid-cols-2 lg:gap-12">
         <ProductImage p={p} sizeMl={size.ml} eager className="rounded-2xl shadow-soft" />
         <div className="min-w-0">
+          {p.badge && (
+            <span className="mb-2 inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-forest-deep">
+              {p.badge}
+            </span>
+          )}
           {p.mood && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{p.mood}</p>}
           <h1 className="mt-1 text-3xl sm:text-4xl">{p.name}</h1>
           {p.subtitle && <p className="text-muted-foreground">{p.subtitle}</p>}
+          {p.note && <p className="mt-2 text-sm font-medium text-forest">{p.note}</p>}
           <p className="mt-4 text-foreground/80">{p.description}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {p.needs.map((n) => { const l = NEEDS.find((x) => x.id === n)?.label; return l ? <span key={n} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-forest">{l}</span> : null; })}
@@ -71,7 +77,7 @@ function ProductPage() {
                   <button key={s.label} onClick={() => setSi(i)} data-active={i === si} className="relative rounded-xl border bg-card p-2 text-center text-sm transition data-[active=true]:border-forest data-[active=true]:ring-2 data-[active=true]:ring-forest/30">
                     {i === best && <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-1.5 text-[9px] font-bold uppercase text-forest-deep">Best value</span>}
                     <span className="block font-semibold">{s.label}</span>
-                    <span className="block text-xs text-muted-foreground">{s.price != null ? inr(s.price) : "—"}</span>
+                    <span className="block text-xs text-muted-foreground">{s.price != null ? inr(s.price) : "Ask"}</span>
                   </button>
                 ))}
               </div>
@@ -79,7 +85,7 @@ function ProductPage() {
           )}
 
           <div className="mt-5 rounded-xl bg-secondary/70 p-4">
-            <p className="text-2xl font-semibold text-forest">{size.price != null ? inr(size.price * qty) : "Price on WhatsApp"}{size.compareAt && <s className="ml-2 text-base font-normal text-muted-foreground">{inr(size.compareAt * qty)}</s>}</p>
+            <p className="text-2xl font-semibold text-forest">{size.price != null ? inr(size.price * qty) : "Ask on WhatsApp"}{size.compareAt && <s className="ml-2 text-base font-normal text-muted-foreground">{inr(size.compareAt * qty)}</s>}</p>
             {size.compareAt && size.price != null && <p className="text-sm font-semibold text-gold">Offer: you save {inr((size.compareAt - size.price) * qty)}</p>}
             {perMl(size) != null && (
               <p className="text-sm text-muted-foreground">₹{perMl(size)!.toFixed(2)}/ml{si > 0 && savingVsSmallest(p, si) > 0 && <span className="ml-2 font-semibold text-gold">Save {savingVsSmallest(p, si)}% per ml vs {p.sizes[0].label}</span>}</p>
@@ -97,10 +103,10 @@ function ProductPage() {
                 <ShoppingBag className="h-4 w-4" />Add to Cart
               </button>
             )}
-            <a className="btn btn-wa flex-1" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />Order on WhatsApp</a>
+            <a className="btn btn-wa flex-1" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />{size.price != null ? "Order on WhatsApp" : "Ask on WhatsApp"}</a>
           </div>
 
-          {p.sizes.length > 1 && p.sizes[0].ml > 0 && (
+          {p.sizes.length > 1 && p.sizes[0].ml > 0 && p.sizes.some((s) => s.price != null) && (
             <div className="mt-6 overflow-x-auto"><table className="w-full text-sm">
               <thead><tr className="border-b text-left text-muted-foreground"><th className="py-2 font-medium">Size</th><th className="font-medium">Price</th><th className="font-medium">Per ml</th><th className="font-medium">Saving</th></tr></thead>
               <tbody>{p.sizes.map((s, i) => (

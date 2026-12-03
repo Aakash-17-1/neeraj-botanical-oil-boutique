@@ -84,9 +84,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Neeraj Essential Oil — Pure Oils from the Nilgiris" },
+      { title: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris" },
       { name: "description", content: "Steam-distilled essential oils from Coonoor, The Nilgiris. Trusted for decades." },
-      { property: "og:site_name", content: "Neeraj Essential Oil" },
+      { property: "og:site_name", content: "NEERAJ ESSENTIAL OIL" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#1F3D2B" },
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" },
     ],
     scripts: [
       {
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           telephone: "+91 98422 94831",
           email: "neerajessentialoil@rediffmail.com",
           address: { "@type": "PostalAddress", streetAddress: "Gynalaya, 51 Mount Pleasant Road, P.O. Box No. 21", addressLocality: "Coonoor", addressRegion: "Tamil Nadu", postalCode: "643102", addressCountry: "IN" },
-          sameAs: ["https://facebook.com/neerajessentailoils"],
+          sameAs: ["https://facebook.com/neerajessentailoils", "https://www.instagram.com/neerajessentialoil"],
         }),
       },
     ],

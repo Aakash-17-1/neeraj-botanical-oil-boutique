@@ -1,22 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck, IndianRupee, Truck, Handshake, Star, PenLine, MapPin, FlaskConical, PackageCheck, Leaf, Wind } from "lucide-react";
+import { ArrowRight, ShieldCheck, IndianRupee, Truck, Handshake, Star, PenLine, MapPin, FlaskConical, PackageCheck, Leaf, Wind, Instagram } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import nilgiris from "@/assets/nilgiris.jpg";
 import eucalyptus from "@/assets/ing-eucalyptus.jpg";
 import lavender from "@/assets/ing-lavender.jpg";
 import almond from "@/assets/ing-almond.jpg";
 import herbs from "@/assets/ing-heena.jpg";
-import { BUSINESS, COMBOS, NEEDS, PRODUCTS, getProduct, waLink } from "@/data/catalog";
-import { ProductCard, SectionTitle } from "@/components/ProductCard";
+import { BUSINESS, COMBOS, INSTAGRAM_POSTS, NEEDS, getProduct, waLink } from "@/data/catalog";
+import { Logo } from "@/components/Logo";
+import { ProductCard, SectionTitle, UsesHintBanner } from "@/components/ProductCard";
 import { ComboCard } from "@/components/ComboCard";
 import { FAQS } from "@/data/faqs";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Neeraj Essential Oil — Pure Oils from the Nilgiris, Coonoor" },
-      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Pay after delivery, dispatch in 2–3 days, pan-India shipping." },
-      { property: "og:title", content: "Neeraj Essential Oil — Pure Oils from the Nilgiris" },
+      { title: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris, Coonoor" },
+      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Order on WhatsApp, confirm your total, then pay by UPI. Dispatch in 2–3 days, pan-India shipping." },
+      { property: "og:title", content: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris" },
       { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,6 +38,9 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/70 to-transparent sm:via-forest-deep/50" />
         <div className="container-x relative flex min-h-[340px] items-center py-10 sm:min-h-[420px] lg:min-h-[480px]">
           <div className="max-w-xl">
+            <div className="mb-5">
+              <Logo light size="hero" />
+            </div>
             <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] text-gold sm:text-sm sm:tracking-[0.25em]"><span className="h-px w-6 shrink-0 bg-gold sm:w-8" />PURE • NATURAL • TIMELESS<span className="hidden h-px w-8 bg-gold sm:block" /></p>
             <h1 className="mt-4 text-[2rem] font-medium leading-[1.08] !text-cream sm:text-5xl lg:text-6xl">The Natural Goodness of Essential Oils</h1>
             <p className="mt-4 font-display text-lg italic text-cream/90 sm:text-2xl">Trusted for decades, now at your fingertips.</p>
@@ -52,7 +56,7 @@ function Home() {
             [ShieldCheck, "Quality Assured", "with Certificates"],
             [IndianRupee, "Best Price Guarantee", "Compare & Save"],
             [Truck, "Fast Dispatch", "Within 2–3 Days"],
-            [Handshake, "Order with Trust", "Pay After Delivery"],
+            [Handshake, "Order on WhatsApp", "We confirm your total, then you pay by UPI."],
           ].map(([Icon, t, s]: any) => (
             <div key={t} className="flex min-w-0 items-center gap-3 lg:justify-center">
               <Icon className="h-7 w-7 shrink-0 text-forest" strokeWidth={1.5} />
@@ -87,6 +91,7 @@ function Home() {
       {/* F. Popular */}
       <section className="container-x pb-10 sm:pb-14">
         <SectionTitle title="Popular Essential Oils" />
+        <UsesHintBanner />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
           {pick(["eucalyptus", "lemon-grass", "citriodora", "almond", "camphor"]).map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
@@ -119,6 +124,7 @@ function Home() {
       {/* I. Bestsellers */}
       <section className="container-x pb-10 sm:pb-14">
         <SectionTitle title="Bestsellers" />
+        <UsesHintBanner />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {pick(["eucalyptus", "lavender", "tea-tree", "rosemary"]).map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
@@ -168,6 +174,7 @@ function Home() {
       {/* K. Home fragrance */}
       <section className="container-x py-10 sm:py-14">
         <SectionTitle title="Fragrance for Your Home" sub="Diffuse, spray and freshen every room." />
+        <UsesHintBanner />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-4">
           {pick(["lavender", "sandalwood", "java-citronella", "lemon-grass", "peppermint", "tea-tree", "essential-oil-diffuser", "lavender-spray-pen"]).map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
@@ -180,7 +187,7 @@ function Home() {
           <h2 className="gold-rule text-center text-2xl !text-cream sm:text-3xl">Why Customers Trust Us</h2>
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {[
-              [Leaf, "Decades of experience"], [FlaskConical, "Quality testing"], [Handshake, "Pay after delivery"],
+              [Leaf, "Decades of experience"], [FlaskConical, "Quality testing"], [Handshake, "Confirmed UPI payment"],
               [Truck, "Pan-India shipping"], [PackageCheck, "No minimum order"], [ShieldCheck, "Dispatch in 2–3 days"],
             ].map(([Icon, t]: any) => (
               <div key={t} className="flex flex-col items-center gap-2 rounded-xl border border-cream/15 p-4 text-center text-sm">
@@ -195,13 +202,47 @@ function Home() {
       <section className="container-x py-10 text-center sm:py-14">
         <SectionTitle title="What Our Customers Say" sub="Read genuine reviews from our customers on Google, or share your own experience." />
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-primary"><Star className="h-4 w-4 fill-gold text-gold" />Read Google Reviews</a>
+          <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-primary"><Star className="h-4 w-4 fill-gold text-gold" />Google reviews</a>
           <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-outline"><PenLine className="h-4 w-4" />Write a Review</a>
         </div>
       </section>
 
+      {/* Follow us on Instagram */}
+      <section className="border-y bg-secondary/40 py-10 sm:py-14">
+        <div className="container-x">
+          <SectionTitle title="Follow us on Instagram" sub="Fresh batches, Nilgiris stories and oil care tips." />
+          <div className="mb-6 text-center">
+            <a href={BUSINESS.instagram} target="_blank" rel="noreferrer" className="btn btn-primary">
+              <Instagram className="h-4 w-4" />{BUSINESS.instagramHandle}
+            </a>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {INSTAGRAM_POSTS.map((post, idx) => (
+              <a
+                key={idx}
+                href={BUSINESS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${post.alt} on Instagram`}
+                className="group relative aspect-square overflow-hidden rounded-xl border bg-card shadow-soft"
+              >
+                <img
+                  src={post.image}
+                  alt={post.alt}
+                  loading="lazy"
+                  className="product-image-zoom h-full w-full object-cover"
+                />
+                <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-forest/80 text-cream">
+                  <Instagram className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* N. Bulk */}
-      <section className="container-x pb-10 sm:pb-14">
+      <section className="container-x py-10 sm:py-14">
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-gradient-to-r from-forest to-forest-deep p-6 text-cream shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-2xl !text-cream">Bulk & Wholesale Orders</h2>

@@ -1,12 +1,40 @@
 import emblem from "@/assets/neeraj-emblem.png.asset.json";
 
-export function Logo({ light = false }: { light?: boolean }) {
+type LogoSize = "header" | "footer" | "hero";
+
+const EMBLEM_SIZE: Record<LogoSize, string> = {
+  header: "h-[72px] w-[72px] md:h-[96px] md:w-[96px]",
+  footer: "h-[144px] w-[144px]",
+  hero: "h-[140px] w-[140px] sm:h-[156px] sm:w-[156px]",
+};
+
+const TITLE_SIZE: Record<LogoSize, string> = {
+  header: "text-[11px] leading-[1.2] sm:text-base lg:text-lg",
+  footer: "text-base leading-tight sm:text-lg",
+  hero: "text-lg leading-tight sm:text-2xl",
+};
+
+export function Logo({ light = false, size = "header" }: { light?: boolean; size?: LogoSize }) {
+  const dim = size === "header" ? 96 : 156;
+  const stacked = size === "footer";
   return (
-    <span className="flex min-w-0 items-center gap-2">
-      <img src={emblem.url} alt="Neeraj Essential Oil official emblem" width={48} height={48} className="h-9 w-9 shrink-0 rounded-sm border border-gold/50 bg-cream object-contain p-0.5 shadow-soft sm:h-12 sm:w-12" />
-      <span className="flex min-w-0 flex-col leading-none">
-        <span className={`font-display text-xl font-semibold sm:text-2xl ${light ? "text-cream" : "text-forest"}`}>Neeraj</span>
-        <span className={`truncate font-display text-[11px] tracking-[0.2em] sm:text-xs ${light ? "text-gold-soft" : "text-forest/80"}`}>ESSENTIAL OIL</span>
+    <span className={`flex min-w-0 items-center gap-2.5 sm:gap-3.5 ${stacked ? "flex-col items-start sm:flex-row sm:items-center" : ""}`}>
+      <img
+        src={emblem.url}
+        alt="NEERAJ ESSENTIAL OIL official emblem"
+        width={dim}
+        height={dim}
+        className={`${EMBLEM_SIZE[size]} shrink-0 rounded-md border border-gold/60 bg-cream object-contain p-1 shadow-soft`}
+      />
+      <span className="flex min-w-0 flex-col items-start">
+        <span
+          className={`font-brand font-bold uppercase tracking-[0.12em] border-b border-gold pb-0.5 sm:pb-1 ${TITLE_SIZE[size]} ${light ? "text-cream" : "text-forest"}`}
+        >
+          NEERAJ ESSENTIAL OIL
+        </span>
+        <span className={`mt-0.5 whitespace-nowrap text-[10px] font-medium tracking-[0.12em] sm:mt-1 sm:text-xs ${light ? "text-gold-soft" : "text-forest/80"}`}>
+          Coonoor, Nilgiris
+        </span>
       </span>
     </span>
   );

@@ -106,6 +106,8 @@ export const BUSINESS = {
   office: "(0423) 2206868",
   email: "neerajessentialoil@rediffmail.com",
   facebook: "https://facebook.com/neerajessentailoils",
+  instagram: "https://www.instagram.com/neerajessentialoil",
+  instagramHandle: "@neerajessentialoil",
   // Replace with the verified Google review link when available.
   googleReviewUrl: "https://share.google/edmICxOfJvDRivvFF",
   // UPI details supplied by the owner (Google Pay QR, ICICI).
@@ -140,6 +142,8 @@ export type Product = {
   slug: string;
   name: string;
   subtitle?: string;
+  badge?: string;
+  note?: string;
   category: Category;
   carrier?: boolean;
   mood?: string;
@@ -156,6 +160,8 @@ export type Product = {
   /** Owner-supplied transparent bottle cutouts keyed by catalogue size in ml. */
   variantImages?: Partial<Record<number, string>>;
   imagePresentation?: "full-artwork";
+  /** Optional placeholder icon shown until product photos are added. */
+  placeholderIcon?: "leaf";
   howToImage?: string;
   oilSlug?: string;
   comboEligible?: boolean;
@@ -195,6 +201,11 @@ export const PRODUCTS: Product[] = [
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
     uses: ["Steam inhalation during seasonal colds", "Diluted chest and back rubs", "Room freshening"], howTo: "Add 2–3 drops to hot water for steam inhalation, or dilute a few drops in a carrier oil for massage.",
     needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
+  // To add bottle photos for Eucalyptus Double Distilled Oil, set `image` or `variantImages` below.
+  { slug: "eucalyptus-double-distilled", name: "Eucalyptus Double Distilled Oil", badge: "Double Distilled", note: "Distilled twice for a finer, cleaner oil.", category: "essential", mood: "Fresh and Clearing",
+    description: "Distilled twice for a finer, cleaner oil. Steam-distilled from eucalyptus leaves, with a crisp, clear aroma. Traditionally used in aromatherapy and topical preparations.",
+    uses: ["Steam inhalation during seasonal colds", "Diluted chest and back rubs", "Room freshening"], howTo: "Add 2–3 drops to hot water for steam inhalation, or dilute a few drops in a carrier oil for massage.",
+    needs: ["cold", "joint"], sizes: ES.map((ml) => ({ label: `${ml} ml`, ml, price: null })), backdrop: eucalyptus, imageForm: "oil-bottle", placeholderIcon: "leaf" },
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
     uses: ["Massage for tired muscles", "Comforting rubs after exertion"], howTo: "Dilute a few drops in a carrier oil and massage gently on the affected area.",
@@ -322,3 +333,13 @@ export const DISCOUNT_RULES: Record<string, { label: string; percent: number; mi
   FIRSTORDER: { label: "First order", percent: 0 },
 };
 export const FIRST_ORDER_CODE = "FIRSTORDER";
+
+// Instagram gallery — replace these 6 images anytime with your latest Instagram post photos.
+export const INSTAGRAM_POSTS: { image: string; alt: string }[] = [
+  { image: eucalyptus, alt: "Pure Eucalyptus essential oil from Coonoor" },
+  { image: lavender, alt: "Calming Lavender aroma oil" },
+  { image: lemongrass, alt: "Fresh Lemon Grass essential oil" },
+  { image: sandalwood, alt: "Traditional Sandalwood aroma oil" },
+  { image: rosemary, alt: "Steam-distilled Rosemary oil" },
+  { image: almond, alt: "Nourishing Almond carrier oil" },
+];

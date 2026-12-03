@@ -45,7 +45,7 @@ export function buildOrderMessage(o: {
     c.giftMessage ? `\nGift message: ${c.giftMessage}` : "",
     c.notes ? `Order notes: ${c.notes}` : "",
     ``,
-    `Payment: Pay after delivery / UPI`,
+    `Payment: UPI (after order total is confirmed)`,
   ];
   return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).filter((l) => l !== undefined).join("\n").replace(/\n{3,}/g, "\n\n");
 }

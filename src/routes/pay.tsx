@@ -12,7 +12,7 @@ export const Route = createFileRoute("/pay")({
     order: typeof s.order === "string" ? s.order : undefined,
     amount: typeof s.amount === "string" || typeof s.amount === "number" ? String(s.amount) : undefined,
   }),
-  head: () => ({ meta: [{ title: "Pay by UPI — Neeraj Essential Oil" }, { name: "description", content: "Pay for your confirmed Neeraj Essential Oil order by UPI, or pay after delivery." }, { property: "og:title", content: "Pay by UPI — Neeraj Essential Oil" }, { property: "og:description", content: "UPI payment and pay-after-delivery information." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/pay" }] }),
+  head: () => ({ meta: [{ title: "Pay by UPI — NEERAJ ESSENTIAL OIL" }, { name: "description", content: "Order on WhatsApp. We confirm your total, then you pay by UPI." }, { property: "og:title", content: "Pay by UPI — NEERAJ ESSENTIAL OIL" }, { property: "og:description", content: "UPI payment details and QR code for Neeraj Essential Oil." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/pay" }] }),
   component: Pay,
 });
 
@@ -27,7 +27,7 @@ function Pay() {
 
   return (
     <>
-      <PageHeader title="Pay by UPI" sub="Pay only after we confirm your final amount on WhatsApp — or simply pay after delivery." />
+      <PageHeader title="Pay by UPI" sub="Order on WhatsApp. We confirm your total, then you pay by UPI." />
       <div className="container-x grid gap-6 py-6 md:grid-cols-2 lg:py-10">
         <div className="space-y-4 rounded-2xl border bg-card p-5">
           <label className="block text-sm"><span className="font-medium text-forest">Order ID</span><input value={order} onChange={(e) => setOrder(e.target.value.slice(0, 30))} placeholder="NE-20261112-4821" className="field mt-1" /></label>
@@ -52,8 +52,8 @@ function Pay() {
             <p className="mt-3 text-muted-foreground">Payments are verified manually by Neeraj Essential Oil. This page does not confirm that a payment has been received.</p>
           </div>
           <div className="rounded-2xl border bg-card p-5">
-            <h2 className="text-lg">Pay After Delivery</h2>
-            <p className="mt-2">We send orders on trust. You may pay after you receive your parcel — by UPI or as advised by us on WhatsApp.</p>
+            <h2 className="text-lg">Order & Payment Process</h2>
+            <p className="mt-2">Order on WhatsApp. We confirm your total, then you pay by UPI.</p>
           </div>
         </div>
       </div>

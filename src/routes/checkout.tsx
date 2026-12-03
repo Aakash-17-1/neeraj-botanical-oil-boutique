@@ -91,7 +91,7 @@ function Checkout() {
             </div>
             <div className="rounded-2xl border bg-secondary/60 p-5 text-sm">
               <h3 className="text-base">Payment</h3>
-              <p className="mt-1"><b>Pay after delivery:</b> orders are sent on trust — pay once you receive your parcel. Or pay by UPI after we confirm your amount.</p>
+              <p className="mt-1">Order on WhatsApp. We confirm your total, then you pay by UPI.</p>
               <Link to="/pay" search={{ order: orderId }} className="btn btn-primary mt-3"><QrCode className="h-4 w-4" />Pay by UPI</Link>
             </div>
           </div>
