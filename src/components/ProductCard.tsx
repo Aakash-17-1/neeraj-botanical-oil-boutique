@@ -17,12 +17,10 @@ export function UsesHintBanner() {
 
 export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: boolean }) {
   const { add } = useCart();
-  const [si, setSi] = useState<number | null>(p.sizes.length === 1 ? 0 : null);
-  const size = si != null ? p.sizes[si] : undefined;
+  const [si, setSi] = useState<number>(0);
+  const size = p.sizes[si] ?? p.sizes[0];
   const allUnpriced = p.sizes.every((s) => s.price == null);
-  const waPrompt = size
-    ? `Hello, what is the price of ${p.name} (${size.label})?`
-    : `Hello, what is the price of ${p.name}?`;
+  const waPrompt = `Hello, what is the price of ${p.name} (${size.label})?`;
 
   return (
     <div className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-soft transition hover:-translate-y-0.5">
@@ -61,23 +59,21 @@ export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: 
           </div>
         )}
         <div className="mt-auto pt-1">
-          {allUnpriced || (size && size.price == null) ? (
-            <p className="text-sm text-muted-foreground">Ask on WhatsApp{size ? ` · ${size.label}` : ""}</p>
-          ) : size && size.price != null ? (
+          {allUnpriced || size.price == null ? (
+            <p className="text-sm text-muted-foreground">Ask on WhatsApp · {size.label}</p>
+          ) : (
             <p className="font-semibold text-forest">
               {inr(size.price)} {size.compareAt && <s className="text-xs font-normal text-muted-foreground">{inr(size.compareAt)}</s>}{" "}
               {p.sizes.length > 1 && <span className="text-xs font-normal text-muted-foreground">· {size.label}</span>}
             </p>
-          ) : (
-            <p className="text-xs text-muted-foreground">Select a size to see price</p>
           )}
-          {size?.compareAt && size.price != null && <p className="text-xs font-semibold text-gold">Save {inr(size.compareAt - size.price)}</p>}
+          {size.compareAt && size.price != null && <p className="text-xs font-semibold text-gold">Save {inr(size.compareAt - size.price)}</p>}
         </div>
-        {allUnpriced || (size && size.price == null) ? (
+        {allUnpriced || size.price == null ? (
           <a className="btn btn-wa w-full !py-2 !text-sm" href={waLink(waPrompt)} target="_blank" rel="noreferrer">
             <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
           </a>
-        ) : size && size.price != null ? (
+        ) : (
           <button
             className="btn btn-primary w-full !py-2 !text-sm"
             onClick={() => {
@@ -86,14 +82,6 @@ export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: 
             }}
           >
             <ShoppingBag className="h-4 w-4" /> Add to Cart
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-outline w-full !py-2 !text-sm"
-            onClick={() => toast.info(`Please select a size for ${p.name}`)}
-          >
-            Select a size
           </button>
         )}
       </div>
