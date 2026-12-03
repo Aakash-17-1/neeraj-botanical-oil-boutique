@@ -151,6 +151,8 @@ export type Product = {
   backdrop: string;
   /** Owner-supplied bottle photograph. Leave undefined to show the placeholder. */
   image?: string;
+  /** Product silhouette category used by the shared image renderer for natural scale and grounding. */
+  imageForm?: "oil-bottle" | "spray-pen" | "roll-on" | "dropper" | "diffuser";
   /** Owner-supplied transparent bottle cutouts keyed by catalogue size in ml. */
   variantImages?: Partial<Record<number, string>>;
   imagePresentation?: "full-artwork";
@@ -192,58 +194,58 @@ export const PRODUCTS: Product[] = [
   { slug: "eucalyptus", name: "Eucalyptus", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
     uses: ["Steam inhalation during seasonal colds", "Diluted chest and back rubs", "Room freshening"], howTo: "Add 2–3 drops to hot water for steam inhalation, or dilute a few drops in a carrier oil for massage.",
-    needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, variantImages: bottleImages.eucalyptus, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
     uses: ["Massage for tired muscles", "Comforting rubs after exertion"], howTo: "Dilute a few drops in a carrier oil and massage gently on the affected area.",
-    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, variantImages: bottleImages.gaultheria, comboEligible: true },
+    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, imageForm: "oil-bottle", variantImages: bottleImages.gaultheria, comboEligible: true },
   { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: ["Diffusing to freshen rooms", "Uplifting aromatherapy"], howTo: "Add 4–6 drops to a diffuser with water.",
-    needs: ["home", "relax"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, variantImages: bottleImages["lemon-grass"], comboEligible: true },
+    needs: ["home", "relax"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, imageForm: "oil-bottle", variantImages: bottleImages["lemon-grass"], comboEligible: true },
   { slug: "citriodora", name: "Citriodora", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: ["Adding to hair oils", "Scalp massage blends"], howTo: "Mix a few drops into your regular hair oil and massage into the scalp.",
-    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, variantImages: bottleImages.citriodora, comboEligible: true },
+    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, imageForm: "oil-bottle", variantImages: bottleImages.citriodora, comboEligible: true },
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: ["Moisturising skin", "Carrier for essential oils", "Hair conditioning"], howTo: "Apply a small amount to clean skin, or use as a base to dilute essential oils.",
-    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, comboEligible: true },
+    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", comboEligible: true },
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: ["Keeping insects away", "Room freshening"], howTo: "Diffuse, or add a few drops to water and wipe surfaces; dilute well before skin use.",
-    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, variantImages: bottleImages["java-citronella"], comboEligible: true },
+    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, imageForm: "oil-bottle", variantImages: bottleImages["java-citronella"], comboEligible: true },
   { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: ["Traditional dental care", "Warming aromatherapy"], howTo: "Use only a tiny, diluted amount; do not swallow. Consult a dentist for tooth pain.",
-    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, variantImages: bottleImages.clove, comboEligible: true },
+    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, imageForm: "oil-bottle", variantImages: bottleImages.clove, comboEligible: true },
   { slug: "heena", name: "Migraine Relief Oil", subtitle: "Heena", category: "essential", mood: "Cool and Calming",
     description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, traditionally applied for a soothing feel during headaches.",
     uses: ["Applying a little to the temples and forehead", "Cooling inhalation"], howTo: "Rub a drop gently on the temples, keeping well away from the eyes.",
-    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, variantImages: bottleImages.heena, comboEligible: true },
+    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, imageForm: "oil-bottle", variantImages: bottleImages.heena, comboEligible: true },
   { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: ["Body massage", "Moisturising", "Carrier for essential oils"], howTo: "Warm slightly and massage into skin.",
-    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, comboEligible: true },
+    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", comboEligible: true },
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: ["Diluted rubs", "Room freshening", "Steam inhalation"], howTo: "Dilute well before applying to skin; a few drops can be added to hot water for steam.",
-    needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, variantImages: bottleImages.camphor, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, imageForm: "oil-bottle", variantImages: bottleImages.camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil.", uses: ["Skin-care blends", "Purifying aromatherapy"], howTo: "Dilute 1–2 drops in a carrier oil or add to a diffuser.",
-    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, variantImages: bottleImages["tea-tree"], comboEligible: true },
+    needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, imageForm: "oil-bottle", variantImages: bottleImages["tea-tree"], comboEligible: true },
   { slug: "peppermint", name: "Peppermint", category: "aroma", mood: "Cool and Energising",
     description: "From a hybrid mint, with a cooling, fresh character.", uses: ["Refreshing aromatherapy", "Cooling massage blends"], howTo: "Add a few drops to a diffuser, or dilute well for massage.",
-    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, variantImages: bottleImages.peppermint, comboEligible: true },
+    needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, imageForm: "oil-bottle", variantImages: bottleImages.peppermint, comboEligible: true },
   { slug: "sandalwood", name: "Sandalwood", category: "aroma", mood: "Calm and Grounding",
     description: "Steam-distilled from sandalwood chips and used in perfumery and cosmetics.", uses: ["Perfumery", "Calming aromatherapy", "Cosmetic blends"], howTo: "Diffuse, or dilute in a carrier oil for skin.",
-    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, variantImages: bottleImages.sandalwood, comboEligible: true },
+    needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, imageForm: "oil-bottle", variantImages: bottleImages.sandalwood, comboEligible: true },
   { slug: "rosemary", name: "Rosemary", category: "aroma", mood: "Focused and Awakening",
     description: "Derived from the flowering tops, with a stimulating herbal and woody aroma.", uses: ["Hair-care blends", "Focusing aromatherapy"], howTo: "Add a few drops to hair oil, or diffuse while working.",
-    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, variantImages: bottleImages.rosemary, comboEligible: true },
+    needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, imageForm: "oil-bottle", variantImages: bottleImages.rosemary, comboEligible: true },
   { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.", uses: ["Restful aromatherapy before sleep", "Perfumery", "Skin-care blends"], howTo: "Diffuse in the evening, or add a drop to your pillow.",
-    needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, comboEligible: true },
+    needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, imageForm: "oil-bottle", comboEligible: true },
   { slug: "rose-water", name: "Natural Rose Water", subtitle: "120 ml", category: "wellness", mood: "Fresh and Hydrating",
     description: "A refreshing rose water for a soothing feel on skin, a gentle fragrance, and everyday skin and hair care.",
     uses: ["Refreshing the face and neck", "Everyday skin cleansing and hydration", "Natural skin and hair conditioning"],
@@ -263,7 +265,7 @@ for (const [n, oil, price, image] of penOils) {
   const base = PRODUCTS.find((p) => p.slug === oil)!;
   PRODUCTS.push({ slug: `${oil}-spray-pen`, name: `${n} Spray Pen`, subtitle: "10 ml", category: "pens", oilSlug: oil, mood: base.mood,
     description: `A pocket-size 10 ml spray pen of ${n} oil. Pocket-size relief. Spray and go.`, uses: base.uses, howTo: "Spray lightly on a handkerchief or pulse points away from the eyes.",
-    needs: base.needs, sizes: [{ label: "10 ml", ml: 10, price }], backdrop: base.backdrop, image });
+    needs: base.needs, sizes: [{ label: "10 ml", ml: 10, price }], backdrop: base.backdrop, image, imageForm: "spray-pen" });
 }
 // Eucalyptus roll-on: single ₹80, or the 5-piece offer at ₹350 (regular ₹400).
 export const ROLLON_UNIT = 80;
@@ -272,10 +274,10 @@ PRODUCTS.push(
   { slug: "eucalyptus-oil-roll-on", name: "Eucalyptus Oil Roll-On", subtitle: "10 ml", category: "accessories", oilSlug: "eucalyptus", mood: "Fresh and Clearing",
     description: "Eucalyptus oil in a handy 10 ml roll-on for easy application on the go.", uses: ["Rolling a little on the temples or chest", "Carrying in a bag for travel"], howTo: "Roll gently on the skin, keeping away from the eyes. Close the cap after use.",
     needs: ["cold"], sizes: [{ label: "Single (10 ml)", ml: 10, price: ROLLON_UNIT }, { label: `Pack of ${ROLLON_PACK.qty} (10 ml each)`, ml: 10 * ROLLON_PACK.qty, price: ROLLON_PACK.price, compareAt: ROLLON_UNIT * ROLLON_PACK.qty }],
-    backdrop: eucalyptus, image: img_eucalyptus_roll_on },
-  { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: eucalyptus, image: img_eucalyptus_dropper },
-  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: gaultheria, image: img_gaultheria_dropper },
-  { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", category: "accessories", description: "A ceramic diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 150 }], backdrop: lavender, image: img_diffuser },
+    backdrop: eucalyptus, image: img_eucalyptus_roll_on, imageForm: "roll-on" },
+  { slug: "eucalyptus-oil-dropper", name: "Eucalyptus Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "eucalyptus", description: "Eucalyptus oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["cold"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: eucalyptus, image: img_eucalyptus_dropper, imageForm: "dropper" },
+  { slug: "gaultheria-oil-dropper", name: "Gaultheria Oil Dropper", subtitle: "10 ml", category: "accessories", oilSlug: "gaultheria", description: "Gaultheria oil in a convenient 10 ml dropper bottle.", uses: ["Measured application"], howTo: "Dispense drop by drop.", needs: ["joint"], sizes: [{ label: "10 ml", ml: 10, price: 80 }], backdrop: gaultheria, image: img_gaultheria_dropper, imageForm: "dropper" },
+  { slug: "essential-oil-diffuser", name: "Essential Oil Diffuser", category: "accessories", description: "A ceramic diffuser to fill your room with the fragrance of your favourite oil.", uses: ["Home fragrance", "Aromatherapy"], howTo: "Add water and a few drops of oil as directed on the diffuser.", needs: ["home", "relax"], sizes: [{ label: "Diffuser", ml: 0, price: 150 }], backdrop: lavender, image: img_diffuser, imageForm: "diffuser" },
 );
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);

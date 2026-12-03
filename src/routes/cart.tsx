@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2, Gift, AlertTriangle } from "lucide-react";
-import { DISCOUNT_RULES, FIRST_ORDER_CODE, inr } from "@/data/catalog";
+import { DISCOUNT_RULES, FIRST_ORDER_CODE, getProduct, inr } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { PageHeader } from "@/components/Layout";
+import { ProductImage } from "@/components/ProductImage";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({ meta: [{ title: "Your Cart — Neeraj Essential Oil" }, { name: "description", content: "Review the oils in your cart before checkout." }, { property: "og:title", content: "Cart — Neeraj Essential Oil" }, { property: "og:description", content: "Your shopping cart." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "robots", content: "noindex" }] }),
@@ -19,9 +20,16 @@ function CartPage() {
       <PageHeader title="Your Cart" />
       <div className="container-x grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:py-10">
         <ul className="space-y-3">
-          {items.map((i) => (
+          {items.map((i) => {
+            const product = i.kind === "product" ? getProduct(i.slug) : undefined;
+            const matchingSize = product?.sizes.find((s) => s.label === i.variant);
+            return (
             <li key={i.key} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-2xl border bg-card p-3 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:items-center">
-              <img src={i.image} alt={i.name} className="h-18 w-18 rounded-xl object-cover sm:h-24 sm:w-24" />
+              {product && product.imagePresentation !== "full-artwork" ? (
+                <ProductImage p={product} sizeMl={matchingSize?.ml} className="h-[72px] w-[72px] shrink-0 rounded-xl sm:h-24 sm:w-24" />
+              ) : (
+                <img src={i.image} alt={i.name} className="h-18 w-18 rounded-xl object-cover sm:h-24 sm:w-24" />
+              )}
               <div className="min-w-0">
                 <p className="font-semibold text-forest">{i.name}</p>
                 <p className="text-xs text-muted-foreground">{i.kind === "combo" ? "Combo" : "Product"} · {i.variant}</p>
@@ -38,7 +46,8 @@ function CartPage() {
                 <button onClick={() => remove(i.key)} className="flex items-center gap-1 text-xs text-destructive"><Trash2 className="h-3.5 w-3.5" />Remove</button>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <aside className="h-fit space-y-4 rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
           <div>

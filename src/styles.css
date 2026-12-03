@@ -105,6 +105,11 @@
   &[data-active="true"] { background: var(--forest); color: var(--cream); border-color: var(--forest); }
 }
 
+.product-image-subject {
+  filter: drop-shadow(0 12px 9px color-mix(in oklab, var(--forest-deep) 36%, transparent));
+  transform-origin: center bottom;
+}
+
 /* Nilgiris mist: very soft sage/cool-grey fog washes behind page content (content stays on cream cards). */
 @utility nilgiri-mist {
   background-image:
