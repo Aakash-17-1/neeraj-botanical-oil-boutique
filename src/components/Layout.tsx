@@ -139,7 +139,7 @@ function Footer() {
             <li><Link to="/shipping-returns" className="hover:text-gold">Shipping & Returns</Link></li>
             <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
           </ul>
-          <p className="mt-4 text-sm"><span className="text-gold">UPI:</span> <span className="break-all">{BUSINESS.upiId}</span><br />Order on WhatsApp. We confirm your total, then you pay by UPI.</p>
+          <p className="mt-4 text-sm"><span className="text-gold">UPI:</span> <span className="break-all">{BUSINESS.upiId}</span><br />Pay by UPI at checkout, then share your payment screenshot on WhatsApp for confirmation.</p>
         </div>
       </div>
       <div className="border-t border-cream/15">

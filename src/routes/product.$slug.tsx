@@ -116,7 +116,9 @@ function ProductPage() {
                 <ShoppingBag className="h-4 w-4" />Add to Cart
               </button>
             )}
-            <a className="btn btn-wa flex-1" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />{size.price != null ? "Order on WhatsApp" : "Ask on WhatsApp"}</a>
+            {size.price == null && (
+              <a className="btn btn-wa flex-1" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />Ask on WhatsApp</a>
+            )}
           </div>
 
           {p.sizes.length > 1 && p.sizes[0].ml > 0 && p.sizes.some((s) => s.price != null) && (

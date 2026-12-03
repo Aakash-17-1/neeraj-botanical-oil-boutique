@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris, Coonoor" },
-      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Order on WhatsApp, confirm your total, then pay by UPI. Dispatch in 2–3 days, pan-India shipping." },
+      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Easy UPI checkout with tiered discounts and free shipping above ₹2,000. Dispatch in 2–3 days, pan-India shipping." },
       { property: "og:title", content: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris" },
       { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
       { property: "og:type", content: "website" },
@@ -56,7 +56,7 @@ function Home() {
             [ShieldCheck, "Quality Assured", "with Certificates"],
             [IndianRupee, "Best Price Guarantee", "Compare & Save"],
             [Truck, "Fast Dispatch", "Within 2–3 Days"],
-            [Handshake, "Order on WhatsApp", "We confirm your total, then you pay by UPI."],
+            [Handshake, "Easy UPI Payment", "Pay by UPI & share receipt on WhatsApp."],
           ].map(([Icon, t, s]: any) => (
             <div key={t} className="flex min-w-0 items-center gap-3 lg:justify-center">
               <Icon className="h-7 w-7 shrink-0 text-forest" strokeWidth={1.5} />

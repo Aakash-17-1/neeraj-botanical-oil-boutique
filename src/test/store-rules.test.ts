@@ -99,12 +99,34 @@ describe("store rules", () => {
   });
 });
 
-import { buildOrderMessage, orderTotals } from "@/lib/order";
+import { buildOrderMessage, cartRewardProgress, discountPercent, orderTotals } from "@/lib/order";
 import { BUSINESS, INSTAGRAM_POSTS, PRODUCTS as P2 } from "@/data/catalog";
 import { FAQS } from "@/data/faqs";
 describe("checkout pricing", () => {
-  it("10% off subtotal plus ₹100 shipping", () => {
-    expect(orderTotals(1000)).toEqual({ subtotal: 1000, discount: 100, shipping: 100, payable: 1000 });
+  it("applies tiered discounts: 0% <=500, 5% >500, 10% >1000, 15% >2000, 20% >3000", () => {
+    expect(discountPercent(500)).toBe(0);
+    expect(discountPercent(501)).toBe(5);
+    expect(discountPercent(1000)).toBe(5);
+    expect(discountPercent(1001)).toBe(10);
+    expect(discountPercent(2000)).toBe(10);
+    expect(discountPercent(2001)).toBe(15);
+    expect(discountPercent(3000)).toBe(15);
+    expect(discountPercent(3001)).toBe(20);
+  });
+  it("charges ₹100 shipping up to ₹2000 and free shipping above ₹2000", () => {
+    expect(orderTotals(450)).toEqual({ subtotal: 450, percent: 0, discount: 0, shipping: 100, payable: 550 });
+    expect(orderTotals(800)).toEqual({ subtotal: 800, percent: 5, discount: 40, shipping: 100, payable: 860 });
+    expect(orderTotals(1500)).toEqual({ subtotal: 1500, percent: 10, discount: 150, shipping: 100, payable: 1450 });
+    expect(orderTotals(2000)).toEqual({ subtotal: 2000, percent: 10, discount: 200, shipping: 100, payable: 1900 });
+    expect(orderTotals(2001)).toEqual({ subtotal: 2001, percent: 15, discount: 300, shipping: 0, payable: 1701 });
+    expect(orderTotals(2400)).toEqual({ subtotal: 2400, percent: 15, discount: 360, shipping: 0, payable: 2040 });
+    expect(orderTotals(3500)).toEqual({ subtotal: 3500, percent: 20, discount: 700, shipping: 0, payable: 2800 });
+  });
+  it("tracks cart progress bar milestones toward next discount and free shipping", () => {
+    expect(cartRewardProgress(400)).toMatchObject({ currentPercent: 0, freeShipping: false, nextTier: { over: 500, percent: 5, needed: 101, unlocksFreeShipping: false } });
+    expect(cartRewardProgress(1500)).toMatchObject({ currentPercent: 10, freeShipping: false, nextTier: { over: 2000, percent: 15, needed: 501, unlocksFreeShipping: true } });
+    expect(cartRewardProgress(2500)).toMatchObject({ currentPercent: 15, freeShipping: true, nextTier: { over: 3000, percent: 20, needed: 501, unlocksFreeShipping: false } });
+    expect(cartRewardProgress(3500)).toMatchObject({ currentPercent: 20, freeShipping: true, nextTier: null, progressPercent: 100 });
   });
   it("almond has no 30ml", () => {
     const a = P2.find((p) => p.slug === "almond")!;
@@ -138,17 +160,17 @@ describe("store updates", () => {
 
   it("updates payment FAQ and removes Pay after delivery from order message", () => {
     const payFaq = FAQS.find((f) => f.q === "How do I pay?");
-    expect(payFaq?.a).toBe("Order on WhatsApp. We confirm your total and any discount, then you pay by UPI (scan the QR on our website).");
+    expect(payFaq?.a).toMatch(/UPI app at checkout.*payment screenshot on WhatsApp/i);
     expect(FAQS.some((f) => /pay after/i.test(`${f.q} ${f.a}`))).toBe(false);
     const msg = buildOrderMessage({
       id: "NE-20261203-1234",
       c: { name: "Test", mobile: "9842294831", house: "1", street: "Main", area: "Coonoor", city: "Coonoor", state: "Tamil Nadu", pin: "643102" },
       items: [{ key: "eucalyptus|30 ml", slug: "eucalyptus", name: "Eucalyptus", variant: "30 ml", unitPrice: 130, qty: 1, image: "", kind: "product" }],
       subtotal: 130,
-      discountNote: "None",
       hasUnpriced: false,
     });
     expect(msg).not.toMatch(/pay after delivery/i);
+    expect(msg).toMatch(/Payment screenshot attached below/i);
   });
 
   it("configures Instagram link and 6 gallery posts while keeping existing Google review & UPI details", () => {
