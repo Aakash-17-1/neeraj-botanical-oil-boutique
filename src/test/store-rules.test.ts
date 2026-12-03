@@ -113,7 +113,7 @@ describe("checkout pricing", () => {
 });
 
 describe("store updates", () => {
-  it("places Eucalyptus Double Distilled Oil right after Eucalyptus Oil with placeholder prices", () => {
+  it("places Eucalyptus Double Distilled Oil right after Eucalyptus Oil with confirmed prices, process description and all 5 photos", () => {
     const eucIdx = P2.findIndex((p) => p.slug === "eucalyptus");
     const ddIdx = P2.findIndex((p) => p.slug === "eucalyptus-double-distilled");
     expect(ddIdx).toBe(eucIdx + 1);
@@ -123,13 +123,17 @@ describe("store updates", () => {
       name: "Eucalyptus Double Distilled Oil",
       category: "essential",
       badge: "Double Distilled",
-      note: "Distilled twice for a finer, cleaner oil.",
       uses: euc.uses,
       howTo: euc.howTo,
-      placeholderIcon: "leaf",
+      applications: euc.applications,
+      whereToUse: euc.whereToUse,
     });
+    expect(dd.description).toMatch(/distillation fractionating unit.*colourless.*stronger aroma/i);
     expect(dd.sizes.map((s) => s.ml)).toEqual([30, 60, 100, 200, 500]);
-    expect(dd.sizes.every((s) => s.price === null)).toBe(true);
+    expect(dd.sizes.map((s) => s.price)).toEqual([150, 280, 450, 850, 2000]);
+    for (const ml of [30, 60, 100, 200, 500]) {
+      expect(dd.variantImages?.[ml]?.endsWith(`eucalyptus-dd_${ml}ml.png`)).toBe(true);
+    }
   });
 
   it("updates payment FAQ and removes Pay after delivery from order message", () => {

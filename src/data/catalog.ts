@@ -56,6 +56,11 @@ import eucalyptus60 from "@/assets/bottles/eucalyptus_60ml.png.asset.json";
 import eucalyptus100 from "@/assets/bottles/eucalyptus_100ml.png.asset.json";
 import eucalyptus200 from "@/assets/bottles/eucalyptus_200ml.png.asset.json";
 import eucalyptus500 from "@/assets/bottles/eucalyptus_500ml.png.asset.json";
+import eucalyptusDd30 from "@/assets/bottles/eucalyptus-dd_30ml.png.asset.json";
+import eucalyptusDd60 from "@/assets/bottles/eucalyptus-dd_60ml.png.asset.json";
+import eucalyptusDd100 from "@/assets/bottles/eucalyptus-dd_100ml.png.asset.json";
+import eucalyptusDd200 from "@/assets/bottles/eucalyptus-dd_200ml.png.asset.json";
+import eucalyptusDd500 from "@/assets/bottles/eucalyptus-dd_500ml.png.asset.json";
 import gaultheria30 from "@/assets/bottles/gaultheria_30ml.png.asset.json";
 import gaultheria60 from "@/assets/bottles/gaultheria_60ml.png.asset.json";
 import gaultheria100 from "@/assets/bottles/gaultheria_100ml.png.asset.json";
@@ -178,6 +183,7 @@ const bottleImages = {
   "java-citronella": { 30: citronella30.url, 60: citronella60.url, 100: citronella100.url, 200: citronella200.url, 500: citronella500.url },
   clove: { 30: clove30.url, 60: clove60.url, 100: clove100.url, 200: clove200.url, 500: clove500.url },
   eucalyptus: { 30: eucalyptus30.url, 60: eucalyptus60.url, 100: eucalyptus100.url, 200: eucalyptus200.url, 500: eucalyptus500.url },
+  "eucalyptus-double-distilled": { 30: eucalyptusDd30.url, 60: eucalyptusDd60.url, 100: eucalyptusDd100.url, 200: eucalyptusDd200.url, 500: eucalyptusDd500.url },
   gaultheria: { 30: gaultheria30.url, 60: gaultheria60.url, 100: gaultheria100.url, 200: gaultheria200.url, 500: gaultheria500.url },
   heena: { 30: heena30.url, 60: heena60.url, 100: heena100.url, 200: heena200.url, 500: heena500.url },
   "lemon-grass": { 30: lemonGrass30.url, 60: lemonGrass60.url, 100: lemonGrass100.url, 200: lemonGrass200.url, 500: lemonGrass500.url },
@@ -219,9 +225,8 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: neck, chest, back, painful areas (diluted on sensitive skin), warm bath water, boiling water for steam inhalation, living-area spray, or mehandi paste.",
     needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
-  // To add bottle photos for Eucalyptus Double Distilled Oil, set `image` or `variantImages` below.
-  { slug: "eucalyptus-double-distilled", name: "Eucalyptus Double Distilled Oil", badge: "Double Distilled", note: "Distilled twice for a finer, cleaner oil.", category: "essential", mood: "Fresh and Clearing",
-    description: "Distilled twice for a finer, cleaner oil. Steam-distilled from eucalyptus leaves, with a crisp, clear aroma. Traditionally used in aromatherapy and topical preparations.",
+  { slug: "eucalyptus-double-distilled", name: "Eucalyptus Double Distilled Oil", badge: "Double Distilled", note: "Rectified further in a distillation fractionating unit — colourless, with a stronger aroma.", category: "essential", mood: "Fresh and Clearing",
+    description: "Eucalyptus crude oil is put in a distillation fractionating unit and rectified further to get Eucalyptus Double Distilled Oil, which is colourless and has a stronger aroma. Due to wastage after this process, the cost of the oil is higher than regular Eucalyptus Oil.",
     uses: [
       "Traditional pain relief for headache, body pain and rheumatism",
       "Comfort during seasonal cold, flu, mild fever, throat discomfort, dengue recovery, chest congestion and asthma",
@@ -236,7 +241,7 @@ export const PRODUCTS: Product[] = [
       "Add a few drops to mehandi (henna) paste for a darker colour.",
     ],
     whereToUse: "External & aromatic use only: neck, chest, back, painful areas (diluted on sensitive skin), warm bath water, boiling water for steam inhalation, living-area spray, or mehandi paste.",
-    needs: ["cold", "joint"], sizes: ES.map((ml) => ({ label: `${ml} ml`, ml, price: null })), backdrop: eucalyptus, imageForm: "oil-bottle", placeholderIcon: "leaf" },
+    needs: ["cold", "joint"], sizes: sz(ES, [150, 280, 450, 850, 2000]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages["eucalyptus-double-distilled"], comboEligible: true },
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
     uses: [
