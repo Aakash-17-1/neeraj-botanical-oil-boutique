@@ -69,7 +69,7 @@ import heena500 from "@/assets/bottles/heena_500ml.png.asset.json";
 import lemonGrass30 from "@/assets/bottles/lemon-grass_30ml.png.asset.json";
 import lemonGrass60 from "@/assets/bottles/lemon-grass_60ml.png.asset.json";
 import lemonGrass100 from "@/assets/bottles/lemon-grass_100ml.png.asset.json";
-import lemonGrass200 from "@/assets/bottles/lemon-grass_200ml.png.asset.json";
+import lemonGrass200 from "@/assets/bottles/lemon-grass_200ml_v2.png.asset.json";
 import lemonGrass500 from "@/assets/bottles/lemon-grass_500ml.png.asset.json";
 import lavender10 from "@/assets/bottles/lavender_10ml.png.asset.json";
 import lavender30 from "@/assets/bottles/lavender_30ml.png.asset.json";
