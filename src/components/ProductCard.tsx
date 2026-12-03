@@ -22,7 +22,7 @@ export function UsesHintBanner() {
   );
 }
 
-export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: boolean }) {
+export function ProductCard({ p }: { p: Product }) {
   const { add } = useCart();
   const [si, setSi] = useState<number>(0);
   const size = p.sizes[si] ?? p.sizes[0];
@@ -38,13 +38,6 @@ export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: 
             {p.badge}
           </span>
         )}
-        <span
-          className={`pointer-events-none absolute inset-x-1 bottom-1.5 z-[2] mx-auto flex w-fit max-w-[calc(100%-0.5rem)] items-center justify-center gap-1 rounded-full bg-forest/85 px-2 py-1 text-[10px] font-medium leading-tight text-cream backdrop-blur-[2px] sm:inset-x-1.5 sm:px-2.5 sm:text-[11px] ${pulseHint ? "uses-pill-pulse" : ""}`}
-        >
-          <Info className="h-3 w-3 shrink-0 text-gold-soft" />
-          <span className="uses-pill-default">Uses &amp; how to use</span>
-          <span className="uses-pill-hover hidden">View uses</span>
-        </span>
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <Link to="/product/$slug" params={{ slug: p.slug }} className="min-w-0">

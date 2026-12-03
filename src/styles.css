@@ -128,31 +128,13 @@
   .group:hover .product-image-zoom {
     transform: scale(1.05);
   }
-
-  .group:hover .uses-pill-default {
-    display: none;
-  }
-
-  .group:hover .uses-pill-hover {
-    display: inline;
-  }
-}
-
-@keyframes uses-pill-pulse-once {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-@media (hover: none) {
-  .uses-pill-pulse {
-    animation: uses-pill-pulse-once 900ms ease-in-out 350ms 1;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-image-zoom,
-  .uses-pill-pulse {
+  .product-image-zoom {
     transition: none;
     animation: none;
   }
 }
+
+

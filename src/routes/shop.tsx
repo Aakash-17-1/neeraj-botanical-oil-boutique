@@ -88,7 +88,7 @@ function Shop() {
           <UsesHintBanner />
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-          {list.map((p) => <ProductCard key={p.slug} p={p} pulseHint />)}
+          {list.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
         {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products found. Try a different search.</p>}
       </div>

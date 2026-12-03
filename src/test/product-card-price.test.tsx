@@ -64,4 +64,12 @@ describe("Product card pricing", () => {
     expect(screen.getByText(/Important Safety & Terms Notice/i)).toBeInTheDocument();
     expect(screen.getByText(/warm water bath/i)).toBeInTheDocument();
   });
+
+  it("keeps the bottle image clean of the uses pill overlay", () => {
+    card();
+
+    expect(screen.queryByText(/Uses & how to use/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^View uses$/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Uses & Where to Use/i })).toBeInTheDocument();
+  });
 });
