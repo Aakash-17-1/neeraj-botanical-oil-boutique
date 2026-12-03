@@ -69,6 +69,7 @@ import heena500 from "@/assets/bottles/heena_500ml.png.asset.json";
 import lemonGrass30 from "@/assets/bottles/lemon-grass_30ml.png.asset.json";
 import lemonGrass60 from "@/assets/bottles/lemon-grass_60ml.png.asset.json";
 import lemonGrass100 from "@/assets/bottles/lemon-grass_100ml.png.asset.json";
+import lemonGrass200 from "@/assets/bottles/lemon-grass_200ml.png.asset.json";
 import lemonGrass500 from "@/assets/bottles/lemon-grass_500ml.png.asset.json";
 import lavender10 from "@/assets/bottles/lavender_10ml.png.asset.json";
 import lavender30 from "@/assets/bottles/lavender_30ml.png.asset.json";
@@ -175,7 +176,7 @@ const bottleImages = {
   eucalyptus: { 30: eucalyptus30.url, 60: eucalyptus60.url, 100: eucalyptus100.url, 200: eucalyptus200.url, 500: eucalyptus500.url },
   gaultheria: { 30: gaultheria30.url, 60: gaultheria60.url, 100: gaultheria100.url, 200: gaultheria200.url, 500: gaultheria500.url },
   heena: { 30: heena30.url, 60: heena60.url, 100: heena100.url, 200: heena200.url, 500: heena500.url },
-  "lemon-grass": { 30: lemonGrass30.url, 60: lemonGrass60.url, 100: lemonGrass100.url, 500: lemonGrass500.url },
+  "lemon-grass": { 30: lemonGrass30.url, 60: lemonGrass60.url, 100: lemonGrass100.url, 200: lemonGrass200.url, 500: lemonGrass500.url },
   lavender: { 10: lavender10.url, 30: lavender30.url, 60: lavender60.url, 100: lavender100.url, 200: lavender200.url },
   peppermint: { 10: peppermint10.url, 30: peppermint30.url, 60: peppermint60.url, 100: peppermint100.url, 200: peppermint200.url },
   rosemary: { 10: rosemary10.url, 30: rosemary30.url },

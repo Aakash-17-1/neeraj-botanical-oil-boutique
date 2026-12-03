@@ -16,6 +16,10 @@ describe("store rules", () => {
       expect(lavender.variantImages?.[ml]?.endsWith(`lavender_${ml}ml.png`)).toBe(true);
     }
   });
+  it("lemon grass 200 ml shows its own bottle photo", () => {
+    const lg = getProduct("lemon-grass")!;
+    expect(lg.variantImages?.[200]?.endsWith("lemon-grass_200ml.png")).toBe(true);
+  });
   it("eucalyptus per-ml and 500 ml saving", () => {
     const p = getProduct("eucalyptus")!;
     expect(perMl(p.sizes[0])!.toFixed(2)).toBe("4.33");
