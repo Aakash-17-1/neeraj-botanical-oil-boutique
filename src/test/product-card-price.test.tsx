@@ -53,4 +53,15 @@ describe("Product card pricing", () => {
     expect(screen.getByText("· 60 ml")).toBeInTheDocument();
     expect(screen.queryByText("₹170")).not.toBeInTheDocument();
   });
+
+  it("opens the important Uses, Applications & Where to Use guide with Terms notice", () => {
+    card();
+
+    fireEvent.click(screen.getByRole("button", { name: /Uses & Where to Use/i }));
+
+    expect(screen.getByText(/^Where to Use$/)).toBeInTheDocument();
+    expect(screen.getByText(/Applications \(How to Use\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Important Safety & Terms Notice/i)).toBeInTheDocument();
+    expect(screen.getByText(/warm water bath/i)).toBeInTheDocument();
+  });
 });

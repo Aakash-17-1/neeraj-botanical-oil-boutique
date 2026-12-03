@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BUSINESS } from "@/data/catalog";
 import { PageHeader } from "@/components/Layout";
 import { metaFor } from "@/components/InfoPage";
+import { AllOilsGuideDialog } from "@/components/UsesGuideDialog";
 
 export const Route = createFileRoute("/terms")({
   head: () => metaFor("/terms", "Terms & Conditions — Neeraj Essential Oil", "Terms for ordering from Neeraj Essential Oil, governed by the laws of India with jurisdiction in Tamil Nadu."),
@@ -21,7 +22,17 @@ export const Route = createFileRoute("/terms")({
           ["Limitation of liability", "To the extent permitted by law, Neeraj Essential Oil is not liable for indirect or consequential loss arising from use of the products or this website. Our total liability is limited to the amount paid for the product concerned."],
           ["Governing law", "These terms are governed by the laws of India, and courts in Tamil Nadu have jurisdiction."],
           ["Contact", `${BUSINESS.legalName}, ${BUSINESS.address}. Email: ${BUSINESS.email}`],
-        ].map(([h, t]) => <section key={h}><h2 className="text-lg">{h}</h2><p className="mt-1">{t}</p></section>)}
+        ].map(([h, t]) => (
+          <section key={h}>
+            <h2 className="text-lg">{h}</h2>
+            <p className="mt-1">{t}</p>
+            {h === "Product use" && (
+              <div className="mt-3">
+                <AllOilsGuideDialog label="Important: Check Uses, Applications & Where to Use for All Oils" />
+              </div>
+            )}
+          </section>
+        ))}
       </div>
     </>
   ),

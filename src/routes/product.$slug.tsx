@@ -6,6 +6,7 @@ import { PRODUCTS, SAFETY, bestValueIndex, bottleImageForSize, getProduct, inr, 
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductCard, SectionTitle } from "@/components/ProductCard";
+import { ProductUsesDialog } from "@/components/UsesGuideDialog";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/product/$slug")({
   notFoundComponent: () => <div className="container-x py-20 text-center"><h1 className="text-2xl">Product not found</h1><Link to="/shop" className="btn btn-primary mt-4">Back to shop</Link></div>,
 });
 
-const TABS = ["Description", "Uses", "How to Use", "Safety"] as const;
+const TABS = ["Uses & Where to Use", "Applications", "Safety & Terms", "Description"] as const;
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
@@ -42,9 +43,10 @@ function ProductPage() {
   const { add } = useCart();
   const [si, setSi] = useState(0);
   const [qty, setQty] = useState(1);
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Description");
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Uses & Where to Use");
   const size = p.sizes[si];
   const best = bestValueIndex(p);
+  const steps = p.applications && p.applications.length > 0 ? p.applications : [p.howTo];
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category && x.needs.some((n) => p.needs.includes(n))).slice(0, 4);
   const acc = PRODUCTS.filter((x) => (x.oilSlug === p.slug || x.slug === "essential-oil-diffuser") && x.slug !== p.slug);
   const msg = `Hello, I would like to order:\n${p.name} (${size.label}) × ${qty}${size.price != null ? ` — ${inr(size.price * qty)}` : ""}`;
@@ -67,6 +69,17 @@ function ProductPage() {
           <p className="mt-4 text-foreground/80">{p.description}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {p.needs.map((n) => { const l = NEEDS.find((x) => x.id === n)?.label; return l ? <span key={n} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-forest">{l}</span> : null; })}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-gold/70 bg-gold-soft/30 p-3.5">
+            <ProductUsesDialog p={p} triggerLabel="Important: Check Uses, Applications & Where to Use" />
+            <p className="mt-2 text-center text-xs text-forest/85">
+              Please check where and how to use before ordering —{" "}
+              <Link to="/terms" className="font-semibold underline decoration-gold underline-offset-2">
+                Terms &amp; Conditions
+              </Link>{" "}
+              apply.
+            </p>
           </div>
 
           {p.sizes.length > 1 && (
@@ -122,13 +135,40 @@ function ProductPage() {
           {TABS.map((t) => <button key={t} onClick={() => setTab(t)} className={`shrink-0 border-b-2 px-4 py-3 text-sm font-medium ${tab === t ? "border-gold text-forest" : "border-transparent text-muted-foreground"}`}>{t}</button>)}
         </div>
         <div className="max-w-3xl py-5 text-sm leading-relaxed text-foreground/85">
+          {tab === "Uses & Where to Use" && (
+            <div className="space-y-4">
+              {p.whereToUse && (
+                <div className="rounded-xl border border-gold/60 bg-gold-soft/30 p-3.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-forest">Where to Use</p>
+                  <p className="mt-1 font-medium text-forest-deep">{p.whereToUse}</p>
+                </div>
+              )}
+              <div>
+                <p className="mb-2 font-semibold text-forest">Traditionally used for</p>
+                <ul className="list-disc space-y-1.5 pl-5">{p.uses.map((u) => <li key={u}>{u}</li>)}</ul>
+              </div>
+            </div>
+          )}
+          {tab === "Applications" && (
+            <>
+              <p className="mb-2 font-semibold text-forest">Applications (How to Use)</p>
+              <ol className="list-decimal space-y-2 pl-5">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+              {p.howToImage && <img src={p.howToImage} alt={`How to use ${p.name}`} loading="lazy" className="mt-4 h-auto max-h-[420px] max-w-full rounded-xl object-contain" />}
+            </>
+          )}
+          {tab === "Safety & Terms" && (
+            <div className="space-y-3">
+              <ul className="list-disc space-y-1.5 pl-5">{SAFETY.map((u) => <li key={u}>{u}</li>)}<li>Not a substitute for medical advice.</li></ul>
+              <p className="text-xs text-muted-foreground">
+                Read our full{" "}
+                <Link to="/terms" className="font-semibold text-forest underline decoration-gold underline-offset-2">
+                  Terms &amp; Conditions
+                </Link>{" "}
+                before use.
+              </p>
+            </div>
+          )}
           {tab === "Description" && <p>{p.description}</p>}
-          {tab === "Uses" && <><p className="mb-2 font-semibold text-forest">Traditionally used for</p><ul className="list-disc space-y-1 pl-5">{p.uses.map((u) => <li key={u}>{u}</li>)}</ul></>}
-          {tab === "How to Use" && <>
-            <p>{p.howTo}</p>
-            {p.howToImage && <img src={p.howToImage} alt={`How to use ${p.name}`} loading="lazy" className="mt-4 h-auto max-h-[420px] max-w-full rounded-xl object-contain" />}
-          </>}
-          {tab === "Safety" && <ul className="list-disc space-y-1 pl-5">{SAFETY.map((u) => <li key={u}>{u}</li>)}<li>Not a substitute for medical advice.</li></ul>}
         </div>
       </div>
 

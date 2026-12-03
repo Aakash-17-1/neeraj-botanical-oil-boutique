@@ -153,4 +153,25 @@ describe("store updates", () => {
     expect(BUSINESS.googleReviewUrl).toBe("https://share.google/edmICxOfJvDRivvFF");
     expect(BUSINESS.upiId).toBe("neerajessentialoil4433@okicici");
   });
+
+  it("populates authentic uses, applications and whereToUse for all essential and aroma oils without cure claims", () => {
+    const slugs = [
+      "eucalyptus", "eucalyptus-double-distilled", "gaultheria", "lemon-grass", "citriodora",
+      "almond", "java-citronella", "clove", "heena", "olive", "camphor",
+      "tea-tree", "peppermint", "sandalwood", "rosemary", "lavender",
+    ];
+    for (const slug of slugs) {
+      const p = getProduct(slug)!;
+      expect(p.uses.length).toBeGreaterThanOrEqual(2);
+      expect(p.applications && p.applications.length).toBeGreaterThanOrEqual(1);
+      expect(p.whereToUse && p.whereToUse.length).toBeGreaterThan(15);
+      const combined = `${p.uses.join(" ")} ${p.howTo} ${(p.applications ?? []).join(" ")} ${p.whereToUse ?? ""}`;
+      expect(combined).not.toMatch(/alzheimer|\bcures?\b/i);
+    }
+    expect(getProduct("gaultheria")!.applications?.join(" ")).toMatch(/2 to 3 drops.*coconut oil/i);
+    expect(getProduct("citriodora")!.applications?.join(" ")).toMatch(/100 ml/i);
+    expect(getProduct("rosemary")!.applications?.join(" ")).toMatch(/5 drops/i);
+    expect(getProduct("peppermint")!.applications?.join(" ")).toMatch(/lavender/i);
+    expect(getProduct("lavender")!.applications?.join(" ")).toMatch(/mattress/i);
+  });
 });

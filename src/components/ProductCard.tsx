@@ -5,13 +5,20 @@ import { toast } from "sonner";
 import { bottleImageForSize, inr, waLink, type Product } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "./ProductImage";
+import { AllOilsGuideDialog, ProductUsesDialog } from "./UsesGuideDialog";
 
 export function UsesHintBanner() {
   return (
-    <p className="mb-4 flex items-center justify-center gap-2 rounded-xl border border-forest/15 bg-secondary/70 px-3 py-2 text-center text-xs font-medium text-forest sm:text-sm">
-      <Info className="h-4 w-4 shrink-0 text-gold" />
-      <span>Tap any oil to see what it is used for and how to use it.</span>
-    </p>
+    <div className="mb-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-gold/60 bg-secondary/80 px-4 py-3 text-center sm:flex-row sm:text-left">
+      <p className="flex items-center gap-2 text-xs font-medium text-forest sm:text-sm">
+        <Info className="h-4 w-4 shrink-0 text-gold" />
+        <span>Important: Check uses, applications &amp; where to use before ordering (see Terms &amp; Conditions).</span>
+      </p>
+      <AllOilsGuideDialog
+        label="Important: Uses & Where to Use"
+        className="btn btn-gold shrink-0 !min-h-10 !px-4 !py-2 !text-xs sm:!text-sm"
+      />
+    </div>
   );
 }
 
@@ -32,10 +39,10 @@ export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: 
           </span>
         )}
         <span
-          className={`pointer-events-none absolute inset-x-1 bottom-1.5 z-[2] mx-auto flex w-fit max-w-[calc(100%-0.5rem)] items-center justify-center gap-1 rounded-full bg-forest/80 px-2 py-1 text-[9.5px] font-medium leading-tight text-cream backdrop-blur-[2px] sm:inset-x-1.5 sm:px-2.5 sm:text-[11px] ${pulseHint ? "uses-pill-pulse" : ""}`}
+          className={`pointer-events-none absolute inset-x-1 bottom-1.5 z-[2] mx-auto flex w-fit max-w-[calc(100%-0.5rem)] items-center justify-center gap-1 rounded-full bg-forest/85 px-2 py-1 text-[10px] font-medium leading-tight text-cream backdrop-blur-[2px] sm:inset-x-1.5 sm:px-2.5 sm:text-[11px] ${pulseHint ? "uses-pill-pulse" : ""}`}
         >
           <Info className="h-3 w-3 shrink-0 text-gold-soft" />
-          <span className="uses-pill-default truncate">Tap for uses &amp; how to use</span>
+          <span className="uses-pill-default">Uses &amp; how to use</span>
           <span className="uses-pill-hover hidden">View uses</span>
         </span>
       </Link>
@@ -44,9 +51,7 @@ export function ProductCard({ p, pulseHint = false }: { p: Product; pulseHint?: 
           <h3 className="text-base leading-tight sm:text-lg">{p.name}</h3>
           {p.subtitle && <p className="truncate text-xs text-muted-foreground">({p.subtitle})</p>}
         </Link>
-        <Link to="/product/$slug" params={{ slug: p.slug }} className="inline-flex w-fit items-center gap-0.5 text-xs font-semibold text-gold hover:underline">
-          See uses and how to use &gt;
-        </Link>
+        <ProductUsesDialog p={p} compact triggerLabel="Uses & Where to Use" />
         {p.note && <p className="text-xs text-muted-foreground">{p.note}</p>}
         {p.mood && <p className="text-[11px] font-medium uppercase tracking-wider text-gold">{p.mood}</p>}
         {p.sizes.length > 1 && (
