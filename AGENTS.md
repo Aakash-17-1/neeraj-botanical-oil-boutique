@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- All catalogue, prices, combos, discounts and contact details live in src/data/catalog.ts so the owner's data is edited in one place.
+- All catalogue, prices, combos and contact details live in src/data/catalog.ts so the owner's data is edited in one place; discount tiers and shipping fees live in src/lib/order.ts.
 - Product-specific image-form metadata, artwork, and instruction imagery live on catalogue records; the shared ProductImage renderer preserves backdrops and applies consistent composition across cards, detail pages, combos, and cart previews.
 - Variant bottle photos are CDN pointer assets keyed by size on catalogue records; shared product views select the active cutout while preserving each ingredient backdrop.
 - Cart is client-only (localStorage) and orders are sent via a prefilled WhatsApp message; no backend is required.
