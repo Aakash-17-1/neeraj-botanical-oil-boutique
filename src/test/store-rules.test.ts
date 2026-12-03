@@ -10,6 +10,12 @@ describe("store rules", () => {
   it("lavender 10 ml is ₹150", () => {
     expect(getProduct("lavender")!.sizes[0]).toMatchObject({ ml: 10, price: 150 });
   });
+  it("lavender maps all five bottle sizes to their uploaded photos", () => {
+    const lavender = getProduct("lavender")!;
+    for (const ml of [10, 30, 60, 100, 200]) {
+      expect(lavender.variantImages?.[ml]?.endsWith(`lavender_${ml}ml.png`)).toBe(true);
+    }
+  });
   it("eucalyptus per-ml and 500 ml saving", () => {
     const p = getProduct("eucalyptus")!;
     expect(perMl(p.sizes[0])!.toFixed(2)).toBe("4.33");

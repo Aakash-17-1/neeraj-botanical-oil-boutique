@@ -245,7 +245,7 @@ export const PRODUCTS: Product[] = [
     needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, imageForm: "oil-bottle", variantImages: bottleImages.rosemary, comboEligible: true },
   { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.", uses: ["Restful aromatherapy before sleep", "Perfumery", "Skin-care blends"], howTo: "Diffuse in the evening, or add a drop to your pillow.",
-    needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, imageForm: "oil-bottle", comboEligible: true },
+    needs: ["relax", "skin", "home"], sizes: sz(AR, [150, 420, 800, 1300, 2400]), backdrop: lavender, imageForm: "oil-bottle", variantImages: bottleImages.lavender, comboEligible: true },
   { slug: "rose-water", name: "Natural Rose Water", subtitle: "120 ml", category: "wellness", mood: "Fresh and Hydrating",
     description: "A refreshing rose water for a soothing feel on skin, a gentle fragrance, and everyday skin and hair care.",
     uses: ["Refreshing the face and neck", "Everyday skin cleansing and hydration", "Natural skin and hair conditioning"],
