@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AlertTriangle, BookOpen, CheckCircle2, MapPin, ShieldAlert } from "lucide-react";
-import { PRODUCTS, SAFETY, type Product } from "@/data/catalog";
+import { PRODUCTS, SPRAY_PEN_MODE_LABELS, safetyForProduct, type Product } from "@/data/catalog";
 import {
   Dialog,
   DialogContent,
@@ -15,6 +15,7 @@ const GUIDE_OILS = PRODUCTS.filter((p) => p.category === "essential" || p.catego
 
 function OilGuideBody({ p, onClose }: { p: Product; onClose?: () => void }) {
   const steps = p.applications && p.applications.length > 0 ? p.applications : [p.howTo];
+  const productSafety = safetyForProduct(p);
   return (
     <div className="space-y-4 text-sm leading-relaxed text-foreground/90">
       {p.whereToUse && (
@@ -24,6 +25,7 @@ function OilGuideBody({ p, onClose }: { p: Product; onClose?: () => void }) {
             Where to Use
           </p>
           <p className="mt-1 font-medium text-forest-deep">{p.whereToUse}</p>
+          {p.sprayPenMode && <p className="mt-2 text-xs font-bold uppercase tracking-wide text-gold">{SPRAY_PEN_MODE_LABELS[p.sprayPenMode]}</p>}
         </div>
       )}
 
@@ -65,7 +67,7 @@ function OilGuideBody({ p, onClose }: { p: Product; onClose?: () => void }) {
           Important Safety &amp; Terms Notice
         </p>
         <ul className="mt-1.5 list-disc space-y-1 pl-4 text-foreground/85">
-          {SAFETY.map((s) => (
+          {productSafety.map((s) => (
             <li key={s}>{s}</li>
           ))}
           <li>These oils are traditionally used and are not a substitute for professional medical advice.</li>

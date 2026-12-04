@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Minus, Plus, ShoppingBag, MessageCircle } from "lucide-react";
-import { PRODUCTS, SAFETY, bestValueIndex, bottleImageForSize, getProduct, inr, perMl, savingVsSmallest, waLink, NEEDS } from "@/data/catalog";
+import { PRODUCTS, SPRAY_PEN_MODE_LABELS, bestValueIndex, bottleImageForSize, getProduct, inr, perMl, safetyForProduct, savingVsSmallest, waLink, NEEDS } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductCard, SectionTitle } from "@/components/ProductCard";
@@ -47,6 +47,7 @@ function ProductPage() {
   const size = p.sizes[si];
   const best = bestValueIndex(p);
   const steps = p.applications && p.applications.length > 0 ? p.applications : [p.howTo];
+  const productSafety = safetyForProduct(p);
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category && x.needs.some((n) => p.needs.includes(n))).slice(0, 4);
   const acc = PRODUCTS.filter((x) => (x.oilSlug === p.slug || x.slug === "essential-oil-diffuser") && x.slug !== p.slug);
   const msg = `Hello, I would like to order:\n${p.name} (${size.label}) × ${qty}${size.price != null ? ` — ${inr(size.price * qty)}` : ""}`;
@@ -143,6 +144,7 @@ function ProductPage() {
                 <div className="rounded-xl border border-gold/60 bg-gold-soft/30 p-3.5">
                   <p className="text-xs font-bold uppercase tracking-wider text-forest">Where to Use</p>
                   <p className="mt-1 font-medium text-forest-deep">{p.whereToUse}</p>
+                  {p.sprayPenMode && <p className="mt-2 text-xs font-bold uppercase tracking-wide text-gold">{SPRAY_PEN_MODE_LABELS[p.sprayPenMode]}</p>}
                 </div>
               )}
               <div>
@@ -160,7 +162,7 @@ function ProductPage() {
           )}
           {tab === "Safety & Terms" && (
             <div className="space-y-3">
-              <ul className="list-disc space-y-1.5 pl-5">{SAFETY.map((u) => <li key={u}>{u}</li>)}<li>Not a substitute for medical advice.</li></ul>
+              <ul className="list-disc space-y-1.5 pl-5">{productSafety.map((u) => <li key={u}>{u}</li>)}{p.category !== "pens" && <li>Not a substitute for medical advice.</li>}</ul>
               <p className="text-xs text-muted-foreground">
                 Read our full{" "}
                 <Link to="/terms" className="font-semibold text-forest underline decoration-gold underline-offset-2">

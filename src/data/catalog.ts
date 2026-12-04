@@ -175,6 +175,8 @@ export type Product = {
   howToImage?: string;
   oilSlug?: string;
   comboEligible?: boolean;
+  /** Spray-pen-only guidance: never infer body application from an oil's traditional uses. */
+  sprayPenMode?: "aromatic" | "direct" | "label-directed";
 };
 
 const bottleImages = {
@@ -456,7 +458,186 @@ export const PRODUCTS: Product[] = [
     image: roseWaterArtwork.url, imagePresentation: "full-artwork", howToImage: roseWaterHowTo.url },
 ];
 
-// Spray pens — all 10 ml. Edit prices here.
+// Spray pens — all 10 ml. Prices, sizes and owner-supplied images remain unchanged.
+export const SPRAY_PEN_FEATURES = [
+  { id: "refill", label: "Easy to refill and reuse" },
+  { id: "carry", label: "Easy to carry" },
+  { id: "portable", label: "Portable spray format" },
+  { id: "powerful", label: "Powerful oil spray" },
+  { id: "pure", label: "Pure essential and aroma oils" },
+  { id: "quality", label: "Quality & certificates", detail: "Ask Neeraj for the available quality documentation. No specific certification is claimed here." },
+  { id: "gift", label: "Perfect gift set" },
+  { id: "multi", label: "Multi-purpose use" },
+  { id: "mobile", label: "Mobile-holder spray" },
+  { id: "odour", label: "Organic odour spray" },
+] as const;
+
+export const SPRAY_PEN_SAFETY = [
+  "Inflammable: keep away from heat, sparks, open flames and smoking.",
+  "Keep away from children.",
+  "Do not swallow. Use only externally or aromatically as directed for the individual pen.",
+  "Do not spray into the eyes, nose or mouth. Cover the eyes fully before any forehead application.",
+  "For direct skin application, patch test first and stop use if irritation occurs.",
+  "Traditional wellness information only; not a treatment, cure or substitute for professional medical care.",
+];
+
+export const SPRAY_PEN_MODE_LABELS = {
+  aromatic: "Aromatic surroundings only",
+  direct: "Direct application — follow the specific steps",
+  "label-directed": "Label-directed use — no direct spray method supplied",
+} as const;
+
+export const safetyForProduct = (p: Product) => p.category === "pens" ? SPRAY_PEN_SAFETY : SAFETY;
+
+type SprayPenContent = {
+  description: string;
+  uses: string[];
+  applications: string[];
+  whereToUse: string;
+  sprayPenMode: NonNullable<Product["sprayPenMode"]>;
+};
+
+const aromaticApplication = [
+  "Use for aromatic surroundings only: spray into the air or onto a handkerchief. Do not spray directly onto skin, face or body.",
+];
+
+const sprayPenContent: Record<string, SprayPenContent> = {
+  eucalyptus: {
+    description: "A portable 10 ml Eucalyptus oil spray pen with a fresh, clearing aroma for surroundings and traditional seasonal comfort.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional comfort during headaches, colds and body pain",
+      "Traditional comfort for rheumatism-related discomfort",
+      "Traditional comfort during mild fever and throat pain",
+      "Traditional comfort for chest congestion",
+      "Sanitising surroundings",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. The poster supplies no direct skin or body spray instructions for this pen.",
+    sprayPenMode: "aromatic",
+    // Verification hold: the poster's dengue mention is excluded pending owner and qualified medical verification.
+  },
+  gaultheria: {
+    description: "A portable 10 ml Gaultheria oil spray pen for traditional massage care of joints, muscles and specific areas of discomfort.",
+    uses: [
+      "Traditional comfort for joint pain",
+      "Traditional comfort for muscular pain",
+      "Traditional comfort for arthritis, rheumatic pain and knee pain",
+      "Traditional comfort for spondylosis-related discomfort",
+      "Traditional comfort for frozen shoulders",
+    ],
+    applications: [
+      "Apply a carrier oil to the affected area first, and then spray.",
+      "Massage gently.",
+      "Keep the affected area warm with clothing or a blanket, away from flames and heat sources.",
+    ],
+    whereToUse: "Direct external application on the affected area only after applying carrier oil. Keep away from the eyes and face.",
+    sprayPenMode: "direct",
+  },
+  "lemon-grass": {
+    description: "A portable 10 ml Lemon Grass oil spray pen with a bright, lemony aroma for refreshing surroundings and traditional relaxation.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional relaxation during stress",
+      "Traditional wellness support during anxiety or depression",
+      "Traditional comfort for joint pain",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto joints, skin or the body.",
+    sprayPenMode: "aromatic",
+  },
+  camphor: {
+    description: "A portable 10 ml Camphor oil spray pen with a crisp aroma for traditional cold-season comfort and evening relaxation.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional comfort for chest congestion",
+      "Traditional comfort during colds and body pain",
+      "Traditional sleep-related relaxation",
+      "Traditional comfort during headaches",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto the chest, skin or body.",
+    sprayPenMode: "aromatic",
+  },
+  "java-citronella": {
+    description: "A portable 10 ml Citronella oil spray pen for a fresh-smelling space and traditional insect-repellent use.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional insect-repellent use",
+      "Deodorising",
+      "Air freshening",
+      "Helping eliminate unpleasant odours",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray directly onto people, skin or the body.",
+    sprayPenMode: "aromatic",
+  },
+  heena: {
+    description: "A portable 10 ml Heena oil spray pen for traditional use during one-sided headaches and sinus-related discomfort.",
+    uses: [
+      "Traditional comfort for one-sided headaches",
+      "Traditional comfort for sinus-related discomfort",
+      "Traditional comfort for migraine-related discomfort",
+    ],
+    applications: ["Cover your eyes completely before spraying onto your forehead."],
+    whereToUse: "Direct external use on the forehead only after covering the eyes. Do not spray near uncovered eyes or elsewhere on the body.",
+    sprayPenMode: "direct",
+  },
+  "tea-tree": {
+    description: "A portable 10 ml Tea Tree oil spray pen presented for traditional skin-related care in a convenient spray format.",
+    uses: [
+      "Traditional soothing care for skin irritation",
+      "Traditional skin-related care",
+      "Traditional care for the appearance of acne scars",
+      "Traditional soothing care after insect bites",
+      "Traditional skin care around minor wounds",
+    ],
+    applications: [
+      "Use only as directed on the product label. The supplied poster lists skin-care uses but gives no direct spray application method; do not spray onto skin or wounds until directions are confirmed.",
+    ],
+    whereToUse: "Label-directed use only. No direct skin, wound or body spray instructions were supplied for this pen.",
+    sprayPenMode: "label-directed",
+  },
+  rosemary: {
+    description: "A portable 10 ml Rosemary oil spray pen with a herbal aroma for traditional alertness, calm and memory-related wellness.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional support for alertness",
+      "Traditional calming use",
+      "Traditional memory-related wellness",
+      "Traditional hair-growth wellness",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto the scalp, hair, skin or body.",
+    sprayPenMode: "aromatic",
+  },
+  peppermint: {
+    description: "A portable 10 ml Peppermint oil spray pen with a cooling aroma for traditional comfort and muscle relaxation.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional natural pain-relief use",
+      "Traditional muscle relaxation",
+      "Cooling effect",
+    ],
+    applications: ["Cover your eyes completely before spraying onto your forehead."],
+    whereToUse: "Direct external use on the forehead only after covering the eyes. Do not spray near uncovered eyes or elsewhere on the body.",
+    sprayPenMode: "direct",
+  },
+  lavender: {
+    description: "A portable 10 ml Lavender oil spray pen with a gentle aroma for traditional relaxation, rest and insect-repellent use.",
+    uses: [
+      "Aromatic surroundings",
+      "Traditional insect-repellent use",
+      "Traditional relaxation",
+      "Traditional sleep-related relaxation",
+      "Traditional wellness support during stress and anxiety",
+    ],
+    applications: aromaticApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray directly onto skin or the body.",
+    sprayPenMode: "aromatic",
+  },
+};
+
 const penOils: [string, string, number, string][] = [
   ["Camphor", "camphor", 80, img_camphor_pen], ["Citriodora", "citriodora", 110, img_citriodora_pen], ["Citronella", "java-citronella", 110, img_citronella_pen],
   ["Eucalyptus", "eucalyptus", 80, img_eucalyptus_pen], ["Gaultheria", "gaultheria", 80, img_gaultheria_pen], ["Henna", "heena", 110, img_henna_pen],
@@ -465,10 +646,16 @@ const penOils: [string, string, number, string][] = [
 ];
 for (const [n, oil, price, image] of penOils) {
   const base = PRODUCTS.find((p) => p.slug === oil)!;
+  const content = sprayPenContent[oil] ?? {
+    description: `A pocket-size 10 ml ${n} oil spray pen in a portable, easy-to-carry format.`,
+    uses: base.uses,
+    applications: ["Use only as directed on the product label. No direct skin, scalp, face or body spray instructions were supplied for this pen."],
+    whereToUse: "Label-directed use only. Do not spray onto skin, scalp, face or body unless specific product directions confirm it.",
+    sprayPenMode: "label-directed" as const,
+  };
   PRODUCTS.push({ slug: `${oil}-spray-pen`, name: `${n} Spray Pen`, subtitle: "10 ml", category: "pens", oilSlug: oil, mood: base.mood,
-    description: `A pocket-size 10 ml spray pen of ${n} oil. Pocket-size relief. Spray and go.`, uses: base.uses, howTo: "Spray lightly on a handkerchief or pulse points away from the eyes.",
-    applications: ["Spray 1–2 spritzes onto a handkerchief, collar or pulse points away from the eyes."],
-    whereToUse: "External & aromatic use only: handkerchief, clothing collar, or pulse points (keep away from eyes).",
+    description: content.description, uses: content.uses, howTo: content.applications.join(" "), applications: content.applications,
+    whereToUse: content.whereToUse, sprayPenMode: content.sprayPenMode,
     needs: base.needs, sizes: [{ label: "10 ml", ml: 10, price }], backdrop: base.backdrop, image, imageForm: "spray-pen" });
 }
 // Eucalyptus roll-on: single ₹80, or the 5-piece offer at ₹350 (regular ₹400).
