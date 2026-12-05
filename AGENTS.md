@@ -35,6 +35,7 @@ use the editor.
 - Cart/customer details remain client-only and WhatsApp handles order sharing; a narrow public reservation RPC supplies atomic, idempotent global order references so shoppers cannot receive duplicate numbers.
 - Resolve gift-box variants by explicit volume rather than array position so catalogue display order cannot change box contents, photos or pricing.
 - Reconcile legacy gift-box cart lines through the dedicated gift-box helper while leaving individual product lines untouched, preventing obsolete box contents from reaching payment.
+- Refresh the owner's explicitly repriced bottled oils from catalogue variants on cart restore, and refresh custom-box totals through the gift-box helper; preserve pending payment snapshots and unrelated product prices to avoid stale checkout charges or altering started payments.
 - Share bottled Eucalyptus usage fields between both distillations so their guidance stays aligned while descriptions and prices remain independent.
 - Generate reward milestones and policy copy from order-rule exports to keep cart promises, checkout charges and shipping terms consistent.
 - tsconfig has noUncheckedIndexedAccess and exactOptionalPropertyTypes off to keep catalogue code simple.

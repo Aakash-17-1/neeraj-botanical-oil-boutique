@@ -23,8 +23,8 @@ export function reconcileGiftBoxes(items: CartItem[]) {
       if (isCurrent) return [item];
       return [{ ...item, key: expectedKey, name: curated.name, variant: "30 ml gift box", unitPrice: expectedPrice, image: bottleImageForSize(first.product, 30) ?? first.product.backdrop, contents: expectedContents }];
     }
-    if (item.key.includes("30ml-v2") || item.slug !== "build-your-own-box") return [item];
-    const slugs = item.key.split("|")[1]?.split("+") ?? [];
+    if (item.slug !== "build-your-own-box") return [item];
+    const slugs = item.key.split("|")[item.key.includes("30ml-v2") ? 2 : 1]?.split("+") ?? [];
     const selected = giftBoxProducts().filter((product) => slugs.includes(product.slug));
     const first = selected[0];
     if (!first || selected.length !== 3) return [];

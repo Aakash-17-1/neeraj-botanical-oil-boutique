@@ -5,7 +5,7 @@ import { makeOrderId, isValidMobile, isValidPin, upiUri } from "@/lib/order";
 
 describe("store rules", () => {
   it("eucalyptus prices match the catalogue", () => {
-    expect(getProduct("eucalyptus")!.sizes.map((s) => s.price)).toEqual([130, 220, 350, 680, 1500]);
+    expect(getProduct("eucalyptus")?.sizes.map((s) => s.price)).toEqual([120, 200, 300, 570, 1300]);
   });
   it("lavender 10 ml is ₹150", () => {
     expect(getProduct("lavender")!.sizes[0]).toMatchObject({ ml: 10, price: 150 });
@@ -21,11 +21,12 @@ describe("store rules", () => {
     expect(lg.variantImages?.[200]?.endsWith("lemon-grass_200ml.png")).toBe(true);
   });
   it("eucalyptus per-ml and 500 ml saving", () => {
-    const p = getProduct("eucalyptus")!;
-    expect(perMl(p.sizes[0])!.toFixed(2)).toBe("4.33");
-    expect(perMl(p.sizes[2])).toBe(3.5);
-    expect(perMl(p.sizes[4])).toBe(3);
-    expect(savingVsSmallest(p, 4)).toBe(31);
+    const p = getProduct("eucalyptus");
+    if (!p) throw new Error("Missing eucalyptus");
+    expect(perMl(p.sizes[0])?.toFixed(2)).toBe("4.00");
+    expect(perMl(p.sizes[2])).toBe(3);
+    expect(perMl(p.sizes[4])).toBe(2.6);
+    expect(savingVsSmallest(p, 4)).toBe(35);
     expect(bestValueIndex(p)).toBe(4);
   });
   it("diffuser is ₹150", () => {
@@ -156,7 +157,7 @@ describe("store updates", () => {
     });
     expect(dd.description).toMatch(/distillation fractionating unit.*colourless.*stronger aroma/i);
     expect(dd.sizes.map((s) => s.ml)).toEqual([30, 60, 100, 200, 500]);
-    expect(dd.sizes.map((s) => s.price)).toEqual([150, 280, 450, 850, 2000]);
+    expect(dd.sizes.map((s) => s.price)).toEqual([140, 240, 380, 720, 1600]);
     for (const ml of [30, 60, 100, 200, 500]) {
       expect(dd.variantImages?.[ml]?.endsWith(`eucalyptus-dd_${ml}ml.png`)).toBe(true);
     }

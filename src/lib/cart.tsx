@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { reconcileGiftBoxes } from "@/lib/gift-box";
+import { getProduct } from "@/data/catalog";
 
 export type CartItem = {
   key: string;
@@ -36,6 +37,23 @@ export function cartSubtotal(items: CartItem[]) {
   return items.reduce((s, i) => s + (i.unitPrice ?? 0) * i.qty, 0);
 }
 
+/** Refresh only the owner's repriced oils; pending payment orders remain snapshots. */
+export function reconcileOilPrices(items: CartItem[]) {
+  const repriced = new Set(["eucalyptus", "eucalyptus-double-distilled", "gaultheria", "lemon-grass", "clove", "citriodora", "java-citronella", "heena"]);
+  return items.map((item) => {
+    if (item.kind !== "product") return item;
+    if (item.slug === "heena-spray-pen") {
+      const pen = getProduct(item.slug);
+      return pen ? { ...item, name: pen.name } : item;
+    }
+    if (!repriced.has(item.slug)) return item;
+    const product = getProduct(item.slug);
+    const size = product?.sizes.find((variant) => variant.label === item.variant);
+    if (!product || !size) return item;
+    return { ...item, name: product.name, unitPrice: size.price };
+  });
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [gift, setGift] = useState({ on: false, message: "" });
@@ -48,10 +66,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (raw) {
         const d = JSON.parse(raw);
         const savedItems: CartItem[] = Array.isArray(d.items) ? d.items : [];
-        const updatedItems = reconcileGiftBoxes(savedItems);
+        const updatedBoxes = reconcileGiftBoxes(savedItems);
+        const updatedItems = reconcileOilPrices(updatedBoxes);
         setItems(updatedItems);
-        if (JSON.stringify(savedItems) !== JSON.stringify(updatedItems)) {
-          toast.info(updatedItems.length < savedItems.length ? "A saved gift box needs rebuilding with three available 30 ml oils." : "Your saved gift boxes now contain 30 ml bottles. Please review the updated total.");
+        if (JSON.stringify(savedItems) !== JSON.stringify(updatedBoxes)) {
+          toast.info(updatedBoxes.length < savedItems.length ? "A saved gift box needs rebuilding with three available 30 ml oils." : "Your saved gift boxes now use the current 30 ml bottles and prices. Please review the updated total.");
+        } else if (JSON.stringify(savedItems) !== JSON.stringify(updatedItems)) {
+          toast.info("Your saved cart now uses the current oil prices. Please review the updated total.");
         }
         setGift(d.gift ?? { on: false, message: "" });
         setCode(d.code ?? "");
@@ -66,7 +87,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add: Ctx["add"] = (item, qty = 1) =>
     setItems((prev) => {
       const ex = prev.find((p) => p.key === item.key);
-      if (ex) return prev.map((p) => (p.key === item.key ? { ...p, qty: p.qty + qty } : p));
+      if (ex) return reconcileOilPrices(prev.map((p) => (p.key === item.key ? { ...p, qty: p.qty + qty } : p)));
       return [...prev, { ...item, qty }];
     });
   const setQty = (key: string, qty: number) =>

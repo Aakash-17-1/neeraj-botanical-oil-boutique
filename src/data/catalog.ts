@@ -230,11 +230,11 @@ export const PRODUCTS: Product[] = [
   { slug: "eucalyptus", name: "Eucalyptus", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
     ...eucalyptusGuidance,
-    needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz(ES, [120, 200, 300, 570, 1300]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
   { slug: "eucalyptus-double-distilled", name: "Eucalyptus Double Distilled Oil", badge: "Double Distilled", note: "Rectified further in a distillation fractionating unit — colourless, with a stronger aroma.", category: "essential", mood: "Fresh and Clearing",
     description: "Eucalyptus crude oil is put in a distillation fractionating unit and rectified further to get Eucalyptus Double Distilled Oil, which is colourless and has a stronger aroma. Due to wastage after this process, the cost of the oil is higher than regular Eucalyptus Oil.",
     ...eucalyptusGuidance,
-    needs: ["cold", "joint"], sizes: sz(ES, [150, 280, 450, 850, 2000]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages["eucalyptus-double-distilled"], comboEligible: true },
+    needs: ["cold", "joint"], sizes: sz(ES, [140, 240, 380, 720, 1600]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages["eucalyptus-double-distilled"], comboEligible: true },
   { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in diluted massage preparations.",
     uses: [
@@ -246,7 +246,7 @@ export const PRODUCTS: Product[] = [
       "Mix 2 to 3 drops of Gaultheria oil into 1 teaspoon of coconut oil and massage gently onto the area of pain.",
     ],
     whereToUse: "External use only (always diluted in coconut or carrier oil): knees, joints, neck, shoulders and sore muscles. Wash hands after applying.",
-    needs: ["joint"], sizes: sz(ES, [120, 160, 250, 470, 1000]), backdrop: gaultheria, imageForm: "oil-bottle", variantImages: bottleImages.gaultheria, comboEligible: true },
+    needs: ["joint"], sizes: sz(ES, [100, 180, 220, 400, 800]), backdrop: gaultheria, imageForm: "oil-bottle", variantImages: bottleImages.gaultheria, comboEligible: true },
   { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: [
@@ -261,7 +261,7 @@ export const PRODUCTS: Product[] = [
       "Aromatherapy: add 4 to 6 drops to a diffuser with water to freshen rooms.",
     ],
     whereToUse: "Traditional boiled tea (2 drops, subject to safety guidance), diluted topical massage on sore areas, or room diffuser.",
-    needs: ["home", "relax"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: lemongrass, imageForm: "oil-bottle", variantImages: bottleImages["lemon-grass"], comboEligible: true },
+    needs: ["home", "relax"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: lemongrass, imageForm: "oil-bottle", variantImages: bottleImages["lemon-grass"], comboEligible: true },
   { slug: "citriodora", name: "Citriodora", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: [
@@ -275,7 +275,7 @@ export const PRODUCTS: Product[] = [
       "Massage the blended oil gently into the scalp and hair roots.",
     ],
     whereToUse: "For external use only: scalp and hair, always blended into your regular hair oil (1 tsp per 100 ml).",
-    needs: ["hair"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citriodora, imageForm: "oil-bottle", variantImages: bottleImages.citriodora, comboEligible: true },
+    needs: ["hair"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: citriodora, imageForm: "oil-bottle", variantImages: bottleImages.citriodora, comboEligible: true },
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: [
@@ -304,7 +304,7 @@ export const PRODUCTS: Product[] = [
       "Mix with water and spray in rooms, kitchens and A/C cabinets to help keep mosquitoes and house flies away.",
     ],
     whereToUse: "For external & room use only: cotton balls in toilets, living rooms, cars and utility areas; diluted water spray for rooms, kitchens and A/C cabinets.",
-    needs: ["insect", "home"], sizes: sz(ES, [140, 200, 350, 650, 1600]), backdrop: citronella, imageForm: "oil-bottle", variantImages: bottleImages["java-citronella"], comboEligible: true },
+    needs: ["insect", "home"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: citronella, imageForm: "oil-bottle", variantImages: bottleImages["java-citronella"], comboEligible: true },
   { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: [
@@ -318,7 +318,7 @@ export const PRODUCTS: Product[] = [
       "Mix a tiny amount with your regular toothpaste while brushing to support teeth and gums and help lift surface stains.",
     ],
     whereToUse: "Localised dental use only: affected tooth via cotton ball or mixed lightly with toothpaste. Do not swallow; consult a dentist for persistent pain.",
-    needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, imageForm: "oil-bottle", variantImages: bottleImages.clove, comboEligible: true },
+    needs: ["dental"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: clove, imageForm: "oil-bottle", variantImages: bottleImages.clove, comboEligible: true },
   { slug: "heena", name: "Heena Oil", category: "essential", mood: "Cool and Calming",
     description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, with a fresh, cooling aroma.",
     uses: [
@@ -331,7 +331,7 @@ export const PRODUCTS: Product[] = [
       "Add 1 drop to hot water for aromatic use.",
     ],
     whereToUse: "External & aromatic use only: temples / side of the head (strictly away from eyes) and hot water steam inhalation.",
-    needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, imageForm: "oil-bottle", variantImages: bottleImages.heena, comboEligible: true },
+    needs: ["cold", "relax"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: heena, imageForm: "oil-bottle", variantImages: bottleImages.heena, comboEligible: true },
   { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: [
@@ -567,7 +567,7 @@ const sprayPenContent: Record<string, SprayPenContent> = {
 
 const penOils: [string, string, number, string][] = [
   ["Camphor", "camphor", 80, img_camphor_pen], ["Citriodora", "citriodora", 110, img_citriodora_pen], ["Citronella", "java-citronella", 110, img_citronella_pen],
-  ["Eucalyptus", "eucalyptus", 80, img_eucalyptus_pen], ["Gaultheria", "gaultheria", 80, img_gaultheria_pen], ["Henna", "heena", 110, img_henna_pen],
+  ["Eucalyptus", "eucalyptus", 80, img_eucalyptus_pen], ["Gaultheria", "gaultheria", 80, img_gaultheria_pen], ["Heena", "heena", 110, img_henna_pen],
   ["Lavender", "lavender", 170, img_lavender_pen], ["Lemon Grass", "lemon-grass", 110, img_lemongrass_pen], ["Peppermint", "peppermint", 170, img_peppermint_pen],
   ["Rosemary", "rosemary", 170, img_rosemary_pen], ["Tea Tree", "tea-tree", 170, img_teatree_pen],
 ];
