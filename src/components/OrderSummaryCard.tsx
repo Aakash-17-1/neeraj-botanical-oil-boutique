@@ -30,7 +30,7 @@ export function OrderSummaryCard({ o, allowEdit }: { o: PendingOrder; allowEdit?
         <ul className="mt-2 divide-y text-sm">
           {o.items.map((i) => (
             <li key={i.key} className="flex justify-between gap-3 py-2">
-              <span className="min-w-0">{i.name} ({i.variant}) × {i.qty}</span>
+              <span className="min-w-0">{i.name} ({i.variant}) × {i.qty}{i.contents && <span className="mt-1 block text-xs text-muted-foreground">{i.contents.join(" · ")}</span>}</span>
               <span className="shrink-0">{i.unitPrice != null ? inr(i.unitPrice * i.qty) : "TBC"}</span>
             </li>
           ))}

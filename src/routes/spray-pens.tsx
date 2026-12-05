@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
-  BadgeCheck,
-  ClipboardList,
   Flower2,
   Gift,
-  Hand,
   Leaf,
   MessageCircle,
   RefreshCw,
@@ -19,7 +16,6 @@ import {
 import {
   PRODUCTS,
   SPRAY_PEN_FEATURES,
-  SPRAY_PEN_MODE_LABELS,
   SPRAY_PEN_SAFETY,
   waLink,
 } from "@/data/catalog";
@@ -27,7 +23,7 @@ import { ProductCard, SectionTitle } from "@/components/ProductCard";
 import { PageHeader } from "@/components/Layout";
 
 export const Route = createFileRoute("/spray-pens")({
-  head: () => ({ meta: [{ title: "Spray Pens & Accessories — Neeraj Essential Oil" }, { name: "description", content: "Pocket-size relief. Spray and go. 11 essential-oil spray pens, oil droppers, a Eucalyptus roll-on and a ₹150 diffuser." }, { property: "og:title", content: "Spray Pens & Accessories — Neeraj Essential Oil" }, { property: "og:description", content: "Pocket-size relief. Spray and go." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/spray-pens" }] }),
+  head: () => ({ meta: [{ title: "Spray Pens & Accessories — Neeraj Essential Oil" }, { name: "description", content: "Pocket-size fragrance. Spray and go. 11 essential-oil spray pens, oil droppers, a Eucalyptus roll-on and a ₹150 diffuser." }, { property: "og:title", content: "Spray Pens & Accessories — Neeraj Essential Oil" }, { property: "og:description", content: "Pocket-size fragrance. Spray and go." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: "/spray-pens" }] }),
   component: Pens,
 });
 
@@ -37,7 +33,6 @@ const FEATURE_ICONS: Record<string, LucideIcon> = {
   portable: SprayCan,
   powerful: Wind,
   pure: Leaf,
-  quality: BadgeCheck,
   gift: Gift,
   multi: Sparkles,
   mobile: Smartphone,
@@ -48,12 +43,10 @@ function Pens() {
   const pens = PRODUCTS.filter((p) => p.category === "pens");
   const acc = PRODUCTS.filter((p) => p.category === "accessories");
   const aromaticPens = pens.filter((p) => p.sprayPenMode === "aromatic");
-  const directPens = pens.filter((p) => p.sprayPenMode === "direct");
-  const labelDirectedPens = pens.filter((p) => p.sprayPenMode === "label-directed");
 
   return (
     <>
-      <PageHeader title="Spray Pens & Accessories" sub="Pocket-size relief. Spray and go." />
+      <PageHeader title="Spray Pens & Accessories" sub="Pocket-size fragrance. Spray and go." />
       <div className="container-x space-y-12 py-8">
         <section>
           <SectionTitle title="Spray Pens" sub="All 10 ml. Each pen matches one of our oils. Open its Uses & Where to Use guide before ordering." />
@@ -73,7 +66,6 @@ function Pens() {
                     <Icon className="h-5 w-5 text-gold" strokeWidth={1.7} />
                   </span>
                   <h3 className="mt-3 font-sans text-sm font-semibold leading-snug">{feature.label}</h3>
-                  {"detail" in feature && <p className="mt-2 text-left text-xs leading-relaxed text-muted-foreground">{feature.detail}</p>}
                 </article>
               );
             })}
@@ -81,11 +73,11 @@ function Pens() {
         </section>
 
         <section aria-labelledby="spray-pen-application-guide" className="space-y-5">
-          <SectionTitle title="Application & Safety" sub="The oil's traditional use does not automatically mean the spray pen can be applied to skin." />
-          <div id="spray-pen-application-guide" className="grid gap-4 lg:grid-cols-2">
+          <SectionTitle title="Application & Safety" sub="Use each spray pen only in the places specified below." />
+          <div id="spray-pen-application-guide" className="grid gap-4">
             <article className="rounded-2xl border border-forest/20 bg-secondary/60 p-5 sm:p-6">
               <h3 className="flex items-center gap-2 text-xl"><Wind className="h-5 w-5 text-gold" />Aromatic surroundings</h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/80">These pens are for room air or a handkerchief only. Do not spray them directly onto skin, hair, face or body.</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/80">All spray pens may be used in room air. Handkerchief use is limited to Eucalyptus and Camphor spray pens. Do not spray any pen directly onto skin, hair, face or body.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {aromaticPens.map((p) => (
                   <Link key={p.slug} to="/product/$slug" params={{ slug: p.slug }} className="rounded-full border border-forest/20 bg-card px-3 py-1.5 text-xs font-medium text-forest hover:border-gold">
@@ -95,34 +87,6 @@ function Pens() {
               </div>
             </article>
 
-            <article className="rounded-2xl border border-gold/50 bg-gold-soft/25 p-5 sm:p-6">
-              <h3 className="flex items-center gap-2 text-xl"><ClipboardList className="h-5 w-5 text-gold" />Label-directed varieties</h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/80">The poster supplies no direct spray method for these pens. Follow the product label and do not assume skin, scalp or wound application.</p>
-              <ul className="mt-4 space-y-2">
-                {labelDirectedPens.map((p) => (
-                  <li key={p.slug}>
-                    <Link to="/product/$slug" params={{ slug: p.slug }} className="font-semibold text-forest underline decoration-gold underline-offset-2">{p.name}</Link>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">{SPRAY_PEN_MODE_LABELS[p.sprayPenMode!]}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-
-          <div className="rounded-2xl border border-gold/60 bg-card p-5 shadow-soft sm:p-6">
-            <h3 className="flex items-center gap-2 text-xl"><Hand className="h-5 w-5 text-gold" />Direct application — only where specified</h3>
-            <p className="mt-2 text-sm text-muted-foreground">These instructions apply only to the named pen, not to the spray pen range generally.</p>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {directPens.map((p) => (
-                <article key={p.slug} className="rounded-xl bg-secondary/65 p-4">
-                  <h4 className="font-sans text-base font-bold">{p.name}</h4>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-foreground/85">
-                    {p.applications?.map((step) => <li key={step}>{step}</li>)}
-                  </ol>
-                  <Link to="/product/$slug" params={{ slug: p.slug }} className="mt-4 inline-flex text-xs font-semibold text-forest underline decoration-gold underline-offset-2">Read the full product guide</Link>
-                </article>
-              ))}
-            </div>
           </div>
 
           <div className="rounded-2xl border border-destructive/30 bg-card p-5 sm:p-6">
@@ -146,7 +110,7 @@ function Pens() {
         </section>
         <section>
           <SectionTitle title="Travel & Gifting Shelf" sub="Small sizes and pens that travel well." />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{["lavender-spray-pen", "eucalyptus-spray-pen", "peppermint", "lavender"].map((s) => <ProductCard key={s} p={PRODUCTS.find((p) => p.slug === s)!} />)}</div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{["lavender-spray-pen", "eucalyptus-spray-pen", "peppermint", "lavender"].map((s) => <ProductCard key={s} p={PRODUCTS.find((p) => p.slug === s) ?? PRODUCTS[0]} />)}</div>
           <div className="mt-4 text-center"><Link to="/combos" className="btn btn-outline">See Gift Boxes</Link></div>
         </section>
       </div>

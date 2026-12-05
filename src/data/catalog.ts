@@ -209,47 +209,37 @@ export const SAFETY = [
   "Consult a doctor if pregnant, nursing or under medical care.",
 ];
 
+const eucalyptusGuidance = {
+  uses: [
+    "Fresh aroma for aromatic surroundings",
+    "Traditional bath and massage preparations",
+    "Keeping insects away from living areas and deepening mehandi (henna) colour",
+  ],
+  howTo: "Use for room fragrance or on a handkerchief, dilute with a carrier oil for massage, or add to bath water or mehandi as directed.",
+  applications: [
+    "For aromatic use, use in room air or on a handkerchief; keep away from the eyes and face.",
+    "Dilute with a carrier oil before gently massaging the neck, chest or back.",
+    "Add a few drops to warm bath water for a fragrant bath.",
+    "Use as directed for a living-area spray, away from people, pets and food.",
+    "Add a few drops to mehandi (henna) paste for a darker colour.",
+  ],
+  whereToUse: "Room air or a handkerchief; diluted external massage on neck, chest and back; warm bath water; or mehandi paste. Avoid eyes and mucous membranes.",
+};
+
 export const PRODUCTS: Product[] = [
   { slug: "eucalyptus", name: "Eucalyptus", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
-    uses: [
-      "Traditional pain relief for headache, body pain and rheumatism",
-      "Comfort during seasonal cold, flu, mild fever, throat discomfort, dengue recovery, chest congestion and asthma",
-      "Keeping insects away from living areas and deepening mehandi (henna) colour",
-    ],
-    howTo: "Apply on the area of pain, neck, chest and back before sleep, add a few drops to warm bath water or boiling water for steam inhalation, spray diluted in living spaces, or mix a few drops into mehandi.",
-    applications: [
-      "Apply on the area of pain, neck, chest and back before retiring for sleep at night (dilute with a carrier oil on sensitive skin).",
-      "Add a few drops to warm water and bathe to relieve body pain and tiredness.",
-      "Add a few drops to boiling water and inhale the steam to ease cold and chest congestion.",
-      "Add a few drops to water and spray with a water pump in living areas to keep insects away.",
-      "Add a few drops to mehandi (henna) paste for a darker colour.",
-    ],
-    whereToUse: "External & aromatic use only: neck, chest, back, painful areas (diluted on sensitive skin), warm bath water, boiling water for steam inhalation, living-area spray, or mehandi paste.",
+    ...eucalyptusGuidance,
     needs: ["cold", "joint"], sizes: sz(ES, [130, 220, 350, 680, 1500]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
   { slug: "eucalyptus-double-distilled", name: "Eucalyptus Double Distilled Oil", badge: "Double Distilled", note: "Rectified further in a distillation fractionating unit — colourless, with a stronger aroma.", category: "essential", mood: "Fresh and Clearing",
     description: "Eucalyptus crude oil is put in a distillation fractionating unit and rectified further to get Eucalyptus Double Distilled Oil, which is colourless and has a stronger aroma. Due to wastage after this process, the cost of the oil is higher than regular Eucalyptus Oil.",
-    uses: [
-      "Traditional pain relief for headache, body pain and rheumatism",
-      "Comfort during seasonal cold, flu, mild fever, throat discomfort, dengue recovery, chest congestion and asthma",
-      "Keeping insects away from living areas and deepening mehandi (henna) colour",
-    ],
-    howTo: "Apply on the area of pain, neck, chest and back before sleep, add a few drops to warm bath water or boiling water for steam inhalation, spray diluted in living spaces, or mix a few drops into mehandi.",
-    applications: [
-      "Apply on the area of pain, neck, chest and back before retiring for sleep at night (dilute with a carrier oil on sensitive skin).",
-      "Add a few drops to warm water and bathe to relieve body pain and tiredness.",
-      "Add a few drops to boiling water and inhale the steam to ease cold and chest congestion.",
-      "Add a few drops to water and spray with a water pump in living areas to keep insects away.",
-      "Add a few drops to mehandi (henna) paste for a darker colour.",
-    ],
-    whereToUse: "External & aromatic use only: neck, chest, back, painful areas (diluted on sensitive skin), warm bath water, boiling water for steam inhalation, living-area spray, or mehandi paste.",
+    ...eucalyptusGuidance,
     needs: ["cold", "joint"], sizes: sz(ES, [150, 280, 450, 850, 2000]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages["eucalyptus-double-distilled"], comboEligible: true },
-  { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen / Joint Pain Oil", category: "essential", mood: "Warm and Soothing",
-    description: "Also known as Wintergreen Oil. Traditionally used in massage preparations for muscle and joint discomfort.",
+  { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen Oil", category: "essential", mood: "Warm and Soothing",
+    description: "Also known as Wintergreen Oil. Traditionally used in diluted massage preparations.",
     uses: [
-      "Relieving joint and muscular pain",
-      "Comforting arthritis, rheumatic pain and knee pain",
-      "Soothing spondylitis and frozen shoulders",
+      "Traditional diluted massage preparations",
+      "Gentle joint and muscle massage",
     ],
     howTo: "Add 2 to 3 drops in a teaspoon of coconut oil and apply gently on the area of pain.",
     applications: [
@@ -260,13 +250,13 @@ export const PRODUCTS: Product[] = [
   { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: [
-      "Traditional support for easing gastric discomfort, acidity and tension",
-      "Traditional wellness tonic and calming aroma",
+      "Freshening aromatic surroundings",
+      "Bright, lemony room fragrance",
       "Soothing localised body discomfort and freshening rooms",
     ],
     howTo: "Traditionally added as 2 drops while boiling tea with milk, sugar and tea powder, or applied diluted (2 to 5 drops) on a painful area twice daily, or diffused in rooms.",
     applications: [
-      "Traditional tea method: add 2 drops while boiling tea along with sugar, milk and tea powder for gastric comfort (consult a qualified professional before internal use).",
+      "Traditional tea method: add 2 drops while boiling tea along with sugar, milk and tea powder (consult a qualified professional before internal use).",
       "Topical massage: apply 2 to 5 drops diluted in a carrier oil on the painful area twice daily to ease discomfort.",
       "Aromatherapy: add 4 to 6 drops to a diffuser with water to freshen rooms.",
     ],
@@ -276,7 +266,7 @@ export const PRODUCTS: Product[] = [
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: [
       "Promoting healthy hair growth and shine",
-      "Helping prevent dandruff and reduce hair loss",
+      "Traditional hair-care blends",
       "Strengthening hair roots for nourished hair",
     ],
     howTo: "Add 1 teaspoon of Citriodora oil to 100 ml of your regular hair nourishing oil and massage onto the scalp.",
@@ -289,7 +279,7 @@ export const PRODUCTS: Product[] = [
   { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: [
-      "Helping clear pimples, scars, blackheads and fine lines",
+      "Everyday moisturising and skin care",
       "Soothing and nourishing sun-exposed skin for a smooth, soft feel",
       "Reducing the appearance of dark circles under the eyes and acting as a gentle carrier oil",
     ],
@@ -300,7 +290,7 @@ export const PRODUCTS: Product[] = [
       "Use as a mild carrier base to dilute concentrated essential oils.",
     ],
     whereToUse: "For external use only: face, under-eye area (keep out of eyes), body skin, and as a carrier oil for essential oil blends.",
-    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", comboEligible: true },
+    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", comboEligible: false },
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: [
@@ -318,8 +308,8 @@ export const PRODUCTS: Product[] = [
   { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: [
-      "Traditional relief from toothache",
-      "Supporting cavity and gum care",
+      "Traditional dental-care preparations",
+      "A warm, spicy aroma",
       "Freshening bad breath and lifting surface tooth stains",
     ],
     howTo: "Place a few drops on a cotton ball against the affected tooth area, or mix a tiny drop into toothpaste while brushing. Do not swallow.",
@@ -329,16 +319,16 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "Localised dental use only: affected tooth via cotton ball or mixed lightly with toothpaste. Do not swallow; consult a dentist for persistent pain.",
     needs: ["dental"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: clove, imageForm: "oil-bottle", variantImages: bottleImages.clove, comboEligible: true },
-  { slug: "heena", name: "Migraine Relief Oil", subtitle: "Heena", category: "essential", mood: "Cool and Calming",
-    description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, traditionally applied for a soothing feel during headaches.",
+  { slug: "heena", name: "Heena Oil", category: "essential", mood: "Cool and Calming",
+    description: "A cooling blend of menthol, camphor, eucalyptus and peppermint, with a fresh, cooling aroma.",
     uses: [
-      "Soothing one-sided headaches and migraine discomfort",
-      "Easing sinus pressure and chest congestion",
+      "Fresh, cooling aromatic surroundings",
+      "Traditional external preparations",
     ],
-    howTo: "Apply 1 drop on the side of the head for one-sided headache, or add 1 drop to hot water and inhale for chest congestion.",
+    howTo: "Apply 1 drop on the side of the head for external use, or add 1 drop to hot water and inhale for aromatic use.",
     applications: [
-      "Apply 1 drop gently on the side of the head (temples) for one-sided headache, keeping well away from the eyes.",
-      "Add 1 drop to hot water and inhale the steam to ease sinus and chest congestion.",
+      "Apply 1 drop gently on the side of the head (temples) for external use, keeping well away from the eyes.",
+      "Add 1 drop to hot water for aromatic use.",
     ],
     whereToUse: "External & aromatic use only: temples / side of the head (strictly away from eyes) and hot water steam inhalation.",
     needs: ["cold", "relax"], sizes: sz(ES, [140, 200, 350, 670, 1600]), backdrop: heena, imageForm: "oil-bottle", variantImages: bottleImages.heena, comboEligible: true },
@@ -355,34 +345,34 @@ export const PRODUCTS: Product[] = [
       "Warm slightly between your palms for body massage or use as a carrier base for essential oils.",
     ],
     whereToUse: "External use only: dry skin areas, full-body massage, and as a carrier base for essential oils.",
-    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", comboEligible: true },
+    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", comboEligible: false },
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: [
-      "External comfort for cough, cold and headache",
-      "Steam inhalation to help clear seasonal congestion",
+      "Crisp fragrance for aromatic surroundings",
+      "Traditional diluted external preparations",
     ],
-    howTo: "Apply a few drops (diluted in a carrier oil) on the affected area, or add a few drops to warm water and inhale for cold relief.",
+    howTo: "Apply a few drops (diluted in a carrier oil) on the affected area, or add a few drops to warm water and inhale for aromatic use.",
     applications: [
       "Apply a few drops diluted in a carrier oil gently onto the affected area (chest, back or forehead, away from eyes).",
-      "Add a few drops to warm water and inhale the steam to ease cold and nasal congestion.",
+      "For aromatic use, use in room air or on a handkerchief; keep away from the eyes and face.",
     ],
-    whereToUse: "External & aromatic use only: diluted on chest, back or forehead (away from eyes), and warm water for steam inhalation.",
+    whereToUse: "External & aromatic use only: diluted on chest, back or forehead (away from eyes), and room air or a handkerchief for aromatic use.",
     needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, imageForm: "oil-bottle", variantImages: bottleImages.camphor, comboEligible: true },
   { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil with purifying and soothing properties.",
     uses: [
-      "Soothing skin irritations, redness and minor surface wounds",
-      "Calming sunburns, skin sores and insect bites",
+      "Traditional diluted skin-care blends",
+      "Freshening aromatic surroundings",
       "Purifying aromatherapy and skin-care blends",
     ],
     howTo: "Always patch test on a small area of skin first, then dilute 1–2 drops in a carrier oil for skin care or add to a diffuser.",
     applications: [
       "Always perform a small skin patch test first to rule out topical sensitivity.",
-      "Dilute 1 to 2 drops in a carrier oil and dab gently on irritated skin, sunburns, sores or insect bites.",
+      "Dilute 1 to 2 drops in a carrier oil and dab gently for external skin care. Do not apply to broken skin.",
       "Add a few drops to a water diffuser for fresh, purifying aromatherapy.",
     ],
-    whereToUse: "External & aromatic use only: targeted skin spots, sunburns or insect bites (diluted, after a patch test) or room diffuser.",
+    whereToUse: "External & aromatic use only: skin-care blends (diluted, after a patch test) or room diffuser.",
     needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, imageForm: "oil-bottle", variantImages: bottleImages["tea-tree"], comboEligible: true },
   { slug: "peppermint", name: "Peppermint", category: "aroma", mood: "Cool and Energising",
     description: "From a hybrid mint, with a cooling, fresh character.",
@@ -402,9 +392,9 @@ export const PRODUCTS: Product[] = [
   { slug: "sandalwood", name: "Sandalwood", category: "aroma", mood: "Calm and Grounding",
     description: "Steam-distilled from sandalwood chips and used in perfumery and cosmetics.",
     uses: [
-      "Cooling, soothing and anti-inflammatory comfort for skin and senses",
+      "Woody fragrance for skin-care and aromatic blends",
       "Supporting memory, concentration and mental clarity",
-      "Keeping the mind cool, relaxed and calm during stress and anxiety",
+      "Traditional relaxation and perfumery",
       "Traditional perfumery and cosmetic blends",
     ],
     howTo: "Diffuse to calm the mind and support focus, or dilute in a carrier oil for soothing skin care and perfumery.",
@@ -434,13 +424,13 @@ export const PRODUCTS: Product[] = [
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.",
     uses: [
       "Natural insect repellent to ward off flying insects and flies in bedrooms",
-      "Soothing comfort for minor burns, cuts, bruises, insect bites and stings",
+      "Traditional diluted skin-care blends",
       "Calming sore muscles, easing tension and promoting restful sleep",
     ],
     howTo: "Sprinkle on mattress corners or place on cotton balls in rooms to repel insects, dilute for minor skin irritations or sore muscles, or diffuse before sleep.",
     applications: [
       "Insect repellent: sprinkle a drop or two on mattress corners to ward off insects in the bedroom, or dip a cotton ball and place at the sides of a room.",
-      "Skin & bites: dilute a few drops in a carrier oil and apply gently around minor burns, cuts, bruises, insect bites or stings to soothe discomfort.",
+      "Skin care: dilute in a carrier oil and patch test before applying to intact skin.",
       "Muscle & sleep care: massage diluted oil into sore muscles to calm tension, or diffuse in the evening.",
     ],
     whereToUse: "External & aromatic use only: mattress corners, room cotton balls, sore muscles, minor skin spots/bites (diluted), or evening diffuser.",
@@ -465,7 +455,6 @@ export const SPRAY_PEN_FEATURES = [
   { id: "portable", label: "Portable spray format" },
   { id: "powerful", label: "Powerful oil spray" },
   { id: "pure", label: "Pure essential and aroma oils" },
-  { id: "quality", label: "Quality & certificates", detail: "Ask Neeraj for the available quality documentation. No specific certification is claimed here." },
   { id: "gift", label: "Perfect gift set" },
   { id: "multi", label: "Multi-purpose use" },
   { id: "mobile", label: "Mobile-holder spray" },
@@ -475,10 +464,9 @@ export const SPRAY_PEN_FEATURES = [
 export const SPRAY_PEN_SAFETY = [
   "Inflammable: keep away from heat, sparks, open flames and smoking.",
   "Keep away from children.",
-  "Do not swallow. Use only externally or aromatically as directed for the individual pen.",
-  "Do not spray into the eyes, nose or mouth. Cover the eyes fully before any forehead application.",
-  "For direct skin application, patch test first and stop use if irritation occurs.",
-  "Traditional wellness information only; not a treatment, cure or substitute for professional medical care.",
+  "Do not swallow. Use only for aromatic surroundings as directed for the individual pen.",
+  "Do not spray onto skin, hair, face or body, or into the eyes, nose or mouth.",
+  "Use in well-ventilated areas, away from people, pets and food.",
 ];
 
 export const SPRAY_PEN_MODE_LABELS = {
@@ -498,142 +486,81 @@ type SprayPenContent = {
 };
 
 const aromaticApplication = [
-  "Use for aromatic surroundings only: spray into the air or onto a handkerchief. Do not spray directly onto skin, face or body.",
+  "Use for aromatic surroundings only: spray into room air. Do not spray directly onto skin, hair, face or body.",
+];
+const handkerchiefApplication = [
+  "Use for aromatic surroundings only: spray into room air or onto a handkerchief. Do not spray directly onto skin, hair, face or body.",
 ];
 
 const sprayPenContent: Record<string, SprayPenContent> = {
   eucalyptus: {
-    description: "A portable 10 ml Eucalyptus oil spray pen with a fresh, clearing aroma for surroundings and traditional seasonal comfort.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional comfort during headaches, colds and body pain",
-      "Traditional comfort for rheumatism-related discomfort",
-      "Traditional comfort during mild fever and throat pain",
-      "Traditional comfort for chest congestion",
-      "Sanitising surroundings",
-    ],
-    applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. The poster supplies no direct skin or body spray instructions for this pen.",
+    description: "A portable 10 ml Eucalyptus oil spray pen with a fresh, clearing aroma for your surroundings.",
+    uses: ["Aromatic surroundings", "Fresh room fragrance"],
+    applications: handkerchiefApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Keep away from skin, hair, face and body.",
     sprayPenMode: "aromatic",
-    // Verification hold: the poster's dengue mention is excluded pending owner and qualified medical verification.
   },
   gaultheria: {
-    description: "A portable 10 ml Gaultheria oil spray pen for traditional massage care of joints, muscles and specific areas of discomfort.",
-    uses: [
-      "Traditional comfort for joint pain",
-      "Traditional comfort for muscular pain",
-      "Traditional comfort for arthritis, rheumatic pain and knee pain",
-      "Traditional comfort for spondylosis-related discomfort",
-      "Traditional comfort for frozen shoulders",
-    ],
-    applications: [
-      "Apply a carrier oil to the affected area first, and then spray.",
-      "Massage gently.",
-      "Keep the affected area warm with clothing or a blanket, away from flames and heat sources.",
-    ],
-    whereToUse: "Direct external application on the affected area only after applying carrier oil. Keep away from the eyes and face.",
-    sprayPenMode: "direct",
+    description: "A portable 10 ml Gaultheria oil spray pen in an easy-to-carry format for aromatic surroundings.",
+    uses: ["Aromatic surroundings", "Room fragrance"],
+    applications: aromaticApplication,
+    whereToUse: "Room air only. Do not spray onto skin, joints, face or body.",
+    sprayPenMode: "aromatic",
   },
   "lemon-grass": {
-    description: "A portable 10 ml Lemon Grass oil spray pen with a bright, lemony aroma for refreshing surroundings and traditional relaxation.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional relaxation during stress",
-      "Traditional wellness support during anxiety or depression",
-      "Traditional comfort for joint pain",
-    ],
+    description: "A portable 10 ml Lemon Grass oil spray pen with a bright, lemony aroma for refreshing surroundings.",
+    uses: ["Aromatic surroundings", "Traditional relaxation", "Fresh room fragrance"],
     applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto joints, skin or the body.",
+    whereToUse: "Room air only. Do not spray onto skin, face or body.",
     sprayPenMode: "aromatic",
   },
   camphor: {
-    description: "A portable 10 ml Camphor oil spray pen with a crisp aroma for traditional cold-season comfort and evening relaxation.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional comfort for chest congestion",
-      "Traditional comfort during colds and body pain",
-      "Traditional sleep-related relaxation",
-      "Traditional comfort during headaches",
-    ],
-    applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto the chest, skin or body.",
+    description: "A portable 10 ml Camphor oil spray pen with a crisp aroma for your surroundings and evening relaxation.",
+    uses: ["Aromatic surroundings", "Traditional relaxation", "Crisp room fragrance"],
+    applications: handkerchiefApplication,
+    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Keep away from skin, hair, face and body.",
     sprayPenMode: "aromatic",
   },
   "java-citronella": {
     description: "A portable 10 ml Citronella oil spray pen for a fresh-smelling space and traditional insect-repellent use.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional insect-repellent use",
-      "Deodorising",
-      "Air freshening",
-      "Helping eliminate unpleasant odours",
-    ],
+    uses: ["Aromatic surroundings", "Traditional insect-repellent use", "Deodorising", "Air freshening", "Helping eliminate unpleasant odours"],
     applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray directly onto people, skin or the body.",
+    whereToUse: "Room air only. Do not spray directly onto people, skin, face or body.",
     sprayPenMode: "aromatic",
   },
   heena: {
-    description: "A portable 10 ml Heena oil spray pen for traditional use during one-sided headaches and sinus-related discomfort.",
-    uses: [
-      "Traditional comfort for one-sided headaches",
-      "Traditional comfort for sinus-related discomfort",
-      "Traditional comfort for migraine-related discomfort",
-    ],
-    applications: ["Cover your eyes completely before spraying onto your forehead."],
-    whereToUse: "Direct external use on the forehead only after covering the eyes. Do not spray near uncovered eyes or elsewhere on the body.",
-    sprayPenMode: "direct",
+    description: "A portable 10 ml Heena oil spray pen with a cooling aroma for aromatic surroundings.",
+    uses: ["Aromatic surroundings", "Cooling fragrance"],
+    applications: aromaticApplication,
+    whereToUse: "Room air only. Do not spray onto the forehead, face, skin or body.",
+    sprayPenMode: "aromatic",
   },
   "tea-tree": {
-    description: "A portable 10 ml Tea Tree oil spray pen presented for traditional skin-related care in a convenient spray format.",
-    uses: [
-      "Traditional soothing care for skin irritation",
-      "Traditional skin-related care",
-      "Traditional care for the appearance of acne scars",
-      "Traditional soothing care after insect bites",
-      "Traditional skin care around minor wounds",
-    ],
-    applications: [
-      "Use only as directed on the product label. The supplied poster lists skin-care uses but gives no direct spray application method; do not spray onto skin or wounds until directions are confirmed.",
-    ],
-    whereToUse: "Label-directed use only. No direct skin, wound or body spray instructions were supplied for this pen.",
-    sprayPenMode: "label-directed",
+    description: "A portable 10 ml Tea Tree oil spray pen with a fresh herbal aroma for aromatic surroundings.",
+    uses: ["Aromatic surroundings", "Fresh room fragrance"],
+    applications: aromaticApplication,
+    whereToUse: "Room air only. Do not spray onto skin, wounds, face or body.",
+    sprayPenMode: "aromatic",
   },
   rosemary: {
-    description: "A portable 10 ml Rosemary oil spray pen with a herbal aroma for traditional alertness, calm and memory-related wellness.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional support for alertness",
-      "Traditional calming use",
-      "Traditional memory-related wellness",
-      "Traditional hair-growth wellness",
-    ],
+    description: "A portable 10 ml Rosemary oil spray pen with a herbal aroma for aromatic surroundings and traditional relaxation.",
+    uses: ["Aromatic surroundings", "Traditional relaxation", "Herbal room fragrance"],
     applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray onto the scalp, hair, skin or body.",
+    whereToUse: "Room air only. Do not spray onto the scalp, hair, skin, face or body.",
     sprayPenMode: "aromatic",
   },
   peppermint: {
-    description: "A portable 10 ml Peppermint oil spray pen with a cooling aroma for traditional comfort and muscle relaxation.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional natural pain-relief use",
-      "Traditional muscle relaxation",
-      "Cooling effect",
-    ],
-    applications: ["Cover your eyes completely before spraying onto your forehead."],
-    whereToUse: "Direct external use on the forehead only after covering the eyes. Do not spray near uncovered eyes or elsewhere on the body.",
-    sprayPenMode: "direct",
+    description: "A portable 10 ml Peppermint oil spray pen with a cooling, fresh aroma for aromatic surroundings.",
+    uses: ["Aromatic surroundings", "Cooling fragrance", "Fresh room fragrance"],
+    applications: aromaticApplication,
+    whereToUse: "Room air only. Do not spray onto the forehead, face, skin or body.",
+    sprayPenMode: "aromatic",
   },
   lavender: {
-    description: "A portable 10 ml Lavender oil spray pen with a gentle aroma for traditional relaxation, rest and insect-repellent use.",
-    uses: [
-      "Aromatic surroundings",
-      "Traditional insect-repellent use",
-      "Traditional relaxation",
-      "Traditional sleep-related relaxation",
-      "Traditional wellness support during stress and anxiety",
-    ],
+    description: "A portable 10 ml Lavender oil spray pen with a gentle aroma for traditional relaxation and aromatic surroundings.",
+    uses: ["Aromatic surroundings", "Traditional insect-repellent use", "Traditional relaxation", "Gentle room fragrance"],
     applications: aromaticApplication,
-    whereToUse: "Aromatic surroundings only: room air or a handkerchief. Do not spray directly onto skin or the body.",
+    whereToUse: "Room air only. Do not spray directly onto skin, face or body.",
     sprayPenMode: "aromatic",
   },
 };
@@ -645,13 +572,14 @@ const penOils: [string, string, number, string][] = [
   ["Rosemary", "rosemary", 170, img_rosemary_pen], ["Tea Tree", "tea-tree", 170, img_teatree_pen],
 ];
 for (const [n, oil, price, image] of penOils) {
-  const base = PRODUCTS.find((p) => p.slug === oil)!;
+  const base = PRODUCTS.find((p) => p.slug === oil);
+  if (!base) continue;
   const content = sprayPenContent[oil] ?? {
     description: `A pocket-size 10 ml ${n} oil spray pen in a portable, easy-to-carry format.`,
     uses: base.uses,
-    applications: ["Use only as directed on the product label. No direct skin, scalp, face or body spray instructions were supplied for this pen."],
-    whereToUse: "Label-directed use only. Do not spray onto skin, scalp, face or body unless specific product directions confirm it.",
-    sprayPenMode: "label-directed" as const,
+    applications: aromaticApplication,
+    whereToUse: "Room air only. Do not spray onto skin, scalp, face or body.",
+    sprayPenMode: "aromatic" as const,
   };
   PRODUCTS.push({ slug: `${oil}-spray-pen`, name: `${n} Spray Pen`, subtitle: "10 ml", category: "pens", oilSlug: oil, mood: base.mood,
     description: content.description, uses: content.uses, howTo: content.applications.join(" "), applications: content.applications,
@@ -695,19 +623,30 @@ export const savingVsSmallest = (p: Product, i: number) => {
 };
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-// Combos — each uses the smallest size of each oil. COMBO_PRICES are editable bundle prices (null = priced on WhatsApp).
+// Combos — every included oil uses its 30 ml variant. COMBO_PRICES are editable bundle prices (null = priced on WhatsApp).
 export const COMBO_PRICES: Record<string, number | null> = {
   "cold-headache-kit": null, "hair-care-kit": null, "joint-pain-kit": null, "relax-set": null, "home-fresh-kit": null,
 };
 export type Combo = { slug: string; name: string; items: string[]; note: string };
 export const COMBOS: Combo[] = [
-  { slug: "cold-headache-kit", name: "Cold & Headache Kit", items: ["eucalyptus", "camphor", "heena"], note: "For seasonal comfort" },
-  { slug: "hair-care-kit", name: "Hair Care Kit", items: ["citriodora", "almond", "rosemary"], note: "A traditional hair ritual" },
-  { slug: "joint-pain-kit", name: "Joint Pain Kit", items: ["gaultheria", "eucalyptus", "camphor"], note: "For massage after long days" },
+  { slug: "cold-headache-kit", name: "Fresh Aroma Kit", items: ["eucalyptus", "camphor", "heena"], note: "For seasonal comfort" },
+  { slug: "hair-care-kit", name: "Hair Care Kit", items: ["citriodora", "rosemary"], note: "A traditional hair ritual" },
+  { slug: "joint-pain-kit", name: "Massage Ritual Kit", items: ["gaultheria", "eucalyptus", "camphor"], note: "For massage after long days" },
   { slug: "relax-set", name: "Relax Set", items: ["lavender", "peppermint", "tea-tree"], note: "Unwind at home" },
-  { slug: "home-fresh-kit", name: "Home Fresh Kit", items: ["java-citronella", "lemon-grass", "lavender"], note: "Fresh, insect-free rooms" },
+  { slug: "home-fresh-kit", name: "Home Fresh Kit", items: ["java-citronella", "lemon-grass", "lavender"], note: "Fresh aromatic rooms" },
 ];
-export const comboOriginal = (items: string[]) => items.reduce((s, slug) => s + (getProduct(slug)?.sizes[0].price ?? 0), 0);
+/** Gift-box contents resolve their exact variant, never the default displayed bottle size. */
+export const giftBoxSize = (p: Product) => p.sizes.find((size) => size.ml === 30);
+export const giftBoxProducts = () => PRODUCTS.filter((p) => p.comboEligible && giftBoxSize(p));
+export const comboProducts = (c: Combo) => c.items.flatMap((slug) => {
+  const product = getProduct(slug);
+  const size = product && giftBoxSize(product);
+  return product && size ? [{ product, size }] : [];
+});
+export const comboOriginal = (items: string[]) => items.reduce((s, slug) => {
+  const product = getProduct(slug);
+  return s + (product ? giftBoxSize(product)?.price ?? 0 : 0);
+}, 0);
 export const comboPrice = (c: Combo) => COMBO_PRICES[c.slug] ?? null;
 
 // Discount codes — the owner confirms the final discount on WhatsApp.

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris, Coonoor" },
-      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Easy UPI checkout with tiered discounts and free shipping above ₹2,000. Dispatch in 2–3 days, pan-India shipping." },
+      { name: "description", content: "Shop steam-distilled Eucalyptus, Lemon Grass, Lavender and more from Coonoor. Easy UPI checkout with 5–20% subtotal discounts and free shipping from ₹3,000. Dispatch in 2–3 days, pan-India shipping." },
       { property: "og:title", content: "NEERAJ ESSENTIAL OIL — Pure Oils from the Nilgiris" },
       { property: "og:description", content: "Steam-distilled in Coonoor. Trusted for decades. Order online or on WhatsApp." },
       { property: "og:type", content: "website" },
@@ -100,13 +100,13 @@ function Home() {
       {/* G. Combos */}
       <section className="bg-secondary/60 py-10 sm:py-14">
         <div className="container-x">
-          <SectionTitle title="Gift Boxes & Combos" sub="Thoughtful sets of three, with an optional gift message." />
+          <SectionTitle title="Gift Boxes & Combos" sub="Thoughtful sets of 30 ml oils, with an optional gift message." />
           <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-3 xl:grid-cols-5">
             {COMBOS.map((c) => <ComboCard key={c.slug} c={c} />)}
           </div>
           <div className="mt-6 flex flex-col items-center gap-2 text-center">
             <Link to="/combos" className="btn btn-gold">Build Your Own Box <ArrowRight className="h-4 w-4" /></Link>
-            <p className="text-xs text-muted-foreground">Choose any three oils · add a gift message at checkout</p>
+            <p className="text-xs text-muted-foreground">Choose any three 30 ml oils · add a gift message at checkout</p>
           </div>
         </div>
       </section>

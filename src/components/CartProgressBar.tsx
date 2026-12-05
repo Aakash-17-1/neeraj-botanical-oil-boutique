@@ -1,13 +1,6 @@
 import { CheckCircle2, Sparkles, Truck } from "lucide-react";
 import { inr } from "@/data/catalog";
-import { cartRewardProgress, DISCOUNT_TIERS, FREE_SHIPPING_OVER } from "@/lib/order";
-
-const MILESTONES = [
-  { over: 500, label: "5% off", sub: ">₹500" },
-  { over: 1000, label: "10% off", sub: ">₹1k" },
-  { over: 2000, label: "15% + Free Ship", sub: ">₹2k" },
-  { over: 3000, label: "20% off", sub: ">₹3k" },
-] as const;
+import { cartRewardProgress, REWARD_MILESTONES } from "@/lib/order";
 
 export function CartProgressBar({ subtotal, compact = false }: { subtotal: number; compact?: boolean }) {
   const { currentPercent, freeShipping, nextTier, progressPercent } = cartRewardProgress(subtotal);
@@ -21,7 +14,7 @@ export function CartProgressBar({ subtotal, compact = false }: { subtotal: numbe
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>
                 Add <b className="text-forest">{inr(nextTier.needed)}</b> more to unlock{" "}
-                <b>{nextTier.percent}% off{nextTier.unlocksFreeShipping ? " + FREE shipping" : ""}</b>!
+                <b>{nextTier.unlocksFreeShipping ? "FREE shipping" : `${nextTier.percent}% off`}</b>!
               </span>
             </>
           ) : (
@@ -61,13 +54,12 @@ export function CartProgressBar({ subtotal, compact = false }: { subtotal: numbe
         </div>
 
         <div className="mt-2 grid grid-cols-4 gap-1 text-center text-[11px] leading-tight">
-          {MILESTONES.map((m, idx) => {
-            const reached = subtotal > m.over;
-            const isFreeShipTier = m.over === FREE_SHIPPING_OVER;
+          {REWARD_MILESTONES.map((m) => {
+            const reached = subtotal >= m.at;
             return (
-              <div key={DISCOUNT_TIERS[idx].over} className={reached ? "font-semibold text-forest" : "text-muted-foreground"}>
+              <div key={m.at} className={reached ? "font-semibold text-forest" : "text-muted-foreground"}>
                 <span className="block">{m.label}</span>
-                <span className="text-[10px] opacity-80">{isFreeShipTier ? m.sub : m.sub}</span>
+                <span className="text-[10px] opacity-80">{inr(m.at)}+</span>
               </div>
             );
           })}

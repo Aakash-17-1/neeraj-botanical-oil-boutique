@@ -83,8 +83,10 @@ describe("store rules", () => {
     ];
     expect(cartSubtotal(items)).toBe(510);
   });
-  it("order id format NE-YYYYMMDD-4 digits", () => {
-    expect(makeOrderId(new Date(2026, 10, 12), () => 0.4821)).toBe("NE-20261112-4821");
+  it("formats sequential order numbers without random or date suffixes", () => {
+    expect([1, 2, 3].map(makeOrderId)).toEqual(["0001", "0002", "0003"]);
+    expect(makeOrderId(10000)).toBe("10000");
+    expect(() => makeOrderId(0)).toThrow();
   });
   it("validates mobile and PIN", () => {
     expect(isValidMobile("9842294831")).toBe(true);
@@ -103,30 +105,32 @@ import { buildOrderMessage, cartRewardProgress, discountPercent, orderTotals } f
 import { BUSINESS, INSTAGRAM_POSTS, PRODUCTS as P2 } from "@/data/catalog";
 import { FAQS } from "@/data/faqs";
 describe("checkout pricing", () => {
-  it("applies tiered discounts: 0% <=500, 5% >500, 10% >1000, 15% >2000, 20% >3000", () => {
-    expect(discountPercent(500)).toBe(0);
-    expect(discountPercent(501)).toBe(5);
-    expect(discountPercent(1000)).toBe(5);
-    expect(discountPercent(1001)).toBe(10);
-    expect(discountPercent(2000)).toBe(10);
-    expect(discountPercent(2001)).toBe(15);
-    expect(discountPercent(3000)).toBe(15);
-    expect(discountPercent(3001)).toBe(20);
+  it.each([[0, 0], [0.01, 5], [499.99, 5], [500, 10], [500.01, 10], [999.99, 10], [1000, 15], [1000.01, 15], [1999.99, 15], [2000, 20], [2000.01, 20], [3000, 20]])("subtotal %s receives %s percent discount", (subtotal, percent) => {
+    expect(discountPercent(subtotal)).toBe(percent);
   });
-  it("charges ₹100 shipping up to ₹2000 and free shipping above ₹2000", () => {
-    expect(orderTotals(450)).toEqual({ subtotal: 450, percent: 0, discount: 0, shipping: 100, payable: 550 });
-    expect(orderTotals(800)).toEqual({ subtotal: 800, percent: 5, discount: 40, shipping: 100, payable: 860 });
-    expect(orderTotals(1500)).toEqual({ subtotal: 1500, percent: 10, discount: 150, shipping: 100, payable: 1450 });
-    expect(orderTotals(2000)).toEqual({ subtotal: 2000, percent: 10, discount: 200, shipping: 100, payable: 1900 });
-    expect(orderTotals(2001)).toEqual({ subtotal: 2001, percent: 15, discount: 300, shipping: 0, payable: 1701 });
-    expect(orderTotals(2400)).toEqual({ subtotal: 2400, percent: 15, discount: 360, shipping: 0, payable: 2040 });
-    expect(orderTotals(3500)).toEqual({ subtotal: 3500, percent: 20, discount: 700, shipping: 0, payable: 2800 });
+  it("charges ₹100 shipping below ₹3000, including after 20 percent discount", () => {
+    expect(orderTotals(2999).shipping).toBe(100);
+    expect(orderTotals(2999.99).shipping).toBe(100);
+    expect(orderTotals(2400)).toEqual({ subtotal: 2400, percent: 20, discount: 480, shipping: 100, payable: 2020 });
   });
-  it("tracks cart progress bar milestones toward next discount and free shipping", () => {
-    expect(cartRewardProgress(400)).toMatchObject({ currentPercent: 0, freeShipping: false, nextTier: { over: 500, percent: 5, needed: 101, unlocksFreeShipping: false } });
-    expect(cartRewardProgress(1500)).toMatchObject({ currentPercent: 10, freeShipping: false, nextTier: { over: 2000, percent: 15, needed: 501, unlocksFreeShipping: true } });
-    expect(cartRewardProgress(2500)).toMatchObject({ currentPercent: 15, freeShipping: true, nextTier: { over: 3000, percent: 20, needed: 501, unlocksFreeShipping: false } });
-    expect(cartRewardProgress(3500)).toMatchObject({ currentPercent: 20, freeShipping: true, nextTier: null, progressPercent: 100 });
+  it("offers free shipping from exactly ₹3000 before discount", () => {
+    expect(orderTotals(3000)).toEqual({ subtotal: 3000, percent: 20, discount: 600, shipping: 0, payable: 2400 });
+    expect(orderTotals(3000.01).shipping).toBe(0);
+    expect(orderTotals(0).payable).toBe(0);
+  });
+  it("offers 5 percent below ₹500 and calculates whole-rupee discounts", () => {
+    expect(orderTotals(450)).toEqual({ subtotal: 450, percent: 5, discount: 23, shipping: 100, payable: 527 });
+    expect(orderTotals(800).payable).toBe(820);
+    expect(orderTotals(1500).payable).toBe(1375);
+    expect(orderTotals(2000).payable).toBe(1700);
+  });
+  it("tracks discount and shipping milestones independently at inclusive boundaries", () => {
+    expect(cartRewardProgress(400)).toMatchObject({ currentPercent: 5, freeShipping: false, nextTier: { at: 500, percent: 10, needed: 100, unlocksFreeShipping: false } });
+    expect(cartRewardProgress(500).nextTier?.at).toBe(1000);
+    expect(cartRewardProgress(1500)).toMatchObject({ currentPercent: 15, nextTier: { at: 2000, percent: 20, needed: 500, unlocksFreeShipping: false } });
+    expect(cartRewardProgress(2000)).toMatchObject({ currentPercent: 20, freeShipping: false, nextTier: { at: 3000, needed: 1000, unlocksFreeShipping: true } });
+    expect(cartRewardProgress(2999.99).nextTier?.needed).toBe(0.01);
+    expect(cartRewardProgress(3000)).toMatchObject({ currentPercent: 20, freeShipping: true, nextTier: null, progressPercent: 100 });
   });
   it("almond has no 30ml", () => {
     const a = P2.find((p) => p.slug === "almond")!;
@@ -192,7 +196,7 @@ describe("store updates", () => {
       expect(p.applications && p.applications.length).toBeGreaterThanOrEqual(1);
       expect(p.whereToUse && p.whereToUse.length).toBeGreaterThan(15);
       const combined = `${p.uses.join(" ")} ${p.howTo} ${(p.applications ?? []).join(" ")} ${p.whereToUse ?? ""}`;
-      expect(combined).not.toMatch(/alzheimer|\bcures?\b/i);
+      expect(combined).not.toMatch(/alzheimer|\bcures?\b|rheumat|arthrit|asthma|dengue|spondyl|migraine|sinus|depression|fever/i);
     }
     expect(getProduct("gaultheria")!.applications?.join(" ")).toMatch(/2 to 3 drops.*coconut oil/i);
     expect(getProduct("citriodora")!.applications?.join(" ")).toMatch(/100 ml/i);

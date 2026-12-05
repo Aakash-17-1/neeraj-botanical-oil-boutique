@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Camera, CheckCircle2, Clock, Copy, MessageCircle, QrCode, Smartphone } from "lucide-react";
 import { BUSINESS, inr, waLink } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
-import { buildOrderMessage, loadPendingOrder, orderTotals, savePendingOrder, upiUri, type PendingOrder } from "@/lib/order";
+import { buildOrderMessage, DISCOUNT_OFFER_TEXT, SHIPPING_OFFER_TEXT, loadPendingOrder, orderTotals, savePendingOrder, upiUri, type PendingOrder } from "@/lib/order";
 import { PageHeader } from "@/components/Layout";
 import { OrderSummaryCard } from "@/components/OrderSummaryCard";
 
@@ -176,7 +176,7 @@ function Pay() {
       <PageHeader title="Pay by UPI" sub="Pay directly via UPI, then share your payment screenshot on WhatsApp for order confirmation." />
       <div className="container-x grid gap-6 py-6 md:grid-cols-2 lg:py-10">
         <div className="space-y-4 rounded-2xl border bg-card p-5">
-          <label className="block text-sm"><span className="font-medium text-forest">Order ID</span><input value={order} onChange={(e) => setOrder(e.target.value.slice(0, 30))} placeholder="NE-20261112-4821" className="field mt-1" /></label>
+          <label className="block text-sm"><span className="font-medium text-forest">Order ID</span><input value={order} onChange={(e) => setOrder(e.target.value.slice(0, 30))} placeholder="0001" className="field mt-1" /></label>
           <label className="block text-sm"><span className="font-medium text-forest">Amount (₹)</span><input value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" placeholder="Enter order amount" className="field mt-1" /></label>
           <a className="btn btn-primary w-full" href={uri}><Smartphone className="h-4 w-4" />{amt ? `Pay ₹${amt} with UPI App` : "Pay with UPI App"}</a>
           <div className={showMobileQr ? "block" : "hidden md:block"}>
@@ -205,8 +205,8 @@ function Pay() {
           <div className="rounded-2xl border bg-card p-5">
             <h2 className="text-lg">Discounts & Shipping</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Above ₹500: 5% off · Above ₹1,000: 10% off · Above ₹2,000: 15% off · Above ₹3,000: 20% off</li>
-              <li>Shipping: ₹100 up to ₹2,000 · FREE shipping above ₹2,000</li>
+              <li>{DISCOUNT_OFFER_TEXT}</li>
+              <li>{SHIPPING_OFFER_TEXT}</li>
             </ul>
           </div>
         </div>

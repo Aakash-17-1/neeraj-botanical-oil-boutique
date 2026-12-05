@@ -70,7 +70,6 @@ function OilGuideBody({ p, onClose }: { p: Product; onClose?: () => void }) {
           {productSafety.map((s) => (
             <li key={s}>{s}</li>
           ))}
-          <li>These oils are traditionally used and are not a substitute for professional medical advice.</li>
         </ul>
         <p className="mt-2 font-medium text-forest">
           By using our products, you agree to our{" "}

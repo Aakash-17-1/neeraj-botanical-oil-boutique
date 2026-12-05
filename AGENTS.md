@@ -32,5 +32,9 @@ use the editor.
 - All catalogue, prices, combos and contact details live in src/data/catalog.ts so the owner's data is edited in one place; discount tiers and shipping fees live in src/lib/order.ts.
 - Product-specific image-form metadata, artwork, and instruction imagery live on catalogue records; the shared ProductImage renderer preserves backdrops and applies consistent composition across cards, detail pages, combos, and cart previews.
 - Variant bottle photos are CDN pointer assets keyed by size on catalogue records; shared product views select the active cutout while preserving each ingredient backdrop.
-- Cart is client-only (localStorage) and orders are sent via a prefilled WhatsApp message; no backend is required.
+- Cart/customer details remain client-only and WhatsApp handles order sharing; a narrow public reservation RPC supplies atomic, idempotent global order references so shoppers cannot receive duplicate numbers.
+- Resolve gift-box variants by explicit volume rather than array position so catalogue display order cannot change box contents, photos or pricing.
+- Reconcile legacy gift-box cart lines through the dedicated gift-box helper while leaving individual product lines untouched, preventing obsolete box contents from reaching payment.
+- Share bottled Eucalyptus usage fields between both distillations so their guidance stays aligned while descriptions and prices remain independent.
+- Generate reward milestones and policy copy from order-rule exports to keep cart promises, checkout charges and shipping terms consistent.
 - tsconfig has noUncheckedIndexedAccess and exactOptionalPropertyTypes off to keep catalogue code simple.

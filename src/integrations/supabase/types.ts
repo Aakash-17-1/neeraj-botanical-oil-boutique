@@ -14,13 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_references: {
+        Row: {
+          order_number: number
+          request_token: string
+        }
+        ComputedFields: never
+        Insert: {
+          order_number?: never
+          request_token: string
+        }
+        Update: {
+          order_number?: never
+          request_token?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reserve_order_reference: {
+        Args: { p_request_token: string }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

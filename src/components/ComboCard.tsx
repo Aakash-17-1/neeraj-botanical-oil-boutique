@@ -1,24 +1,27 @@
 import { Gift, ShoppingBag, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
-import { comboOriginal, comboPrice, getProduct, inr, waLink, type Combo } from "@/data/catalog";
+import { bottleImageForSize, comboOriginal, comboPrice, comboProducts, inr, waLink, type Combo } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ProductImage } from "./ProductImage";
+import { Button } from "@/components/ui/button";
 
 export function ComboCard({ c }: { c: Combo }) {
   const { add } = useCart();
-  const prods = c.items.map((s) => getProduct(s)!);
+  const prods = comboProducts(c);
   const orig = comboOriginal(c.items);
   const price = comboPrice(c);
+  const first = prods[0];
+  if (!first || prods.length !== c.items.length) return null;
   return (
     <div className="flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border bg-card shadow-soft sm:w-auto sm:max-w-none">
       <div className="grid grid-cols-3 gap-0.5 bg-gold-soft p-0.5">
-        {prods.map((p) => <ProductImage key={p.slug} p={p} />)}
+        {prods.map(({ product, size }) => <ProductImage key={product.slug} p={product} sizeMl={size.ml} />)}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center gap-2 text-gold"><Gift className="h-4 w-4 shrink-0" /><span className="text-xs font-semibold uppercase tracking-wider">{c.note}</span></div>
         <h3 className="text-lg">{c.name}</h3>
         <ul className="text-sm text-muted-foreground">
-          {prods.map((p) => <li key={p.slug}>• {p.name} {p.sizes[0].label}</li>)}
+          {prods.map(({ product, size }) => <li key={product.slug}>• {product.name} {size.label}</li>)}
         </ul>
         <div className="mt-auto">
           {price != null ? (
@@ -27,12 +30,12 @@ export function ComboCard({ c }: { c: Combo }) {
             <p className="text-sm text-muted-foreground">Bundle price confirmed on WhatsApp</p>
           )}
         </div>
-        <button className="btn btn-primary w-full !text-sm" onClick={() => {
-          add({ key: `combo|${c.slug}`, slug: c.slug, name: c.name, variant: "Gift box", unitPrice: price ?? orig, image: prods[0].backdrop, kind: "combo", contents: prods.map((p) => `${p.name} ${p.sizes[0].label}`) });
+        <Button className="btn btn-primary h-auto w-full !text-sm" onClick={() => {
+          add({ key: `combo|${c.slug}|30ml-v2`, slug: c.slug, name: c.name, variant: "30 ml gift box", unitPrice: price ?? orig, image: bottleImageForSize(first.product, 30) ?? first.product.backdrop, kind: "combo", contents: prods.map(({ product, size }) => `${product.name} ${size.label}`) });
           toast.success(`${c.name} added to cart`);
         }}>
           <ShoppingBag className="h-4 w-4" /> Add Combo to Cart
-        </button>
+        </Button>
         <a className="text-center text-xs text-forest underline" href={waLink(`Hello, I'd like the ${c.name}. Please share the bundle price.`)} target="_blank" rel="noreferrer"><MessageCircle className="mr-1 inline h-3 w-3" />Ask about this gift box</a>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import { reconcileGiftBoxes } from "@/lib/gift-box";
 
 export type CartItem = {
   key: string;
@@ -45,7 +47,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const d = JSON.parse(raw);
-        setItems(d.items ?? []);
+        const savedItems: CartItem[] = Array.isArray(d.items) ? d.items : [];
+        const updatedItems = reconcileGiftBoxes(savedItems);
+        setItems(updatedItems);
+        if (JSON.stringify(savedItems) !== JSON.stringify(updatedItems)) {
+          toast.info(updatedItems.length < savedItems.length ? "A saved gift box needs rebuilding with three available 30 ml oils." : "Your saved gift boxes now contain 30 ml bottles. Please review the updated total.");
+        }
         setGift(d.gift ?? { on: false, message: "" });
         setCode(d.code ?? "");
       }

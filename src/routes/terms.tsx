@@ -17,7 +17,7 @@ export const Route = createFileRoute("/terms")({
           ["Order acceptance", "We may refuse, limit or cancel any order, including orders placed by resellers."],
           ["Returns", "Essential and aromatherapy oils cannot be returned or exchanged."],
           ["Delivery", "Parcels are sent by India Post; estimated delivery is about 7–10 days. Delivery times are estimates and not guaranteed."],
-          ["Product use", "Our products are not a substitute for medical advice. Follow the safety guidance: patch test, dilute, avoid eyes, keep away from children, and do not ingest unless a qualified professional specifically advises it."],
+          ["Product use", "Follow each product’s application and safety guidance: patch test and dilute before permitted skin use, avoid eyes, and keep away from children. Spray pens are for room air only, with handkerchief use permitted only for Eucalyptus and Camphor. Do not ingest unless a qualified professional specifically advises it."],
           ["Website use", "Scraping, copying or automated collection of content from this website is prohibited."],
           ["Limitation of liability", "To the extent permitted by law, Neeraj Essential Oil is not liable for indirect or consequential loss arising from use of the products or this website. Our total liability is limited to the amount paid for the product concerned."],
           ["Governing law", "These terms are governed by the laws of India, and courts in Tamil Nadu have jurisdiction."],

@@ -19,10 +19,12 @@ export const Route = createFileRoute("/product/$slug")({
     if (!p) return { meta: [{ title: "Product unavailable — Neeraj Essential Oil" }, { name: "robots", content: "noindex" }] };
     const title = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""} — Neeraj Essential Oil`;
     const prices = p.sizes.map((s) => s.price).filter((x): x is number => x != null);
+    const cover = bottleImageForSize(p) ?? p.backdrop;
     return {
       meta: [
         { title }, { name: "description", content: p.description },
         { property: "og:title", content: title }, { property: "og:description", content: p.description }, { property: "og:type", content: "product" }, { name: "twitter:card", content: "summary_large_image" },
+        ...(/^https:\/\//.test(cover) ? [{ property: "og:image", content: cover }, { name: "twitter:image", content: cover }] : []),
       ],
       links: [{ rel: "canonical", href: `/product/${params.slug}` }],
       scripts: prices.length ? [{ type: "application/ld+json", children: JSON.stringify({
@@ -162,7 +164,7 @@ function ProductPage() {
           )}
           {tab === "Safety & Terms" && (
             <div className="space-y-3">
-              <ul className="list-disc space-y-1.5 pl-5">{productSafety.map((u) => <li key={u}>{u}</li>)}{p.category !== "pens" && <li>Not a substitute for medical advice.</li>}</ul>
+              <ul className="list-disc space-y-1.5 pl-5">{productSafety.map((u) => <li key={u}>{u}</li>)}</ul>
               <p className="text-xs text-muted-foreground">
                 Read our full{" "}
                 <Link to="/terms" className="font-semibold text-forest underline decoration-gold underline-offset-2">

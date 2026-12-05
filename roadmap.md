@@ -1,5 +1,7 @@
 # Roadmap
 
-- [x] Replace the supplied spray pen descriptions, traditional uses, and application guidance without changing photos, prices, sizes, or other product categories.
-- [x] Add shared spray pen features and clearly separated aromatic, direct-application, label-directed, and safety guidance.
-- [x] Add focused content tests and verify the Spray Pens page and product guides on mobile and desktop.
+- [x] Remove disease claims and spray-pen certificate feature; restrict handkerchief instructions to Eucalyptus, Double Distilled and Camphor.
+- [x] Apply revised discount/shipping tiers, progress milestones and all policy copy.
+- [x] Use only 30 ml variants, images and prices for curated/custom gift boxes; exclude oils without 30 ml.
+- [x] Replace random order references with a shared sequential allocator.
+- [x] Test rules and checkout/payment flow on mobile and desktop; commit changes.

@@ -1,12 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { ArrowRight } from "lucide-react";
 import { BUSINESS, inr } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
-import { orderTotals, isValidMobile, isValidPin, makeOrderId, savePendingOrder, type Customer } from "@/lib/order";
+import { orderTotals, isValidMobile, isValidPin, savePendingOrder, type Customer } from "@/lib/order";
+import { reserveOrderReference } from "@/lib/order-reference.functions";
 import { PageHeader } from "@/components/Layout";
 import { CartProgressBar } from "@/components/CartProgressBar";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Checkout — Neeraj Essential Oil" }, { name: "description", content: "Enter your delivery address and pay easily by UPI." }, { property: "og:title", content: "Checkout — Neeraj Essential Oil" }, { property: "og:description", content: "Complete your order and pay by UPI." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "robots", content: "noindex" }] }),
@@ -24,6 +27,10 @@ function Checkout() {
   const [c, setC] = useState<Customer>(empty);
   const [errs, setErrs] = useState<Partial<Record<keyof Customer, string>>>({});
   const [remember, setRemember] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const requestToken = useRef<string | null>(null);
+  const submitLock = useRef(false);
+  const reserveReference = useServerFn(reserveOrderReference);
 
   useEffect(() => {
     try { const s = localStorage.getItem(SAVE_KEY); if (s) setC((p) => ({ ...p, ...JSON.parse(s) })); } catch {}
@@ -60,14 +67,25 @@ function Checkout() {
       <div className="container-x pt-6 lg:pt-8">
         <CartProgressBar subtotal={subtotal} compact />
       </div>
-      <form className="container-x grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:py-8" onSubmit={(e) => {
+      <form className="container-x grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:py-8" onSubmit={async (e) => {
         e.preventDefault();
+        if (submitLock.current) return;
         if (!validate()) { toast.error("Please fix the highlighted fields."); return; }
-        if (remember) { const { notes, giftMessage, ...rest } = c; localStorage.setItem(SAVE_KEY, JSON.stringify(rest)); } else localStorage.removeItem(SAVE_KEY);
-        const orderId = makeOrderId();
-        savePendingOrder({ id: orderId, c, items, subtotal, code: code || undefined, hasUnpriced, paidConfirmed: false });
-        window.scrollTo({ top: 0 });
-        navigate({ to: "/pay", search: { order: orderId, amount: String(totals.payable) } });
+        submitLock.current = true;
+        setSubmitting(true);
+        try {
+          requestToken.current ??= crypto.randomUUID();
+          const { orderId } = await reserveReference({ data: { requestToken: requestToken.current } });
+          if (remember) { const { notes, giftMessage, ...rest } = c; localStorage.setItem(SAVE_KEY, JSON.stringify(rest)); } else localStorage.removeItem(SAVE_KEY);
+          savePendingOrder({ id: orderId, c, items, subtotal, code: code || undefined, hasUnpriced, paidConfirmed: false });
+          window.scrollTo({ top: 0 });
+          await navigate({ to: "/pay", search: { order: orderId, amount: String(totals.payable) } });
+        } catch {
+          toast.error("Could not prepare your payment. Your cart is safe — please try again.");
+        } finally {
+          submitLock.current = false;
+          setSubmitting(false);
+        }
       }} noValidate>
         <div className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -106,9 +124,9 @@ function Checkout() {
             </div>
           </div>
           <p className="text-xs text-muted-foreground">No returns or exchanges on essential and aromatherapy oils. Dispatched in 2–3 days via India Post or professional courier.</p>
-          <button className="btn btn-primary w-full">
-            Proceed to Pay {inr(totals.payable)} <ArrowRight className="h-4 w-4" />
-          </button>
+          <Button type="submit" disabled={submitting} className="btn btn-primary h-auto w-full">
+            {submitting ? "Preparing payment…" : `Proceed to Pay ${inr(totals.payable)}`} <ArrowRight className="h-4 w-4" />
+          </Button>
           <p className="text-center text-xs text-muted-foreground">Questions? WhatsApp {BUSINESS.whatsappDisplay}</p>
         </aside>
       </form>
