@@ -11,10 +11,14 @@ describe("saved gift-box compatibility", () => {
     expect(items[0]).toMatchObject({ variant: "30 ml gift box", unitPrice: 1380, contents: ["Lavender 30 ml", "Peppermint 30 ml", "Tea Tree 30 ml"] });
     expect(reconcileGiftBoxes(items)).toEqual(items);
   });
-  it("rebuilds the hair set without Almond rather than adding a different oil", () => {
-    const items = reconcileGiftBoxes([{ ...oldBox, slug: "hair-care-kit", key: "combo|hair-care-kit" }]);
-    expect(items[0]?.contents).toEqual(["Citriodora 30 ml", "Rosemary 30 ml"]);
-    expect(items[0]?.unitPrice).toBe(620);
+  it("updates legacy and 2-bottle saved Hair Care Kits to the 3-bottle 30 ml set at ₹1,100", () => {
+    const fromLegacy = reconcileGiftBoxes([{ ...oldBox, slug: "hair-care-kit", key: "combo|hair-care-kit" }]);
+    expect(fromLegacy[0]?.contents).toEqual(["Citriodora 30 ml", "Rosemary 30 ml", "Tea Tree 30 ml"]);
+    expect(fromLegacy[0]?.unitPrice).toBe(1100);
+
+    const fromTwoBottle = reconcileGiftBoxes([{ ...oldBox, slug: "hair-care-kit", key: "combo|hair-care-kit|30ml-v2", variant: "30 ml gift box", unitPrice: 620, contents: ["Citriodora 30 ml", "Rosemary 30 ml"] }]);
+    expect(fromTwoBottle[0]?.contents).toEqual(["Citriodora 30 ml", "Rosemary 30 ml", "Tea Tree 30 ml"]);
+    expect(fromTwoBottle[0]?.unitPrice).toBe(1100);
   });
   it("updates eligible custom boxes and rejects ones with unavailable 30 ml oils", () => {
     expect(reconcileGiftBoxes([{ ...oldBox, slug: "build-your-own-box", key: "box|lavender+peppermint+tea-tree" }])[0]?.unitPrice).toBe(1380);

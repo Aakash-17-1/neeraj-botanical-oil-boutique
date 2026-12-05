@@ -11,10 +11,16 @@ describe("30 ml-only gift boxes", () => {
 
   it.each(COMBOS)("$name contains only actual 30 ml variants", (combo) => {
     const contents = comboProducts(combo);
-    expect(contents).toHaveLength(combo.items.length);
-    expect(contents.length).toBeGreaterThan(0);
+    expect(contents).toHaveLength(3);
     expect(contents.every(({ size }) => size.ml === 30)).toBe(true);
     expect(comboOriginal(combo.items)).toBe(contents.reduce((sum, { size }) => sum + (size.price ?? 0), 0));
+  });
+
+  it("includes Citriodora, Rosemary and Tea Tree 30 ml in the Hair Care Kit at ₹1,100", () => {
+    const hairKit = COMBOS.find((c) => c.slug === "hair-care-kit");
+    if (!hairKit) throw new Error("Missing Hair Care Kit");
+    expect(hairKit.items).toEqual(["citriodora", "rosemary", "tea-tree"]);
+    expect(comboOriginal(hairKit.items)).toBe(1100);
   });
 
   it("uses Lavender 30 ml at ₹420 and its 30 ml owner photo rather than 10 ml", () => {

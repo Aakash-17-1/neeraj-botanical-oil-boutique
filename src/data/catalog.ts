@@ -630,7 +630,7 @@ export const COMBO_PRICES: Record<string, number | null> = {
 export type Combo = { slug: string; name: string; items: string[]; note: string };
 export const COMBOS: Combo[] = [
   { slug: "cold-headache-kit", name: "Fresh Aroma Kit", items: ["eucalyptus", "camphor", "heena"], note: "For seasonal comfort" },
-  { slug: "hair-care-kit", name: "Hair Care Kit", items: ["citriodora", "rosemary"], note: "A traditional hair ritual" },
+  { slug: "hair-care-kit", name: "Hair Care Kit", items: ["citriodora", "rosemary", "tea-tree"], note: "A traditional hair ritual" },
   { slug: "joint-pain-kit", name: "Massage Ritual Kit", items: ["gaultheria", "eucalyptus", "camphor"], note: "For massage after long days" },
   { slug: "relax-set", name: "Relax Set", items: ["lavender", "peppermint", "tea-tree"], note: "Unwind at home" },
   { slug: "home-fresh-kit", name: "Home Fresh Kit", items: ["java-citronella", "lemon-grass", "lavender"], note: "Fresh aromatic rooms" },
