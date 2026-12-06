@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers deployment settings for this store.
+  // `npm run build` writes the runnable site into dist/, and the two entries
+  // below tell Cloudflare which file starts the site and which folder holds
+  // the images, styles and scripts it serves alongside it.
+  "name": "neeraj-essential-oils",
+  "main": "dist/server/index.mjs",
+  "compatibility_date": "2026-12-06",
+  "no_bundle": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  },
+  "build": {
+    "command": "npm run build"
+  }
+}
