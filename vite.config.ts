@@ -7,12 +7,25 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { ConfigEnv } from "vite";
 
-export default defineConfig({
+const lovableConfig = defineConfig({
+  // Disable Nitro so it does not conflict with @cloudflare/vite-plugin.
+  nitro: false,
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
   },
 });
+
+export default async (env: ConfigEnv) => {
+  const config = await lovableConfig(env);
+  return {
+    ...config,
+    plugins: [
+      cloudflare({ viteEnvironment: { name: "ssr" } }),
+      ...(config.plugins ?? []),
+    ],
+  };
+};

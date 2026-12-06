@@ -1,8 +1,7 @@
 # Connecting this store to Cloudflare (free)
 
-This store builds into a single Cloudflare Worker, and `wrangler.jsonc` in this
-folder already tells Cloudflare how to run it. Nothing in the app needs
-rewriting.
+This store uses `@cloudflare/vite-plugin` and `wrangler.jsonc` to build directly
+for Cloudflare Workers.
 
 ## 1. Put the store on Cloudflare
 
@@ -11,8 +10,8 @@ rewriting.
 3. Pick the repository Lovable synced for this project.
 4. Build settings:
    - **Framework preset**: None (or "Vite")
-   - **Build command**: `npm run build`
-   - **Build output directory**: leave blank — `wrangler.jsonc` points at it
+   - **Build command**: `bun run build` (or `npm run build`)
+   - **Deploy command**: `npx wrangler deploy` (or `bunx wrangler deploy`)
 5. Press **Deploy** and wait about two minutes.
 
 Cloudflare gives you a temporary address ending in `.workers.dev`.

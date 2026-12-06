@@ -39,3 +39,4 @@ use the editor.
 - Share bottled Eucalyptus usage fields between both distillations so their guidance stays aligned while descriptions and prices remain independent.
 - Generate reward milestones and policy copy from order-rule exports to keep cart promises, checkout charges and shipping terms consistent.
 - tsconfig has noUncheckedIndexedAccess and exactOptionalPropertyTypes off to keep catalogue code simple.
+- Build for Cloudflare Workers with `@cloudflare/vite-plugin` prepended ahead of `@lovable.dev/vite-tanstack-config` (`nitro: false`) and `wrangler.jsonc` targeting `@tanstack/react-start/server-entry` to prevent Nitro/Cloudflare adapter conflicts while preserving Lovable dev tooling.
