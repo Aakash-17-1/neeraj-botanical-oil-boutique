@@ -1,4 +1,4 @@
-import emblem from "@/assets/neeraj-emblem.png.asset.json";
+const emblem = { url: "/images/brand/neeraj-emblem.png" };
 
 type LogoSize = "header" | "footer" | "hero";
 

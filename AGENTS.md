@@ -31,7 +31,7 @@ use the editor.
 
 - All catalogue, prices, combos and contact details live in src/data/catalog.ts so the owner's data is edited in one place; discount tiers and shipping fees live in src/lib/order.ts.
 - Product-specific image-form metadata, artwork, and instruction imagery live on catalogue records; the shared ProductImage renderer preserves backdrops and applies consistent composition across cards, detail pages, combos, and cart previews.
-- Variant bottle photos are CDN pointer assets keyed by size on catalogue records; shared product views select the active cutout while preserving each ingredient backdrop.
+- Variant bottle photos, brand emblem, gift-box and Rose Water artwork are plain files under `public/images/` referenced by `/images/...` paths keyed by size on catalogue records, so the build works on any host without a hosting-specific asset service; shared product views select the active cutout while preserving each ingredient backdrop.
 - Straighten bottle tilt in the source cutout before upload and trim transparent margins with balanced padding; keep rotations out of shared layouts so size scaling and original ingredient backgrounds remain consistent.
 - Cart/customer details remain client-only and WhatsApp handles order sharing; a narrow public reservation RPC supplies atomic, idempotent global order references so shoppers cannot receive duplicate numbers.
 - Resolve gift-box variants by explicit volume rather than array position so catalogue display order cannot change box contents, photos or pricing.
