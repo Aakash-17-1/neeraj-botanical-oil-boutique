@@ -31,73 +31,85 @@ import img_diffuser from "@/assets/products/diffuser.webp";
 import img_eucalyptus_roll_on from "@/assets/products/eucalyptus-roll-on.webp";
 import roseWaterArtwork from "@/assets/natural-rose-water-artwork.jpg.asset.json";
 import roseWaterHowTo from "@/assets/rose-water-how-to.jpg.asset.json";
-import camphor30 from "@/assets/bottles/camphor_30ml.png.asset.json";
-import camphor60 from "@/assets/bottles/camphor_60ml.png.asset.json";
+import camphor30 from "@/assets/bottles/upright/camphor_30ml.png.asset.json";
+import camphor60 from "@/assets/bottles/upright/camphor_60ml.png.asset.json";
 import camphor100 from "@/assets/bottles/camphor_100ml.png.asset.json";
 import camphor200 from "@/assets/bottles/camphor_200ml.png.asset.json";
-import camphor500 from "@/assets/bottles/camphor_500ml.png.asset.json";
-import citriodora30 from "@/assets/bottles/citriodora_30ml.png.asset.json";
-import citriodora60 from "@/assets/bottles/citriodora_60ml.png.asset.json";
-import citriodora100 from "@/assets/bottles/citriodora_100ml.png.asset.json";
-import citriodora200 from "@/assets/bottles/citriodora_200ml.png.asset.json";
+import camphor500 from "@/assets/bottles/upright/camphor_500ml.png.asset.json";
+import citriodora30 from "@/assets/bottles/upright/citriodora_30ml.png.asset.json";
+import citriodora60 from "@/assets/bottles/upright/citriodora_60ml.png.asset.json";
+import citriodora100 from "@/assets/bottles/upright/citriodora_100ml.png.asset.json";
+import citriodora200 from "@/assets/bottles/upright/citriodora_200ml.png.asset.json";
 import citriodora500 from "@/assets/bottles/citriodora_500ml.png.asset.json";
-import citronella30 from "@/assets/bottles/citronella_30ml.png.asset.json";
-import citronella60 from "@/assets/bottles/citronella_60ml.png.asset.json";
-import citronella100 from "@/assets/bottles/citronella_100ml.png.asset.json";
+import citronella30 from "@/assets/bottles/upright/citronella_30ml.png.asset.json";
+import citronella60 from "@/assets/bottles/upright/citronella_60ml.png.asset.json";
+import citronella100 from "@/assets/bottles/upright/citronella_100ml.png.asset.json";
 import citronella200 from "@/assets/bottles/citronella_200ml.png.asset.json";
-import citronella500 from "@/assets/bottles/citronella_500ml.png.asset.json";
-import clove30 from "@/assets/bottles/clove_30ml.png.asset.json";
+import citronella500 from "@/assets/bottles/upright/citronella_500ml.png.asset.json";
+import clove30 from "@/assets/bottles/upright/clove_30ml.png.asset.json";
 import clove60 from "@/assets/bottles/clove_60ml.png.asset.json";
-import clove100 from "@/assets/bottles/clove_100ml.png.asset.json";
+import clove100 from "@/assets/bottles/upright/clove_100ml.png.asset.json";
 import clove200 from "@/assets/bottles/clove_200ml.png.asset.json";
 import clove500 from "@/assets/bottles/clove_500ml.png.asset.json";
 import eucalyptus30 from "@/assets/bottles/eucalyptus_30ml.png.asset.json";
-import eucalyptus60 from "@/assets/bottles/eucalyptus_60ml.png.asset.json";
-import eucalyptus100 from "@/assets/bottles/eucalyptus_100ml.png.asset.json";
-import eucalyptus200 from "@/assets/bottles/eucalyptus_200ml.png.asset.json";
-import eucalyptus500 from "@/assets/bottles/eucalyptus_500ml.png.asset.json";
-import eucalyptusDd30 from "@/assets/bottles/eucalyptus-dd_30ml.png.asset.json";
-import eucalyptusDd60 from "@/assets/bottles/eucalyptus-dd_60ml.png.asset.json";
+import eucalyptus60 from "@/assets/bottles/upright/eucalyptus_60ml.png.asset.json";
+import eucalyptus100 from "@/assets/bottles/upright/eucalyptus_100ml.png.asset.json";
+import eucalyptus200 from "@/assets/bottles/upright/eucalyptus_200ml.png.asset.json";
+import eucalyptus500 from "@/assets/bottles/upright/eucalyptus_500ml.png.asset.json";
+import eucalyptusDd30 from "@/assets/bottles/upright/eucalyptus-dd_30ml.png.asset.json";
+import eucalyptusDd60 from "@/assets/bottles/upright/eucalyptus-dd_60ml.png.asset.json";
 import eucalyptusDd100 from "@/assets/bottles/eucalyptus-dd_100ml.png.asset.json";
-import eucalyptusDd200 from "@/assets/bottles/eucalyptus-dd_200ml.png.asset.json";
-import eucalyptusDd500 from "@/assets/bottles/eucalyptus-dd_500ml.png.asset.json";
-import gaultheria30 from "@/assets/bottles/gaultheria_30ml.png.asset.json";
-import gaultheria60 from "@/assets/bottles/gaultheria_60ml.png.asset.json";
+import eucalyptusDd200 from "@/assets/bottles/upright/eucalyptus-dd_200ml.png.asset.json";
+import eucalyptusDd500 from "@/assets/bottles/upright/eucalyptus-dd_500ml.png.asset.json";
+import gaultheria30 from "@/assets/bottles/upright/gaultheria_30ml.png.asset.json";
+import gaultheria60 from "@/assets/bottles/upright/gaultheria_60ml.png.asset.json";
 import gaultheria100 from "@/assets/bottles/gaultheria_100ml.png.asset.json";
-import gaultheria200 from "@/assets/bottles/gaultheria_200ml.png.asset.json";
+import gaultheria200 from "@/assets/bottles/upright/gaultheria_200ml.png.asset.json";
 import gaultheria500 from "@/assets/bottles/gaultheria_500ml.png.asset.json";
-import heena30 from "@/assets/bottles/heena_30ml.png.asset.json";
+import heena30 from "@/assets/bottles/upright/heena_30ml.png.asset.json";
 import heena60 from "@/assets/bottles/heena_60ml.png.asset.json";
-import heena100 from "@/assets/bottles/heena_100ml.png.asset.json";
-import heena200 from "@/assets/bottles/heena_200ml.png.asset.json";
-import heena500 from "@/assets/bottles/heena_500ml.png.asset.json";
-import lemonGrass30 from "@/assets/bottles/lemon-grass_30ml.png.asset.json";
-import lemonGrass60 from "@/assets/bottles/lemon-grass_60ml.png.asset.json";
-import lemonGrass100 from "@/assets/bottles/lemon-grass_100ml.png.asset.json";
-import lemonGrass200 from "@/assets/bottles/lemon-grass_200ml_v2.png.asset.json";
-import lemonGrass500 from "@/assets/bottles/lemon-grass_500ml.png.asset.json";
-import lavender10 from "@/assets/bottles/lavender_10ml.png.asset.json";
-import lavender30 from "@/assets/bottles/lavender_30ml.png.asset.json";
-import lavender60 from "@/assets/bottles/lavender_60ml.png.asset.json";
-import lavender100 from "@/assets/bottles/lavender_100ml.png.asset.json";
-import lavender200 from "@/assets/bottles/lavender_200ml.png.asset.json";
+import heena100 from "@/assets/bottles/upright/heena_100ml.png.asset.json";
+import heena200 from "@/assets/bottles/upright/heena_200ml.png.asset.json";
+import heena500 from "@/assets/bottles/upright/heena_500ml.png.asset.json";
+import lemonGrass30 from "@/assets/bottles/upright/lemon-grass_30ml.png.asset.json";
+import lemonGrass60 from "@/assets/bottles/upright/lemon-grass_60ml.png.asset.json";
+import lemonGrass100 from "@/assets/bottles/upright/lemon-grass_100ml.png.asset.json";
+import lemonGrass200 from "@/assets/bottles/upright/lemon-grass_200ml_v2.png.asset.json";
+import lemonGrass500 from "@/assets/bottles/upright/lemon-grass_500ml.png.asset.json";
+import lavender10 from "@/assets/bottles/upright/lavender_10ml.png.asset.json";
+import lavender30 from "@/assets/bottles/upright/lavender_30ml.png.asset.json";
+import lavender60 from "@/assets/bottles/upright/lavender_60ml.png.asset.json";
+import lavender100 from "@/assets/bottles/upright/lavender_100ml.png.asset.json";
+import lavender200 from "@/assets/bottles/upright/lavender_200ml.png.asset.json";
 import peppermint10 from "@/assets/bottles/peppermint_10ml.png.asset.json";
-import peppermint30 from "@/assets/bottles/peppermint_30ml.png.asset.json";
-import peppermint60 from "@/assets/bottles/peppermint_60ml.png.asset.json";
-import peppermint100 from "@/assets/bottles/peppermint_100ml.png.asset.json";
+import peppermint30 from "@/assets/bottles/upright/peppermint_30ml.png.asset.json";
+import peppermint60 from "@/assets/bottles/upright/peppermint_60ml.png.asset.json";
+import peppermint100 from "@/assets/bottles/upright/peppermint_100ml.png.asset.json";
 import peppermint200 from "@/assets/bottles/peppermint_200ml.png.asset.json";
 import rosemary10 from "@/assets/bottles/rosemary_10ml.png.asset.json";
-import rosemary30 from "@/assets/bottles/rosemary_30ml.png.asset.json";
-import sandalwood10 from "@/assets/bottles/sandalwood_10ml.png.asset.json";
+import rosemary30 from "@/assets/bottles/upright/rosemary_30ml.png.asset.json";
+import sandalwood10 from "@/assets/bottles/upright/sandalwood_10ml.png.asset.json";
 import sandalwood30 from "@/assets/bottles/sandalwood_30ml.png.asset.json";
-import sandalwood60 from "@/assets/bottles/sandalwood_60ml.png.asset.json";
+import sandalwood60 from "@/assets/bottles/upright/sandalwood_60ml.png.asset.json";
 import sandalwood100 from "@/assets/bottles/sandalwood_100ml.png.asset.json";
-import sandalwood200 from "@/assets/bottles/sandalwood_200ml.png.asset.json";
+import sandalwood200 from "@/assets/bottles/upright/sandalwood_200ml.png.asset.json";
 import teaTree10 from "@/assets/bottles/tea-tree_10ml.png.asset.json";
 import teaTree30 from "@/assets/bottles/tea-tree_30ml.png.asset.json";
-import teaTree60 from "@/assets/bottles/tea-tree_60ml.png.asset.json";
-import teaTree100 from "@/assets/bottles/tea-tree_100ml.png.asset.json";
+import teaTree60 from "@/assets/bottles/upright/tea-tree_60ml.png.asset.json";
+import teaTree100 from "@/assets/bottles/upright/tea-tree_100ml.png.asset.json";
 import teaTree200 from "@/assets/bottles/tea-tree_200ml.png.asset.json";
+
+import rosemary60 from "@/assets/bottles/upright/rosemary_60ml.png.asset.json";
+import rosemary100 from "@/assets/bottles/upright/rosemary_100ml.png.asset.json";
+import rosemary200 from "@/assets/bottles/upright/rosemary_200ml.png.asset.json";
+import almond60 from "@/assets/bottles/upright/almond_60ml.png.asset.json";
+import almond100 from "@/assets/bottles/upright/almond_100ml.png.asset.json";
+import almond200 from "@/assets/bottles/upright/almond_200ml.png.asset.json";
+import almond500 from "@/assets/bottles/upright/almond_500ml.png.asset.json";
+import olive60 from "@/assets/bottles/upright/olive_60ml.png.asset.json";
+import olive100 from "@/assets/bottles/upright/olive_100ml.png.asset.json";
+import olive200 from "@/assets/bottles/upright/olive_200ml.png.asset.json";
+import olive500 from "@/assets/bottles/upright/olive_500ml.png.asset.json";
 
 export const BUSINESS = {
   name: "Neeraj Essential Oil",
@@ -191,7 +203,9 @@ const bottleImages = {
   "lemon-grass": { 30: lemonGrass30.url, 60: lemonGrass60.url, 100: lemonGrass100.url, 200: lemonGrass200.url, 500: lemonGrass500.url },
   lavender: { 10: lavender10.url, 30: lavender30.url, 60: lavender60.url, 100: lavender100.url, 200: lavender200.url },
   peppermint: { 10: peppermint10.url, 30: peppermint30.url, 60: peppermint60.url, 100: peppermint100.url, 200: peppermint200.url },
-  rosemary: { 10: rosemary10.url, 30: rosemary30.url },
+  rosemary: { 10: rosemary10.url, 30: rosemary30.url, 60: rosemary60.url, 100: rosemary100.url, 200: rosemary200.url },
+  almond: { 60: almond60.url, 100: almond100.url, 200: almond200.url, 500: almond500.url },
+  olive: { 60: olive60.url, 100: olive100.url, 200: olive200.url, 500: olive500.url },
   sandalwood: { 10: sandalwood10.url, 30: sandalwood30.url, 60: sandalwood60.url, 100: sandalwood100.url, 200: sandalwood200.url },
   "tea-tree": { 10: teaTree10.url, 30: teaTree30.url, 60: teaTree60.url, 100: teaTree100.url, 200: teaTree200.url },
 } satisfies Record<string, Partial<Record<number, string>>>;
@@ -290,7 +304,7 @@ export const PRODUCTS: Product[] = [
       "Use as a mild carrier base to dilute concentrated essential oils.",
     ],
     whereToUse: "For external use only: face, under-eye area (keep out of eyes), body skin, and as a carrier oil for essential oil blends.",
-    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", comboEligible: false },
+    needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", variantImages: bottleImages.almond, comboEligible: false },
   { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: [
@@ -345,7 +359,7 @@ export const PRODUCTS: Product[] = [
       "Warm slightly between your palms for body massage or use as a carrier base for essential oils.",
     ],
     whereToUse: "External use only: dry skin areas, full-body massage, and as a carrier base for essential oils.",
-    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", comboEligible: false },
+    needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", variantImages: bottleImages.olive, comboEligible: false },
   { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: [

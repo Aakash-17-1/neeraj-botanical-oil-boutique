@@ -10,3 +10,8 @@
 - [x] Apply exact prices to the eight named oils and correct Heena names without changing unrelated prices.
 - [x] Refresh saved cart and gift-box prices while preserving started payment orders.
 - [x] Test all 40 variants and verify selection, cart, checkout and payment summary; commit changes.
+
+## Bottle photo alignment
+- [x] Inspect existing bottle photos and the eleven newly supplied photos; straighten tilted cutouts without changing labels or backgrounds.
+- [x] Connect all supplied Rosemary, Almond and Olive sizes using the existing photo presentation.
+- [x] Verify photo selection and alignment on phone and desktop; run regression tests and commit changes.

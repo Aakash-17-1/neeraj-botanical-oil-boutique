@@ -18,7 +18,7 @@ describe("store rules", () => {
   });
   it("lemon grass 200 ml shows its own bottle photo", () => {
     const lg = getProduct("lemon-grass")!;
-    expect(lg.variantImages?.[200]?.endsWith("lemon-grass_200ml.png")).toBe(true);
+    expect(lg.variantImages?.[200]?.endsWith("lemon-grass_200ml_v2.png")).toBe(true);
   });
   it("eucalyptus per-ml and 500 ml saving", () => {
     const p = getProduct("eucalyptus");
