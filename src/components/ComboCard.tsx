@@ -1,8 +1,8 @@
 import { Gift, ShoppingBag, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
-import { bottleImageForSize, comboOriginal, comboPrice, comboProducts, inr, waLink, type Combo } from "@/data/catalog";
+import { GIFT_BOX_ARTWORK, comboOriginal, comboPrice, comboProducts, inr, waLink, type Combo } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
-import { ProductImage } from "./ProductImage";
+import { GiftBoxImage } from "./GiftBoxImage";
 import { Button } from "@/components/ui/button";
 
 export function ComboCard({ c }: { c: Combo }) {
@@ -14,8 +14,8 @@ export function ComboCard({ c }: { c: Combo }) {
   if (!first || prods.length !== c.items.length) return null;
   return (
     <div className="flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border bg-card shadow-soft sm:w-auto sm:max-w-none">
-      <div className="grid grid-cols-3 gap-0.5 bg-gold-soft p-0.5">
-        {prods.map(({ product, size }) => <ProductImage key={product.slug} p={product} sizeMl={size.ml} />)}
+      <div className="bg-gold-soft px-6 py-5">
+        <GiftBoxImage products={prods.map(({ product }) => product)} name={c.name} className="gift-box-shadow mx-auto w-full max-w-[280px]" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center gap-2 text-gold"><Gift className="h-4 w-4 shrink-0" /><span className="text-xs font-semibold uppercase tracking-wider">{c.note}</span></div>
@@ -31,7 +31,7 @@ export function ComboCard({ c }: { c: Combo }) {
           )}
         </div>
         <Button className="btn btn-primary h-auto w-full !text-sm" onClick={() => {
-          add({ key: `combo|${c.slug}|30ml-v2`, slug: c.slug, name: c.name, variant: "30 ml gift box", unitPrice: price ?? orig, image: bottleImageForSize(first.product, 30) ?? first.product.backdrop, kind: "combo", contents: prods.map(({ product, size }) => `${product.name} ${size.label}`) });
+          add({ key: `combo|${c.slug}|30ml-v2`, slug: c.slug, name: c.name, variant: "30 ml gift box", unitPrice: price ?? orig, image: GIFT_BOX_ARTWORK.url, kind: "combo", contents: prods.map(({ product, size }) => `${product.name} ${size.label}`) });
           toast.success(`${c.name} added to cart`);
         }}>
           <ShoppingBag className="h-4 w-4" /> Add Combo to Cart

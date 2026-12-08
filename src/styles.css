@@ -138,3 +138,8 @@
 }
 
 
+
+/* Gift box: bottles sit behind the window; a faint sheen reads as clear film. */
+.gift-box-bottle { filter: drop-shadow(0 2px 2px color-mix(in oklab, var(--foreground) 35%, transparent)); }
+.gift-box-window-sheen { background: linear-gradient(115deg, color-mix(in oklab, var(--background) 22%, transparent) 0%, transparent 28%, transparent 62%, color-mix(in oklab, var(--background) 12%, transparent) 100%); }
+.gift-box-shadow { filter: drop-shadow(0 10px 14px color-mix(in oklab, var(--foreground) 22%, transparent)); }

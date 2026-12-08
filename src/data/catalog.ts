@@ -1,4 +1,5 @@
 // Central, editable store data. Change prices, sizes, combos and contact details here.
+import giftBoxFront from "@/assets/neeraj-gift-box-front.webp.asset.json";
 import eucalyptus from "@/assets/ing-eucalyptus.jpg";
 import lavender from "@/assets/ing-lavender.jpg";
 import lemongrass from "@/assets/ing-lemongrass.jpg";
@@ -649,6 +650,13 @@ export const COMBOS: Combo[] = [
   { slug: "relax-set", name: "Relax Set", items: ["lavender", "peppermint", "tea-tree"], note: "Unwind at home" },
   { slug: "home-fresh-kit", name: "Home Fresh Kit", items: ["java-citronella", "lemon-grass", "lavender"], note: "Fresh aromatic rooms" },
 ];
+/** Official gift-box front artwork; `window` is the transparent opening in artwork pixels. */
+export const GIFT_BOX_ARTWORK = {
+  url: giftBoxFront.url,
+  width: 1122,
+  height: 1156,
+  window: { left: 118, top: 370, width: 886, height: 533 },
+};
 /** Gift-box contents resolve their exact variant, never the default displayed bottle size. */
 export const giftBoxSize = (p: Product) => p.sizes.find((size) => size.ml === 30);
 export const giftBoxProducts = () => PRODUCTS.filter((p) => p.comboEligible && giftBoxSize(p));

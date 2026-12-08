@@ -23,3 +23,6 @@
 ## Gaultheria 500 ml and oil names
 - [x] Replace the Gaultheria 500 ml photo and append Oil only to bottled oil names missing it.
 - [x] Verify photo and names on phone and desktop; run regression tests (91 passed) and commit.
+
+## Official gift-box packaging
+- [x] Show the official box front with each kit's own three 30 ml bottles on kit cards, the box builder and cart previews; verify on phone and desktop.

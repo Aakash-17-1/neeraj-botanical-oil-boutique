@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Check, Gift } from "lucide-react";
-import { COMBOS, bottleImageForSize, giftBoxProducts, giftBoxSize, inr } from "@/data/catalog";
+import { COMBOS, GIFT_BOX_ARTWORK, giftBoxProducts, giftBoxSize, inr } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
 import { ComboCard } from "@/components/ComboCard";
+import { GiftBoxImage } from "@/components/GiftBoxImage";
 import { ProductImage } from "@/components/ProductImage";
 import { PageHeader } from "@/components/Layout";
 import { SectionTitle } from "@/components/ProductCard";
@@ -43,11 +44,12 @@ function Combos() {
             })}
           </div>
           <div className="sticky bottom-16 mt-4 flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between lg:bottom-4">
-            <p className="text-sm"><Gift className="mr-1 inline h-4 w-4 text-gold" />{sel.length}/3 selected{chosen.length > 0 && ` · ${chosen.map((p) => p.name).join(", ")}`}{sel.length === 3 && <b className="ml-1">· {inr(total)}</b>}</p>
+            {chosen.length > 0 && <GiftBoxImage products={chosen} name="Build Your Own Box" eager className="gift-box-shadow mx-auto w-40 shrink-0 sm:mx-0 sm:w-28" />}
+            <p className="min-w-0 flex-1 text-sm"><Gift className="mr-1 inline h-4 w-4 text-gold" />{sel.length}/3 selected{chosen.length > 0 && ` · ${chosen.map((p) => p.name).join(", ")}`}{sel.length === 3 && <b className="ml-1">· {inr(total)}</b>}</p>
             <Button disabled={sel.length !== 3} className="btn btn-primary h-auto shrink-0" onClick={() => {
               const first = chosen[0];
               if (!first || chosen.length !== 3) return;
-              add({ key: `box|30ml-v2|${[...sel].sort().join("+")}`, slug: "build-your-own-box", name: "Build Your Own Box", variant: "30 ml gift box", unitPrice: total, image: bottleImageForSize(first, 30) ?? first.backdrop, kind: "combo", contents: chosen.map((p) => `${p.name} 30 ml`) });
+              add({ key: `box|30ml-v2|${[...sel].sort().join("+")}`, slug: "build-your-own-box", name: "Build Your Own Box", variant: "30 ml gift box", unitPrice: total, image: GIFT_BOX_ARTWORK.url, kind: "combo", contents: chosen.map((p) => `${p.name} 30 ml`) });
               toast.success("Your gift box was added to cart"); setSel([]);
             }}>Add Box to Cart</Button>
           </div>

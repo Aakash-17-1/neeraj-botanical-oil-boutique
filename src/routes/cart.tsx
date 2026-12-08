@@ -1,3 +1,5 @@
+import { GiftBoxImage } from "@/components/GiftBoxImage";
+import { giftBoxItemProducts } from "@/lib/gift-box";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2, Gift, AlertTriangle } from "lucide-react";
 import { getProduct, inr } from "@/data/catalog";
@@ -29,7 +31,9 @@ function CartPage() {
             const matchingSize = product?.sizes.find((s) => s.label === i.variant);
             return (
             <li key={i.key} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 rounded-2xl border bg-card p-3 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:items-center">
-              {product && product.imagePresentation !== "full-artwork" ? (
+              {i.kind === "combo" ? (
+                <GiftBoxImage products={giftBoxItemProducts(i)} name={i.name} className="w-[72px] shrink-0 self-start rounded-md sm:w-24" />
+              ) : product && product.imagePresentation !== "full-artwork" ? (
                 <ProductImage p={product} sizeMl={matchingSize?.ml} className="h-[72px] w-[72px] shrink-0 rounded-xl sm:h-24 sm:w-24" />
               ) : (
                 <img src={i.image} alt={i.name} className="h-18 w-18 rounded-xl object-cover sm:h-24 sm:w-24" />
