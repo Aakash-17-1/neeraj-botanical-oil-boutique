@@ -15,3 +15,7 @@
 - [x] Inspect existing bottle photos and the eleven newly supplied photos; straighten tilted cutouts without changing labels or backgrounds.
 - [x] Connect all supplied Rosemary, Almond and Olive sizes using the existing photo presentation.
 - [x] Verify photo selection and alignment on phone and desktop; run regression tests and commit changes.
+
+## Two replacement bottle photos
+- [x] Straighten and connect the newly supplied Gaultheria 30 ml and Citriodora 60 ml photos, preserving prices and backgrounds.
+- [x] Verify both replacements on phone and desktop and run photo regression tests (38 passed); preview has stale initial server-rendered imagery until size switching refreshes it.

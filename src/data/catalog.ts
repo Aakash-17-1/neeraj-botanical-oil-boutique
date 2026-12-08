@@ -37,7 +37,7 @@ import camphor100 from "@/assets/bottles/camphor_100ml.png.asset.json";
 import camphor200 from "@/assets/bottles/camphor_200ml.png.asset.json";
 import camphor500 from "@/assets/bottles/upright/camphor_500ml.png.asset.json";
 import citriodora30 from "@/assets/bottles/upright/citriodora_30ml.png.asset.json";
-import citriodora60 from "@/assets/bottles/upright/citriodora_60ml.png.asset.json";
+import citriodora60 from "@/assets/bottles/upright/citriodora_60ml-replacement.png.asset.json";
 import citriodora100 from "@/assets/bottles/upright/citriodora_100ml.png.asset.json";
 import citriodora200 from "@/assets/bottles/upright/citriodora_200ml.png.asset.json";
 import citriodora500 from "@/assets/bottles/citriodora_500ml.png.asset.json";
@@ -61,7 +61,7 @@ import eucalyptusDd60 from "@/assets/bottles/upright/eucalyptus-dd_60ml.png.asse
 import eucalyptusDd100 from "@/assets/bottles/eucalyptus-dd_100ml.png.asset.json";
 import eucalyptusDd200 from "@/assets/bottles/upright/eucalyptus-dd_200ml.png.asset.json";
 import eucalyptusDd500 from "@/assets/bottles/upright/eucalyptus-dd_500ml.png.asset.json";
-import gaultheria30 from "@/assets/bottles/upright/gaultheria_30ml.png.asset.json";
+import gaultheria30 from "@/assets/bottles/upright/gaultheria_30ml-replacement.png.asset.json";
 import gaultheria60 from "@/assets/bottles/upright/gaultheria_60ml.png.asset.json";
 import gaultheria100 from "@/assets/bottles/gaultheria_100ml.png.asset.json";
 import gaultheria200 from "@/assets/bottles/upright/gaultheria_200ml.png.asset.json";
