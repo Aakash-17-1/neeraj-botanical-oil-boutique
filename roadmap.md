@@ -19,3 +19,7 @@
 ## Two replacement bottle photos
 - [x] Straighten and connect the newly supplied Gaultheria 30 ml and Citriodora 60 ml photos, preserving prices and backgrounds.
 - [x] Verify both replacements on phone and desktop and run photo regression tests (38 passed); preview has stale initial server-rendered imagery until size switching refreshes it.
+
+## Gaultheria 500 ml and oil names
+- [x] Replace the Gaultheria 500 ml photo and append Oil only to bottled oil names missing it.
+- [x] Verify photo and names on phone and desktop; run regression tests (91 passed) and commit.

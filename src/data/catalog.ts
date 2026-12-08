@@ -65,7 +65,7 @@ import gaultheria30 from "@/assets/bottles/upright/gaultheria_30ml-replacement.p
 import gaultheria60 from "@/assets/bottles/upright/gaultheria_60ml.png.asset.json";
 import gaultheria100 from "@/assets/bottles/gaultheria_100ml.png.asset.json";
 import gaultheria200 from "@/assets/bottles/upright/gaultheria_200ml.png.asset.json";
-import gaultheria500 from "@/assets/bottles/gaultheria_500ml.png.asset.json";
+import gaultheria500 from "@/assets/bottles/upright/gaultheria_500ml-replacement.png.asset.json";
 import heena30 from "@/assets/bottles/upright/heena_30ml.png.asset.json";
 import heena60 from "@/assets/bottles/heena_60ml.png.asset.json";
 import heena100 from "@/assets/bottles/upright/heena_100ml.png.asset.json";
@@ -241,7 +241,7 @@ const eucalyptusGuidance = {
 };
 
 export const PRODUCTS: Product[] = [
-  { slug: "eucalyptus", name: "Eucalyptus", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
+  { slug: "eucalyptus", name: "Eucalyptus Oil", subtitle: "Nilgiri Ka Tel", category: "essential", mood: "Fresh and Clearing",
     description: "Steam-distilled from eucalyptus leaves, with a fresh, strong and somewhat medicinal aroma. Traditionally used in aromatherapy and topical preparations.",
     ...eucalyptusGuidance,
     needs: ["cold", "joint"], sizes: sz(ES, [120, 200, 300, 570, 1300]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages.eucalyptus, comboEligible: true },
@@ -249,7 +249,7 @@ export const PRODUCTS: Product[] = [
     description: "Eucalyptus crude oil is put in a distillation fractionating unit and rectified further to get Eucalyptus Double Distilled Oil, which is colourless and has a stronger aroma. Due to wastage after this process, the cost of the oil is higher than regular Eucalyptus Oil.",
     ...eucalyptusGuidance,
     needs: ["cold", "joint"], sizes: sz(ES, [140, 240, 380, 720, 1600]), backdrop: eucalyptus, imageForm: "oil-bottle", variantImages: bottleImages["eucalyptus-double-distilled"], comboEligible: true },
-  { slug: "gaultheria", name: "Gaultheria", subtitle: "Wintergreen Oil", category: "essential", mood: "Warm and Soothing",
+  { slug: "gaultheria", name: "Gaultheria Oil", subtitle: "Wintergreen Oil", category: "essential", mood: "Warm and Soothing",
     description: "Also known as Wintergreen Oil. Traditionally used in diluted massage preparations.",
     uses: [
       "Traditional diluted massage preparations",
@@ -261,7 +261,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External use only (always diluted in coconut or carrier oil): knees, joints, neck, shoulders and sore muscles. Wash hands after applying.",
     needs: ["joint"], sizes: sz(ES, [100, 180, 220, 400, 800]), backdrop: gaultheria, imageForm: "oil-bottle", variantImages: bottleImages.gaultheria, comboEligible: true },
-  { slug: "lemon-grass", name: "Lemon Grass", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
+  { slug: "lemon-grass", name: "Lemon Grass Oil", subtitle: "Tea Oil", category: "essential", mood: "Bright and Uplifting",
     description: "A fresh, lemony and grassy aroma used in aromatherapy to freshen the air.",
     uses: [
       "Freshening aromatic surroundings",
@@ -276,7 +276,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "Traditional boiled tea (2 drops, subject to safety guidance), diluted topical massage on sore areas, or room diffuser.",
     needs: ["home", "relax"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: lemongrass, imageForm: "oil-bottle", variantImages: bottleImages["lemon-grass"], comboEligible: true },
-  { slug: "citriodora", name: "Citriodora", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
+  { slug: "citriodora", name: "Citriodora Oil", subtitle: "Hair Oil", category: "essential", mood: "Clean and Revitalising",
     description: "Distilled from the lemon-scented gum tree and traditionally used in hair-care preparations.",
     uses: [
       "Promoting healthy hair growth and shine",
@@ -290,7 +290,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "For external use only: scalp and hair, always blended into your regular hair oil (1 tsp per 100 ml).",
     needs: ["hair"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: citriodora, imageForm: "oil-bottle", variantImages: bottleImages.citriodora, comboEligible: true },
-  { slug: "almond", name: "Almond", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
+  { slug: "almond", name: "Almond Oil", subtitle: "Skin Care Oil", category: "essential", carrier: true, mood: "Soft and Nourishing",
     description: "A mild, nutty carrier oil for moisturising and everyday skin care.",
     uses: [
       "Everyday moisturising and skin care",
@@ -305,7 +305,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "For external use only: face, under-eye area (keep out of eyes), body skin, and as a carrier oil for essential oil blends.",
     needs: ["skin", "hair"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: almond, imageForm: "oil-bottle", variantImages: bottleImages.almond, comboEligible: false },
-  { slug: "java-citronella", name: "Java Citronella", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
+  { slug: "java-citronella", name: "Java Citronella Oil", subtitle: "Insect Repellent", category: "essential", mood: "Clear and Breezy",
     description: "A fresh, citrusy oil used as a natural insect repellent and room freshener.",
     uses: [
       "Natural insect repellent keeping mosquitoes, house flies and insects at bay",
@@ -319,7 +319,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "For external & room use only: cotton balls in toilets, living rooms, cars and utility areas; diluted water spray for rooms, kitchens and A/C cabinets.",
     needs: ["insect", "home"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: citronella, imageForm: "oil-bottle", variantImages: bottleImages["java-citronella"], comboEligible: true },
-  { slug: "clove", name: "Clove", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
+  { slug: "clove", name: "Clove Oil", subtitle: "Teeth Cleaning Oil", category: "essential", mood: "Warm and Spicy",
     description: "Derived from dried clove flower buds, with a warm, spicy aroma. Traditionally used in dental care.",
     uses: [
       "Traditional dental-care preparations",
@@ -346,7 +346,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: temples / side of the head (strictly away from eyes) and hot water steam inhalation.",
     needs: ["cold", "relax"], sizes: sz(ES, [140, 240, 400, 760, 1700]), backdrop: heena, imageForm: "oil-bottle", variantImages: bottleImages.heena, comboEligible: true },
-  { slug: "olive", name: "Olive", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
+  { slug: "olive", name: "Olive Oil", subtitle: "Massage Oil", category: "essential", carrier: true, mood: "Smooth and Comforting",
     description: "A mild, fruity carrier oil for massage and moisturising.",
     uses: [
       "Nourishing skin to help prevent dryness",
@@ -360,7 +360,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External use only: dry skin areas, full-body massage, and as a carrier base for essential oils.",
     needs: ["skin", "joint"], sizes: sz([60, 100, 200, 500], [160, 210, 400, 700]), backdrop: olive, imageForm: "oil-bottle", variantImages: bottleImages.olive, comboEligible: false },
-  { slug: "camphor", name: "Camphor", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
+  { slug: "camphor", name: "Camphor Oil", subtitle: "Kapoor Ka Tel", category: "essential", mood: "Crisp and Cooling",
     description: "Derived from camphor wood, with a strong, crisp aroma.",
     uses: [
       "Crisp fragrance for aromatic surroundings",
@@ -373,7 +373,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: diluted on chest, back or forehead (away from eyes), and room air or a handkerchief for aromatic use.",
     needs: ["cold", "joint"], sizes: sz([30, 60, 100, 200, 500], [100, 160, 210, 400, 700]), backdrop: camphor, imageForm: "oil-bottle", variantImages: bottleImages.camphor, comboEligible: true },
-  { slug: "tea-tree", name: "Tea Tree", category: "aroma", mood: "Fresh and Purifying",
+  { slug: "tea-tree", name: "Tea Tree Oil", category: "aroma", mood: "Fresh and Purifying",
     description: "A fresh, herbal and woody aroma oil with purifying and soothing properties.",
     uses: [
       "Traditional diluted skin-care blends",
@@ -388,7 +388,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: skin-care blends (diluted, after a patch test) or room diffuser.",
     needs: ["skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: teatree, imageForm: "oil-bottle", variantImages: bottleImages["tea-tree"], comboEligible: true },
-  { slug: "peppermint", name: "Peppermint", category: "aroma", mood: "Cool and Energising",
+  { slug: "peppermint", name: "Peppermint Oil", category: "aroma", mood: "Cool and Energising",
     description: "From a hybrid mint, with a cooling, fresh character.",
     uses: [
       "Natural cooling comfort for aches and tight muscles",
@@ -403,7 +403,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: forehead/temples (well away from eyes), sore muscles (diluted), warm bath water, or room diffuser.",
     needs: ["cold", "relax", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: peppermint, imageForm: "oil-bottle", variantImages: bottleImages.peppermint, comboEligible: true },
-  { slug: "sandalwood", name: "Sandalwood", category: "aroma", mood: "Calm and Grounding",
+  { slug: "sandalwood", name: "Sandalwood Oil", category: "aroma", mood: "Calm and Grounding",
     description: "Steam-distilled from sandalwood chips and used in perfumery and cosmetics.",
     uses: [
       "Woody fragrance for skin-care and aromatic blends",
@@ -419,7 +419,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: room diffuser, pulse points, and diluted skin massage or cosmetic blends.",
     needs: ["relax", "skin", "home"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: sandalwood, imageForm: "oil-bottle", variantImages: bottleImages.sandalwood, comboEligible: true },
-  { slug: "rosemary", name: "Rosemary", category: "aroma", mood: "Focused and Awakening",
+  { slug: "rosemary", name: "Rosemary Oil", category: "aroma", mood: "Focused and Awakening",
     description: "Derived from the flowering tops, with a stimulating herbal and woody aroma.",
     uses: [
       "Calming, clarifying aroma traditionally used to support memory and alertness",
@@ -434,7 +434,7 @@ export const PRODUCTS: Product[] = [
     ],
     whereToUse: "External & aromatic use only: upper neck, scalp & hair, sore muscles & joints (diluted in coconut or carrier oil), or room diffuser.",
     needs: ["hair"], sizes: sz(AR, [170, 480, 900, 1500, 2800]), backdrop: rosemary, imageForm: "oil-bottle", variantImages: bottleImages.rosemary, comboEligible: true },
-  { slug: "lavender", name: "Lavender", category: "aroma", mood: "Peaceful and Restful",
+  { slug: "lavender", name: "Lavender Oil", category: "aroma", mood: "Peaceful and Restful",
     description: "Steam-distilled from flower spikes and used in perfume and aromatherapy.",
     uses: [
       "Natural insect repellent to ward off flying insects and flies in bedrooms",
