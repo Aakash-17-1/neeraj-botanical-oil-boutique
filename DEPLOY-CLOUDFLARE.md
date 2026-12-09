@@ -10,27 +10,43 @@ for Cloudflare Workers.
 3. Pick the repository Lovable synced for this project.
 4. Build settings:
    - **Framework preset**: None (or "Vite")
+   - **Root directory**: the repository root (leave empty or use `./`)
    - **Build command**: `bun run build` (or `npm run build`)
-   - **Deploy command**: `npx wrangler deploy` (or `bunx wrangler deploy`)
+   - **Deploy command**: `bunx wrangler deploy` (or `npx wrangler deploy`)
 5. Press **Deploy** and wait about two minutes.
+
+The build command must finish before the deploy command runs in the same job.
+Do not run `wrangler deploy` by itself against a clean checkout: the root
+configuration intentionally points to TanStack Start's server entry, which the
+Vite build resolves into `dist/server/index.js` and
+`dist/server/wrangler.json`.
+
+For a manual upload from the GitHub Actions production ZIP, use `dist/server`
+as the Worker directory and `dist/server/wrangler.json` as its configuration.
+That generated configuration points to `../client` for the static assets. Do
+not upload only `dist/client`, and do not use the root `wrangler.jsonc` with a
+standalone `wrangler deploy` before building.
 
 Cloudflare gives you a temporary address ending in `.workers.dev`.
 
-## 2. Give the Worker its two backend settings
+## 2. Give the Worker its backend settings
 
-The storefront itself already knows where the backend lives, but the order
-number feature reads these two at run time, so the site cannot hand out order
-numbers without them.
+The order-number feature reads the two server variables below at run time. The
+browser also needs the two `VITE_` versions when the production bundle is
+built. Add all four in Cloudflare before building; none is a service-role key.
 
 Open **Workers & Pages** → your worker → **Settings** → **Variables and
 secrets** → **Edit**, and add:
 
 | Name | Value |
 | --- | --- |
-| `SUPABASE_URL` | copy from the `.env` file in this repository, the line without `VITE_` in front |
-| `SUPABASE_PUBLISHABLE_KEY` | copy from the `.env` file in this repository, the line without `VITE_` in front |
+| `SUPABASE_URL` | Existing Lovable Cloud backend URL |
+| `SUPABASE_PUBLISHABLE_KEY` | Existing publishable backend key |
+| `VITE_SUPABASE_URL` | Same backend URL, embedded in the browser bundle at build time |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Same publishable key, embedded in the browser bundle at build time |
 
-Save. The change applies straight away.
+Save and rebuild after changing either `VITE_` variable. Never add a
+service-role key or database password to this Worker or to Git.
 
 ## 3. Test before your domain points here
 

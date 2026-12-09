@@ -1,4 +1,3 @@
-
 name: Build Production ZIP
 
 on:
@@ -21,10 +20,12 @@ jobs:
       - name: Build website
         run: bun run build
 
+      - name: Validate Cloudflare Worker without deploying
+        run: bunx wrangler deploy --dry-run --outdir .wrangler/dry-run
+
       - name: Package production files
         uses: actions/upload-artifact@v4
         with:
           name: neeraj-production-build
           path: dist/
           if-no-files-found: error
-          

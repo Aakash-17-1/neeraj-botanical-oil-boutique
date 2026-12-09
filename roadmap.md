@@ -26,3 +26,9 @@
 
 ## Official gift-box packaging
 - [x] Show the official box front with each kit's own three 30 ml bottles on kit cards, the box builder and cart previews; verify on phone and desktop.
+
+## Cloudflare Worker deployment audit
+- [x] Audit Wrangler, Vite, package scripts, workflow, backend settings and production images.
+- [x] Clarify build-before-deploy and generated Worker paths; validate the workflow without deploying.
+- [x] Confirm only publishable backend settings are present, preserve the platform-managed environment file, and verify the final production build, tests and runtime preview.
+- [ ] Add `.env` to the managed ignore rules and untrack it per owner approval (blocked: the platform refuses both changes and requires its generated `.env` to stay tracked).
