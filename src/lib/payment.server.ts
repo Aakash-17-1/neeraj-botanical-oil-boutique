@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { findPayment, type RazorpayPayment } from "@/lib/razorpay-verify";
 
 /** Server-only payment settings. Read at call time; the Key Secret and server token never leave the server. */
 export function paymentEnv() {
@@ -29,6 +30,7 @@ export function orderDb() {
 
 export type StoredOrder = {
   id: string;
+  request_token: string;
   status: "pending" | "paid";
   amount_paise: number;
   currency: string;
@@ -49,4 +51,46 @@ export async function razorpayRequest<T>(env: { keyId: string; keySecret: string
     throw new Error(`Razorpay request failed [${response.status}]`);
   }
   return (await response.json()) as T;
+}
+
+type PaymentEnv = NonNullable<ReturnType<typeof paymentEnv>>;
+
+export async function loadOrder(env: PaymentEnv, by: { orderId?: string; razorpayOrderId?: string }): Promise<StoredOrder | null> {
+  const { data, error } = await orderDb().rpc("get_order_for_server", {
+    _server_token: env.serverToken,
+    ...(by.orderId ? { _order_id: by.orderId } : {}),
+    ...(by.razorpayOrderId ? { _razorpay_order_id: by.razorpayOrderId } : {}),
+  });
+  if (error) throw new Error("Could not read the order");
+  return (data as unknown as StoredOrder | null) ?? null;
+}
+
+/**
+ * The only code that marks an order paid. It asks Razorpay what was actually paid for the stored
+ * Razorpay order and only accepts a captured payment of exactly the stored amount. Safe to call
+ * repeatedly (browser + webhook): the database update only changes a pending order once.
+ */
+export async function settleOrder(env: PaymentEnv, order: StoredOrder): Promise<"paid" | "pending"> {
+  if (order.status === "paid") return "paid";
+  if (!order.razorpay_order_id) return "pending";
+  const { items } = await razorpayRequest<{ items: RazorpayPayment[] }>(env, `orders/${order.razorpay_order_id}/payments`);
+  let payment = findPayment(items ?? [], "captured", order.amount_paise, order.currency);
+  if (!payment) {
+    const authorized = findPayment(items ?? [], "authorized", order.amount_paise, order.currency);
+    if (authorized) {
+      const captured = await razorpayRequest<RazorpayPayment>(env, `payments/${authorized.id}/capture`, {
+        method: "POST", body: { amount: order.amount_paise, currency: order.currency },
+      });
+      payment = findPayment([captured], "captured", order.amount_paise, order.currency);
+    }
+  }
+  if (!payment) return "pending";
+  const { data: changed, error } = await orderDb().rpc("mark_order_paid", {
+    _server_token: env.serverToken, _order_id: order.id, _razorpay_order_id: order.razorpay_order_id,
+    _razorpay_payment_id: payment.id, _amount_paise: order.amount_paise,
+  });
+  if (error) throw new Error("Could not record the payment");
+  if (changed) return "paid";
+  // Nothing changed: another request (webhook or browser) recorded it first, or the order no longer matches.
+  return (await loadOrder(env, { orderId: order.id }))?.status === "paid" ? "paid" : "pending";
 }

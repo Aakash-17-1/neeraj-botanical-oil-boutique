@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Json } from "@/integrations/supabase/types";
 import { isValidMobile, isValidPin, makeOrderId } from "@/lib/order";
 import { CartPricingError, priceOrder } from "@/lib/order-pricing";
-import { orderDb, paymentEnv, razorpayRequest, type StoredOrder } from "@/lib/payment.server";
+import { loadOrder, orderDb, paymentEnv, razorpayRequest, settleOrder, type StoredOrder } from "@/lib/payment.server";
+import { verifyPaymentSignature } from "@/lib/razorpay-verify";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const optionalText = (max: number) => z.string().trim().max(max).optional();
@@ -82,4 +83,40 @@ export const createRazorpayOrder = createServerFn({ method: "POST" })
     }
     order = attached as unknown as StoredOrder;
     return result(order);
+  });
+
+export type PaymentStatusResult = { ok: true; status: "pending" | "paid" } | { ok: false; error: string };
+
+const orderRef = z.object({ orderId: z.string().regex(/^\d{4,12}$/), requestToken: z.string().uuid() });
+const NOT_SET_UP = "Online payment is not set up yet. Please contact us on WhatsApp.";
+const NOT_FOUND = "We could not find this order. Please start again from your cart.";
+
+/** Checks the Razorpay Checkout signature on the server, then confirms the captured amount with Razorpay before marking the order paid. */
+export const verifyRazorpayPayment = createServerFn({ method: "POST" })
+  .inputValidator(orderRef.extend({
+    razorpayOrderId: z.string().min(1).max(64), razorpayPaymentId: z.string().min(1).max(64), razorpaySignature: z.string().regex(/^[0-9a-fA-F]{64}$/),
+  }))
+  .handler(async ({ data }): Promise<PaymentStatusResult> => {
+    const env = paymentEnv();
+    if (!env) return { ok: false, error: NOT_SET_UP };
+    const order = await loadOrder(env, { orderId: data.orderId });
+    // The one-time request token ties the caller to the order they created; order numbers alone are guessable.
+    if (!order || order.request_token !== data.requestToken) return { ok: false, error: NOT_FOUND };
+    if (order.status === "paid") return { ok: true, status: "paid" };
+    const genuine = order.razorpay_order_id === data.razorpayOrderId && (await verifyPaymentSignature({
+      razorpayOrderId: order.razorpay_order_id, razorpayPaymentId: data.razorpayPaymentId, signature: data.razorpaySignature, keySecret: env.keySecret,
+    }));
+    if (!genuine) return { ok: false, error: "This payment could not be verified. If money was deducted, please contact us on WhatsApp." };
+    return { ok: true, status: await settleOrder(env, order) };
+  });
+
+/** For shoppers who closed the payment window or paid in a UPI app and came back: asks Razorpay what was actually paid. */
+export const checkPaymentStatus = createServerFn({ method: "POST" })
+  .inputValidator(orderRef)
+  .handler(async ({ data }): Promise<PaymentStatusResult> => {
+    const env = paymentEnv();
+    if (!env) return { ok: false, error: NOT_SET_UP };
+    const order = await loadOrder(env, { orderId: data.orderId });
+    if (!order || order.request_token !== data.requestToken) return { ok: false, error: NOT_FOUND };
+    return { ok: true, status: await settleOrder(env, order) };
   });
