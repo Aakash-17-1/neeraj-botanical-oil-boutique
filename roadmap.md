@@ -35,5 +35,8 @@
 
 ## Razorpay checkout
 - [x] Stage 1: trusted server pricing, server-side Razorpay order creation, server key registered with order storage.
-- [ ] Stage 2: Razorpay Checkout on the payment page, server signature verification, webhook, paid receipt; replace UPI/screenshot steps.
-- [ ] Stage 3: payment wording on policy pages, Test Mode run, Cloudflare secrets and deployment guide (blocked until Stage 2; Test Mode needs the owner's test keys on the Worker; the provider's Worker needs its own server key registered and handed over securely).
+- [x] Stage 2: Razorpay Checkout on the payment page, server signature verification, webhook, paid receipt; replace UPI/screenshot steps.
+- [x] Stage 3 documentation: payment wording already updated; document Cloudflare build/runtime settings, four Worker secrets, signed webhook and release checklist.
+- [ ] Provider token handoff and registration (blocked: provider-specific ORDER_SERVER_TOKEN must be securely supplied and registered through privileged backend access).
+- [ ] Real Razorpay Test Mode acceptance: successful, failed, cancelled, delayed and duplicate flows on mobile/desktop, including database readback (blocked: isolated provider Worker, registered token and merchant Test Mode keys are not available here).
+- [ ] Production deployment/live verification (blocked: explicit owner approval after Test Mode acceptance; intentionally not deployed).
