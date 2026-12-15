@@ -70,6 +70,15 @@
   --input: oklch(0.86 0.03 80);
   --ring: var(--gold);
   --shadow-soft: 0 10px 30px -14px oklch(0.33 0.05 155 / 0.35);
+  --google-auth-background: #FFFFFF;
+  --google-auth-border: #747775;
+  --google-auth-foreground: #1F1F1F;
+}
+
+.google-auth-button, .google-auth-button:hover {
+  background: var(--google-auth-background);
+  border-color: var(--google-auth-border);
+  color: var(--google-auth-foreground);
 }
 
 @layer base {

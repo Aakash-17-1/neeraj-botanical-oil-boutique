@@ -1,10 +1,12 @@
 import mist from "@/assets/nilgiris-mist.webp";
 import mistSm from "@/assets/nilgiris-mist-sm.webp";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Facebook, Instagram, Star, Search, ShoppingCart, Menu, X, MessageCircle, Store } from "lucide-react";
+import { MapPin, Phone, Mail, Facebook, Instagram, Star, Search, ShoppingCart, Menu, X, MessageCircle, Store, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BUSINESS, waLink } from "@/data/catalog";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
 const NAV = [
@@ -37,6 +39,7 @@ function TopBar() {
 
 function Header() {
   const { count } = useCart();
+  const { user, loading } = useAuth();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [showSearch, setShowSearch] = useState(false);
@@ -64,6 +67,7 @@ function Header() {
           </a>
         </nav>
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <Button asChild variant="ghost" size="icon" className="h-8 w-8 sm:h-10 sm:w-10" title={user ? "Your account" : "Sign in"}><Link to="/auth" aria-label={loading ? "Account" : user ? "Your account" : "Sign in"}><UserRound className="h-5 w-5" /></Link></Button>
           <a href={BUSINESS.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-8 w-8 place-items-center rounded-full text-forest hover:bg-secondary sm:h-10 sm:w-10"><Instagram className="h-[18px] w-[18px] sm:h-5 sm:w-5" /></a>
           <button aria-label="Search" onClick={() => setShowSearch((s) => !s)} className="grid h-8 w-8 place-items-center rounded-full text-forest hover:bg-secondary sm:h-10 sm:w-10"><Search className="h-[18px] w-[18px] sm:h-5 sm:w-5" /></button>
           <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid h-8 w-8 place-items-center rounded-full text-forest hover:bg-secondary sm:h-10 sm:w-10">
@@ -82,7 +86,7 @@ function Header() {
       {open && (
         <nav className="border-t bg-background lg:hidden">
           <div className="container-x grid grid-cols-2 gap-1 py-3">
-            {[...NAV, { to: "/bulk-orders", label: "Bulk Orders" }, { to: "/track", label: "Track Parcel" }].map((n) => (
+            {[...NAV, { to: "/bulk-orders", label: "Bulk Orders" }, { to: "/track", label: "Track Parcel" }, { to: "/auth", label: user ? "Your account" : "Sign in / Sign up" }].map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-forest hover:bg-secondary">{n.label}</Link>
             ))}
             <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium text-forest hover:bg-secondary">

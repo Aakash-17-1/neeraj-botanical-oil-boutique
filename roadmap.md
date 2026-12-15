@@ -1,5 +1,9 @@
 # Roadmap
 
+## Customer authentication
+- [x] Add sign-up, sign-in, social sign-in, recovery and session-aware account/sign-out without profile tables or restricting guest checkout.
+- [ ] Verify account flows and mobile/desktop pages; run regression tests and commit.
+
 - [x] Remove disease claims and spray-pen certificate feature; restrict handkerchief instructions to Eucalyptus, Double Distilled and Camphor.
 - [x] Apply revised discount/shipping tiers, progress milestones and all policy copy.
 - [x] Use only 30 ml variants, images and prices for curated/custom gift boxes; exclude oils without 30 ml.

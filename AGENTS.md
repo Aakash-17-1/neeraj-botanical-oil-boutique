@@ -42,3 +42,4 @@ use the editor.
 - tsconfig has noUncheckedIndexedAccess and exactOptionalPropertyTypes off to keep catalogue code simple.
 - Build for Cloudflare Workers with `@cloudflare/vite-plugin` prepended ahead of `@lovable.dev/vite-tanstack-config` (`nitro: false`) and `wrangler.jsonc` targeting `@tanstack/react-start/server-entry` to prevent Nitro/Cloudflare adapter conflicts while preserving Lovable dev tooling.
 - Payment amounts are computed on the server from cart line keys and quantities via `src/lib/order-pricing.ts`; browser-sent prices or totals are never trusted, and Razorpay is called directly with the merchant's own Worker secrets (no SDK, no connector gateway) because the live store runs on the owner's Cloudflare account.
+- Mount one AuthProvider at the root for session updates and cache-safe sign-out; account and recovery pages are public, and shopping/payment remain guest-accessible so adding accounts does not change checkout access.
